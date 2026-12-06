@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { PROJECTS } from "./projects.js";
+import { TrailerLightbox } from "./TrailerLightbox.jsx";
 import "./projects.css";
 
 // Reveal timings ported from Orby's marketing split sections (orbyMarketingReveals.js).
@@ -16,6 +17,11 @@ const MEDIA_DUR = 0.88;
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 // Start fetching a clip about a screen before it scrolls in.
 const PRELOAD_IO = { rootMargin: "100% 0px 100% 0px" };
+// Ambilight: the hovered clip is copied into a tiny canvas that CSS scales up and blurs.
+const GLOW_W = 64;
+const GLOW_H = 36;
+// Keep copying frames while the glow fades out (matches the CSS opacity transition).
+const GLOW_FADE_MS = 700;
 
 const ARROW = (
   <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -41,25 +47,36 @@ function TitleWords({ text }) {
   );
 }
 
-function ProjectBtn({ label, href }) {
+function ProjectBtn({ label, href, onClick, opensSite = false }) {
   const external = /^https?:\/\//i.test(href);
   return (
     <a
       className="project-btn"
       href={href}
+      onClick={onClick}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       <span className="project-btn__fill" aria-hidden="true" />
       <span className="project-btn__inner">
         <span className="project-btn__label">{label}</span>
-        <span className="project-btn__arrow">{ARROW}</span>
+        {opensSite ? (
+          <span className="project-btn__arrow project-btn__arrow--open" aria-hidden="true" />
+        ) : (
+          <span className="project-btn__arrow">{ARROW}</span>
+        )}
       </span>
     </a>
   );
 }
 
-function Project({ project }) {
+function Project({ project, onTrailer }) {
   const external = /^https?:\/\//i.test(project.ctaHref);
+  // Plain clicks open the lightbox; modified clicks keep the browser's new-tab behaviour.
+  const openTrailer = (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    onTrailer(project, e.currentTarget);
+  };
   return (
     <section
       className={`project project--${project.layout}`}
@@ -75,35 +92,42 @@ function Project({ project }) {
           <p className="project__lede">{project.lede}</p>
           {project.ctaLabel && project.ctaHref ? (
             <div className="project__cta">
-              <ProjectBtn label={project.ctaLabel} href={project.ctaHref} />
+              <ProjectBtn label={project.ctaLabel} href={project.ctaHref} opensSite />
               {project.trailerLabel && project.trailerHref ? (
-                <ProjectBtn label={project.trailerLabel} href={project.trailerHref} />
+                <ProjectBtn
+                  label={project.trailerLabel}
+                  href={project.trailerHref}
+                  onClick={project.trailerEmbed ? openTrailer : undefined}
+                />
               ) : null}
             </div>
           ) : null}
         </div>
       </div>
       <div className="project__media">
-        <figure className="project__figure">
-          <a
-            className="project__mask"
-            href={project.ctaHref}
-            aria-label={`${project.ctaLabel}: ${project.title}`}
-            {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          >
-            <span className="project__ph" aria-hidden="true" />
-            <video
-              className="project__video"
-              data-src={project.videoSrc}
-              muted
-              loop
-              playsInline
-              preload="none"
-              aria-hidden="true"
-            />
-            <span className="project__open" aria-hidden="true" />
-          </a>
-        </figure>
+        <div className="project__stage">
+          <canvas className="project__glow" width={GLOW_W} height={GLOW_H} aria-hidden="true" />
+          <figure className="project__figure">
+            <a
+              className="project__mask"
+              href={project.ctaHref}
+              aria-label={`${project.ctaLabel}: ${project.title}`}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <span className="project__ph" aria-hidden="true" />
+              <video
+                className="project__video"
+                data-src={project.videoSrc}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+              />
+              <span className="project__open" aria-hidden="true" />
+            </a>
+          </figure>
+        </div>
       </div>
     </section>
   );
@@ -122,6 +146,24 @@ function playVideo(video) {
 
 export function ProjectSplits() {
   const rootRef = useRef(null);
+  const [trailer, setTrailer] = useState(null);
+  const trailerReturnRef = useRef(null);
+
+  const openTrailer = useCallback((project, trigger) => {
+    const preview = trigger.closest(".project")?.querySelector(".project__video");
+    const wasPlaying = preview && !preview.paused;
+    if (wasPlaying) preview.pause();
+    trailerReturnRef.current = { trigger, preview: wasPlaying ? preview : null };
+    setTrailer({ title: project.title.split(" — ")[0], embed: project.trailerEmbed });
+  }, []);
+
+  const closeTrailer = useCallback(() => {
+    const { trigger, preview } = trailerReturnRef.current ?? {};
+    trailerReturnRef.current = null;
+    setTrailer(null);
+    preview?.play().catch(() => {});
+    trigger?.focus({ preventScroll: true });
+  }, []);
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -165,9 +207,54 @@ export function ProjectSplits() {
     };
     root.addEventListener("pointermove", onPointerMove);
     window.addEventListener("scroll", trackIcon, { passive: true });
-    const stopIconTracking = () => {
+
+    // Card + its CTAs share one glow — hovering either lights the clip.
+    const glowCleanups = [...root.querySelectorAll(".project")].map((section) => {
+      const stage = section.querySelector(".project__stage");
+      const video = section.querySelector(".project__video");
+      const glow = section.querySelector(".project__glow");
+      const hotspots = [
+        section.querySelector(".project__mask"),
+        ...section.querySelectorAll(".project-btn"),
+      ].filter(Boolean);
+      const ctx2d = glow.getContext("2d", { alpha: false });
+      let raf = 0;
+      let stopAt = Infinity;
+      const stillOnHotspot = (node) =>
+        node instanceof Element && hotspots.some((h) => h === node || h.contains(node));
+      const draw = (now) => {
+        if (video.readyState >= 2) ctx2d.drawImage(video, 0, 0, GLOW_W, GLOW_H);
+        raf = now < stopAt ? requestAnimationFrame(draw) : 0;
+      };
+      const onEnter = (e) => {
+        if (e.pointerType !== "mouse") return;
+        stopAt = Infinity;
+        stage.classList.add("is-lit");
+        if (!raf) raf = requestAnimationFrame(draw);
+      };
+      // Ignore leave when the pointer is just moving between the card and a CTA.
+      const onLeave = (e) => {
+        if (stillOnHotspot(e.relatedTarget)) return;
+        stage.classList.remove("is-lit");
+        stopAt = performance.now() + GLOW_FADE_MS;
+      };
+      for (const el of hotspots) {
+        el.addEventListener("pointerenter", onEnter);
+        el.addEventListener("pointerleave", onLeave);
+      }
+      return () => {
+        cancelAnimationFrame(raf);
+        for (const el of hotspots) {
+          el.removeEventListener("pointerenter", onEnter);
+          el.removeEventListener("pointerleave", onLeave);
+        }
+      };
+    });
+
+    const stopHoverEffects = () => {
       root.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", trackIcon);
+      for (const cleanup of glowCleanups) cleanup();
     };
 
     if (reduceMotion) {
@@ -175,7 +262,7 @@ export function ProjectSplits() {
       return () => {
         playback.disconnect();
         preload.disconnect();
-        stopIconTracking();
+        stopHoverEffects();
       };
     }
 
@@ -228,7 +315,7 @@ export function ProjectSplits() {
       revealer.disconnect();
       playback.disconnect();
       preload.disconnect();
-      stopIconTracking();
+      stopHoverEffects();
       ctx.revert();
     };
   }, []);
@@ -236,8 +323,9 @@ export function ProjectSplits() {
   return (
     <div className="projects" id="projects" ref={rootRef} role="region" aria-label="Projects">
       {PROJECTS.map((project) => (
-        <Project key={project.id} project={project} />
+        <Project key={project.id} project={project} onTrailer={openTrailer} />
       ))}
+      {trailer ? <TrailerLightbox trailer={trailer} onClosed={closeTrailer} /> : null}
     </div>
   );
 }

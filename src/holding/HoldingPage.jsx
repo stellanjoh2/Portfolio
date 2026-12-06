@@ -14,7 +14,7 @@ const VIDEO_URL = `${import.meta.env.BASE_URL}microreel.mp4`;
 const INK = "#ffffff";
 const HOVER = "#c4ff00";
 const HERO_DIM_MAX = 0.85;
-const TITLE_WORDS = ["This", "website", "is", "still", "under", "construction"];
+const TITLE_WORDS = ["This", "website", "is", "under", "construction"];
 
 function TitleWord({ word }) {
   return <span className="holding-word">{word}</span>;
@@ -22,18 +22,18 @@ function TitleWord({ word }) {
 
 function TitleWords({ words }) {
   return words.map((word, i) => {
-    if (word === "still") {
+    if (word === "under") {
       return (
-        <span key="still-under" className="holding-keep">
+        <span key="under-construction" className="holding-keep">
           {i > 0 ? " " : null}
-          {/* Desktop 2-line break sits inside the keep group; hidden below desktop so both words share a line. */}
-          <TitleWord word="still" />{" "}
+          {/* Desktop: "This website is" / "under construction". Hidden below desktop so both words share a line. */}
           <br className="holding-title-break" />
-          <TitleWord word="under" />
+          <TitleWord word="under" />{" "}
+          <TitleWord word="construction" />
         </span>
       );
     }
-    if (word === "under") return null;
+    if (word === "construction") return null;
     return (
       <span key={`${word}-${i}`}>
         {i > 0 ? " " : null}

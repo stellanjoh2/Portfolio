@@ -23,12 +23,12 @@
 
   --eyebrow-size: clamp(11px, calc(11px + (100vw - 1920px) * 0.0046875), 14px);
   --title-size: clamp(48px, calc(48px + (100vw - 1920px) * 0.03125), 68px);
-  --lede-size: clamp(18px, calc(18px + (100vw - 1920px) * 0.00625), 22px);
+  --lede-size: clamp(20px, calc(20px + (100vw - 1920px) * 0.00625), 24px);
 
   --ink: #ffffff;
   --ink-body: rgba(255, 255, 255, 0.88);
   --ink-dim: rgba(255, 255, 255, 0.58);
-  --bg: #121212;
+  --bg: #080808;
   /* Orby lime */
   --accent: #c4ff00;
   --placeholder: #202020;
@@ -86,7 +86,7 @@
     --media-radius: calc(24 * var(--u));
     --eyebrow-size: calc(14 * var(--u));
     --title-size: calc(68 * var(--u));
-    --lede-size: calc(22 * var(--u));
+    --lede-size: calc(24 * var(--u));
   }
 
   .project-btn {
@@ -96,16 +96,12 @@
     --btn-gap: calc(8 * var(--u));
     --btn-nudge: calc(4 * var(--u));
     --btn-arrow-shift: calc(9 * var(--u));
-    font-size: calc(16 * var(--u));
+    --btn-arrow-size: calc(18 * var(--u));
+    font-size: calc(17.6 * var(--u));
   }
 
   .project-btn::before {
     border-width: calc(1.5 * var(--u));
-  }
-
-  .project-btn__arrow {
-    width: calc(18 * var(--u));
-    height: calc(18 * var(--u));
   }
 }
 
@@ -151,8 +147,8 @@
 
 .project__lede {
   margin: var(--copy-gap) 0 0;
-  /* Neue Haas Grotesk Text Pro 55 Roman (Adobe Fonts kit). */
-  font-family: "neue-haas-grotesk-text", "Helvetica Neue", Arial, sans-serif;
+  /* Neue Haas Grotesk Display Pro, 400 Roman (Adobe Fonts kit). */
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: 400;
   font-style: normal;
   font-size: var(--lede-size);
@@ -168,7 +164,36 @@
   margin-top: var(--cta-gap);
 }
 
+.project__stage {
+  position: relative;
+  width: 100%;
+}
+
+/* Ambilight — a 64×36 copy of the hovered clip, stretched behind the card and blurred. */
+.project__glow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--media-radius);
+  filter: blur(clamp(36px, 3.5vw, 120px)) saturate(1.5);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.project__stage.is-lit .project__glow {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
 .project__figure {
+  position: relative;
+  z-index: 1;
   margin: 0;
   width: 100%;
   border-radius: var(--media-radius);
@@ -271,6 +296,7 @@
   /* Hover: label nudges 4px, arrow 9px further; the pill widens by the sum so the arrow keeps its padding. */
   --btn-nudge: 4px;
   --btn-arrow-shift: 9px;
+  --btn-arrow-size: 1.125rem;
   --btn-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   display: inline-flex;
@@ -279,11 +305,11 @@
   max-width: 100%;
   min-height: var(--btn-min-h);
   border-radius: 999px;
-  color: var(--accent);
+  color: var(--ink);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: 900;
   font-style: italic;
-  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-size: clamp(0.99rem, 1.21vw, 1.1rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   line-height: 1;
@@ -323,7 +349,8 @@
   pointer-events: none;
   transition:
     transform 0.38s var(--btn-ease),
-    padding-right 0.38s var(--btn-ease);
+    padding-right 0.38s var(--btn-ease),
+    gap 0.38s var(--btn-ease);
 }
 
 .project-btn__label {
@@ -333,15 +360,27 @@
 .project-btn__arrow {
   display: inline-flex;
   flex-shrink: 0;
-  width: 1.125rem;
-  height: 1.125rem;
-  transition: transform 0.38s var(--btn-ease);
+  width: var(--btn-arrow-size);
+  height: var(--btn-arrow-size);
+  transition:
+    transform 0.38s var(--btn-ease),
+    width 0.38s var(--btn-ease),
+    opacity 0.2s ease;
 }
 
+/* Icons keep their full size while the slot animates open, so they slide in instead of squashing. */
 .project-btn__arrow svg {
   display: block;
-  width: 100%;
-  height: 100%;
+  flex-shrink: 0;
+  width: var(--btn-arrow-size);
+  height: var(--btn-arrow-size);
+}
+
+/* Same Phosphor arrow-square-in as the video card hover — "opens another site". */
+.project-btn__arrow--open {
+  background-color: currentColor;
+  -webkit-mask: url("../assets/arrow-square-in.svg") left center / var(--btn-arrow-size) no-repeat;
+  mask: url("../assets/arrow-square-in.svg") left center / var(--btn-arrow-size) no-repeat;
 }
 
 .project-btn:focus-visible {
@@ -350,6 +389,27 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
+  /* Icons only appear on hover; touch screens keep them visible since they can't hover. */
+  .project-btn__inner {
+    gap: 0;
+  }
+
+  .project-btn__arrow {
+    width: 0;
+    opacity: 0;
+  }
+
+  .project-btn:hover .project-btn__inner,
+  .project-btn:focus-visible .project-btn__inner {
+    gap: var(--btn-gap);
+  }
+
+  .project-btn:hover .project-btn__arrow,
+  .project-btn:focus-visible .project-btn__arrow {
+    width: var(--btn-arrow-size);
+    opacity: 1;
+  }
+
   .project-btn:hover {
     color: var(--bg);
   }
@@ -451,5 +511,114 @@
 
   .project__mask {
     min-height: 14rem;
+  }
+}
+
+/* —— Trailer lightbox (portaled to body) — port of Orby's marketing trailer lightbox —— */
+html.trailer-open,
+html.trailer-open body {
+  overflow: hidden;
+}
+
+.trailer-lightbox {
+  --lightbox-blur: 0px;
+  --lightbox-inset: 1.25rem;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(var(--lightbox-inset), env(safe-area-inset-top, 0px))
+    max(var(--lightbox-inset), env(safe-area-inset-right, 0px))
+    max(var(--lightbox-inset), env(safe-area-inset-bottom, 0px))
+    max(var(--lightbox-inset), env(safe-area-inset-left, 0px));
+  background: color-mix(in srgb, #080808 72%, transparent);
+  backdrop-filter: blur(var(--lightbox-blur));
+  -webkit-backdrop-filter: blur(var(--lightbox-blur));
+}
+
+.trailer-lightbox__scrim {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.trailer-lightbox__frame {
+  position: relative;
+  z-index: 1;
+  width: min(1920px, calc(100vw - 2 * var(--lightbox-inset)), calc((100vh - 2 * var(--lightbox-inset)) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  border-radius: clamp(10px, 1.2vw, 20px);
+  overflow: hidden;
+  background: #080808;
+  box-shadow:
+    0 24px 80px color-mix(in srgb, #080808 55%, transparent),
+    0 0 0 1px color-mix(in srgb, #fff 8%, transparent);
+}
+
+.trailer-lightbox__iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #080808;
+  transition: opacity 0.2s ease;
+}
+
+/* Iframe documents paint white until Framerate loads; keep the black frame showing. */
+.trailer-lightbox__frame.is-loading .trailer-lightbox__iframe {
+  opacity: 0;
+}
+
+.trailer-lightbox__close {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, #080808 55%, transparent);
+  color: #fff;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition:
+    background-color 0.18s ease,
+    color 0.18s ease;
+}
+
+.trailer-lightbox__close:hover {
+  background: color-mix(in srgb, #080808 72%, transparent);
+  color: #c4ff00;
+}
+
+.trailer-lightbox__close:focus {
+  outline: none;
+}
+
+.trailer-lightbox__close:focus-visible {
+  outline: 2px solid color-mix(in srgb, #fff 55%, transparent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 899px) {
+  .trailer-lightbox {
+    --lightbox-inset: 0.75rem;
+  }
+
+  .trailer-lightbox__frame {
+    border-radius: 12px;
   }
 }

@@ -27,6 +27,7 @@ html {
 }
 
 html.holding-page {
+  --bg: #080808;
   overflow-x: clip;
   overflow-y: auto;
   overscroll-behavior-y: none;
@@ -139,12 +140,12 @@ body {
   display: inline-block;
 }
 
-/* Keeps "still under" on one line when the soft break below is hidden (phone/tablet). */
+/* Keeps "under construction" on one line when the soft break below is hidden (phone/tablet). */
 .holding-title .holding-keep {
   white-space: nowrap;
 }
 
-/* Soft break for desktop 2-line title; off on phone/tablet so "still under" can share a line. */
+/* Soft break for desktop 2-line title; off on phone/tablet so "under construction" can share a line. */
 @media (max-width: 1400px) {
   .holding-title-break {
     display: none;
@@ -277,7 +278,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 7;
-  background: #000;
+  background: #080808;
   opacity: 0;
   pointer-events: none;
   will-change: opacity;

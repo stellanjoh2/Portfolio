@@ -2,6 +2,9 @@
 // `eyebrow` is the category preheader (Personal Project, Showreel, …).
 
 const media = (file) => `${import.meta.env.BASE_URL}projects/${file}`;
+// Framerate player in the minimal white theme; `trailerHref` stays as the open-in-new-tab fallback.
+const framerateEmbed = (id) =>
+  `https://framerate.tv/embed/${id}?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal`;
 
 export const PROJECTS = [
   {
@@ -13,10 +16,11 @@ export const PROJECTS = [
     layout: "media-right",
     videoSrc: media("orby-promo.mp4"),
     imageAlt: "Orby virtual studio — lighting and grading a 3D model in the browser",
-    ctaLabel: "Launch application",
+    ctaLabel: "Launch website",
     ctaHref: "https://orby.studio",
     trailerLabel: "Watch Trailer",
-    trailerHref: "https://framerate.tv/watch/vG6YDVbI",
+    trailerHref: "https://framerate.tv/watch/BHQ85gUH",
+    trailerEmbed: framerateEmbed("b1692800-11a5-432c-bbd4-4f76e3746f4c"),
   },
   {
     id: "ultrapilled",
@@ -27,7 +31,7 @@ export const PROJECTS = [
     layout: "media-left",
     videoSrc: media("ultrapilled-promo.mp4"),
     imageAlt: "Ultrapilled physics playground — text pills and media in motion",
-    ctaLabel: "Launch application",
+    ctaLabel: "Launch website",
     ctaHref: "https://ultrapilled.com",
   },
   {
@@ -39,7 +43,7 @@ export const PROJECTS = [
     layout: "media-right",
     videoSrc: media("mozayk-promo.mp4"),
     imageAlt: "Mozayk mosaic generator — abstract grid mosaics",
-    ctaLabel: "Launch application",
+    ctaLabel: "Launch website",
     ctaHref: "https://mozayk.design/",
   },
   {
@@ -51,9 +55,10 @@ export const PROJECTS = [
     layout: "media-left",
     videoSrc: media("lx01-promo.mp4"),
     imageAlt: "LX01 speech synthesizer — robotic voice vocoder",
-    ctaLabel: "Launch application",
+    ctaLabel: "Launch website",
     ctaHref: "https://stellanjoh2.github.io/Cyborg/",
     trailerLabel: "Watch Trailer",
     trailerHref: "https://framerate.tv/watch/vG6YDVbI",
+    trailerEmbed: framerateEmbed("fa867539-7ea1-41fa-9a7b-47bc35ee6d9f"),
   },
 ];
