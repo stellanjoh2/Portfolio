@@ -3,7 +3,7 @@
 
 const media = (file) => `${import.meta.env.BASE_URL}projects/${file}`;
 // Framerate player in the minimal white theme; `trailerHref` stays as the open-in-new-tab fallback.
-const framerateEmbed = (id) =>
+export const framerateEmbed = (id) =>
   `https://framerate.tv/embed/${id}?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal`;
 
 export const PROJECTS = [

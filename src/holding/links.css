@@ -1,0 +1,189 @@
+/* "Additional Links" — full-screen typographic link list below the project splits. */
+
+.links {
+  --links-ink: #ffffff;
+  --links-paint: #202020;
+  position: relative;
+  z-index: 1;
+  background: var(--brand-accent);
+}
+
+/*
+ * The accent lives on .links, outside this isolated group, so the frame's difference blend
+ * only sees the S: text keeps its own colour over empty space and inverts over the mesh.
+ */
+.links__panel {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(32px, 7svh) max(48px, 3vw);
+}
+
+/*
+ * Desktop curtain: the section is an in-flow window and the panel is pinned to the viewport
+ * behind it, so the content above scrolls away to uncover a still footer.
+ * clip-path (unlike overflow) also clips fixed-position descendants.
+ */
+@media (min-width: 900px) {
+  .links {
+    height: 100vh;
+    height: 100svh;
+    clip-path: inset(0);
+  }
+
+  .links__panel {
+    position: fixed;
+    inset: auto 0 0;
+    height: 100vh;
+    height: 100svh;
+  }
+}
+
+/* Spinning extruded S (WebGL) — above the section background, below the type. */
+.links__mark {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.links__mark canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.links__frame {
+  mix-blend-mode: difference;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: max(16px, 1.25vw);
+}
+
+/* Same mono preheader as the project eyebrows. */
+.links__title {
+  grid-column: 2 / -2;
+  margin: 0 0 clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px);
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  /* 66px at 1920, 84px at 2560+. */
+  font-size: clamp(28px, 3.44vw, 84px);
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: var(--links-ink);
+}
+
+.links__list {
+  grid-column: 2 / -2;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  /* Same type as the hero's .holding-title — sized to the content frame. */
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: min(22vw, 17.6vh, 17.6svh);
+  line-height: 0.8925;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+
+/*
+ * Hover paints a white copy of the label in from the left and nudges the word right
+ * (both easeInOutQuart). The clip box overhangs by --bleed so italic glyphs aren't cut.
+ * Both live on the inner label; GSAP owns the link's transforms for the reveal.
+ */
+.links__link {
+  display: inline-block;
+  color: var(--links-ink);
+  text-decoration: none;
+}
+
+.links__label {
+  --bleed: 0.2em;
+  --paint-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  position: relative;
+  display: inline-block;
+  transition: translate 0.45s var(--paint-ease);
+}
+
+.links__label::after {
+  content: attr(data-label);
+  position: absolute;
+  inset: 0;
+  color: var(--links-paint);
+  clip-path: inset(calc(-1 * var(--bleed)) calc(100% + var(--bleed)) calc(-1 * var(--bleed)) calc(-1 * var(--bleed)));
+  transition: clip-path 0.6s var(--paint-ease);
+  pointer-events: none;
+}
+
+.links__link:hover .links__label,
+.links__link:focus-visible .links__label {
+  translate: 0.15em 0;
+}
+
+.links__link:hover .links__label::after,
+.links__link:focus-visible .links__label::after {
+  clip-path: inset(calc(-1 * var(--bleed)));
+}
+
+.links__link:focus-visible {
+  outline: 2px solid var(--links-ink);
+  outline-offset: 0.05em;
+}
+
+/* Same Phosphor arrow-square-in cursor as the video cards; follows the pointer via --x/--y. */
+.links__open {
+  --open-size: max(72px, min(calc(192 * 100vw / 2560), calc(192 * 100vh / 1440)));
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: var(--open-size);
+  height: var(--open-size);
+  background-color: var(--links-ink);
+  -webkit-mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
+  mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
+  mix-blend-mode: difference;
+  opacity: 0;
+  translate: calc(var(--x, -999px) - 50%) calc(var(--y, -999px) - 50%);
+  scale: 0.7;
+  transition:
+    opacity 0.2s ease,
+    scale 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  will-change: translate;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .links__link {
+    cursor: none;
+  }
+
+  .links:has(.links__link:hover) .links__open {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+@media (max-width: 899px) {
+  .links__panel {
+    padding-inline: clamp(1.25rem, 5vw, 1.5rem);
+  }
+
+  .links__title,
+  .links__list {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 920px) and (orientation: portrait) {
+  .links__list {
+    font-size: min(15vw, 9vh, 9svh);
+  }
+}

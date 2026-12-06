@@ -1,0 +1,10 @@
+/*
+ * Brand accent — the one place to swap it. Everything on the holding page reads these,
+ * including the WebGL hero's hover (via getComputedStyle).
+ */
+:root {
+  /* Orby Purple */
+  --brand-accent: #3b00ff;
+  /* Text and icons that sit on a solid accent fill. */
+  --brand-on-accent: #ffffff;
+}

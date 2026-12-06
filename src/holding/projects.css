@@ -29,8 +29,7 @@
   --ink-body: rgba(255, 255, 255, 0.88);
   --ink-dim: rgba(255, 255, 255, 0.58);
   --bg: #080808;
-  /* Orby lime */
-  --accent: #c4ff00;
+  --accent: var(--brand-accent);
   --placeholder: #202020;
 
   position: relative;
@@ -238,7 +237,7 @@
 }
 
 /*
- * "Opens elsewhere" cue — Phosphor arrow-square-in (regular), Orby lime — that replaces the
+ * "Opens elsewhere" cue — Phosphor arrow-square-in (regular), brand accent — that replaces the
  * cursor over the card. Centred on the pointer (the arrow tip sits near the middle).
  * 192px @ 2560×1440, scaled by the tighter of width/height (~108px @ 1440×900), floor 72px.
  * Position lives in `translate` (instant) so only `scale`/opacity animate.
@@ -411,7 +410,7 @@
   }
 
   .project-btn:hover {
-    color: var(--bg);
+    color: var(--brand-on-accent);
   }
 
   .project-btn:hover .project-btn__fill {
@@ -601,7 +600,7 @@ html.trailer-open body {
 
 .trailer-lightbox__close:hover {
   background: color-mix(in srgb, #080808 72%, transparent);
-  color: #c4ff00;
+  color: var(--brand-accent);
 }
 
 .trailer-lightbox__close:focus {

@@ -10,7 +10,7 @@ import { FXAAShader } from "three/addons/shaders/FXAAShader.js";
 import { createHolographicMaterial } from "./holographic.js";
 
 // Values from the Orby scene export (Excavator, holographic look).
-const LOOK = {
+export const LOOK = {
   shaderAnimationSpeed: 0.4,
   patternScale: 0.5,
   intensity: 0.25,

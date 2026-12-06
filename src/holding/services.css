@@ -1,0 +1,65 @@
+/* "Services" — full-screen typographic statement above the additional links. */
+
+.services {
+  /* Same vertical rhythm as .projects (--gap-big). */
+  --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
+
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: max(16px, 1.25vw);
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: var(--gap-big) max(48px, 3vw);
+  background: #ffffff;
+  color: #202020;
+}
+
+@media (min-width: 2561px) {
+  .services {
+    --u: min(calc(100vw / 2560), calc(100vh / 1440));
+    --gap-big: calc(192 * var(--u));
+  }
+}
+
+@media (max-width: 899px) {
+  .services {
+    --gap-big: 96px;
+    padding-inline: clamp(1.25rem, 5vw, 1.5rem);
+  }
+
+  .services__body {
+    grid-column: 1 / -1;
+  }
+}
+
+.services__body {
+  grid-column: 2 / -2;
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  /* 104px at 1920 and up; scales down with width, and with height on short laptops. */
+  font-size: clamp(28px, min(5.42vw, 9.6vh, 9.6svh), 104px);
+  line-height: 1;
+  letter-spacing: -0.015em;
+}
+
+.services__body p {
+  margin: 0;
+}
+
+.services__body p + p {
+  margin-top: 0.85em;
+}
+
+.services__word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.services__mark {
+  color: var(--brand-accent);
+  background: none;
+}

@@ -1,18 +1,32 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import logoUrl from "../assets/s-logo.svg?url";
 import { mountHoldingScene } from "./scene.js";
 import { markImagesReady, paintUiMask } from "./uiMask.js";
 import { ProjectSplits } from "./ProjectSplits.jsx";
+import { Services } from "./Services.jsx";
+import { AdditionalLinks } from "./AdditionalLinks.jsx";
+import { TrailerLightbox } from "./TrailerLightbox.jsx";
+import { framerateEmbed } from "./projects.js";
 
-const SHOWREEL_URL = "https://framerate.tv/watch/4Msh9IGs";
-const PRE_EPIC_URL = "https://framerate.tv/watch/gUFI1zZQ";
+// `href` stays as the open-in-new-tab fallback for modified clicks.
+const REELS = [
+  {
+    title: "2020–2026 Showreel",
+    href: "https://framerate.tv/watch/4Msh9IGs",
+    embed: framerateEmbed("6fb755f0-af82-4744-9eef-40e383b78abd"),
+  },
+  {
+    title: "Pre-Epic Works",
+    href: "https://framerate.tv/watch/gUFI1zZQ",
+    embed: framerateEmbed("7bdeaafa-b335-4a94-b39c-995ad0c02a79"),
+  },
+];
 // Matches Orby's marketing hero: the cue fades once the page has scrolled this far.
 const SCROLL_CUE_FADE_PX = 48;
 const MODEL_URL = `${import.meta.env.BASE_URL}excavator.glb`;
 const VIDEO_URL = `${import.meta.env.BASE_URL}microreel.mp4`;
 const INK = "#ffffff";
-const HOVER = "#c4ff00";
 const HERO_DIM_MAX = 0.85;
 const TITLE_WORDS = ["This", "website", "is", "under", "construction"];
 
@@ -53,6 +67,23 @@ export function HoldingPage() {
   const dimRef = useRef(null);
   const cueRef = useRef(null);
   const [ready, setReady] = useState(false);
+  const [reel, setReel] = useState(null);
+  const reelTriggerRef = useRef(null);
+  const reelOpenRef = useRef(false);
+
+  // Plain clicks open the lightbox; modified clicks keep the browser's new-tab behaviour.
+  const openReel = (e, item) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    reelTriggerRef.current = e.currentTarget;
+    setReel(item);
+  };
+
+  const closeReel = useCallback(() => {
+    setReel(null);
+    reelTriggerRef.current?.focus({ preventScroll: true });
+    reelTriggerRef.current = null;
+  }, []);
 
   useEffect(() => {
     // The editor locks the document; the holding page scrolls into the project list.
@@ -65,6 +96,8 @@ export function HoldingPage() {
     const links = [...nav.querySelectorAll("a")];
     const words = [...titleRef.current.querySelectorAll(".holding-word")];
     let hovered = null;
+    // The overlay is painted on a canvas, so the brand accent comes from CSS at runtime.
+    const HOVER = getComputedStyle(document.documentElement).getPropertyValue("--brand-accent").trim();
 
     const paintOverlay = (canvas, dpr) =>
       paintUiMask(canvas, sceneRef.current, {
@@ -88,7 +121,7 @@ export function HoldingPage() {
     // its last frame and dims as the project list slides over it.
     const onScroll = () => {
       const y = window.scrollY;
-      scene.setActive(y <= 0);
+      scene.setActive(y <= 0 && !reelOpenRef.current);
       const progress = Math.min(1, Math.max(0, y / sceneRef.current.clientHeight));
       dimRef.current.style.opacity = String(progress * HERO_DIM_MAX);
       cueRef.current.classList.toggle("is-faded", y > SCROLL_CUE_FADE_PX);
@@ -174,6 +207,21 @@ export function HoldingPage() {
     return () => ctx.revert();
   }, [ready]);
 
+  // While a reel plays, freeze the WebGL hero and every page clip; resume them on close.
+  useEffect(() => {
+    if (!reel) return;
+    reelOpenRef.current = true;
+    sceneApiRef.current?.setActive(false);
+    const playing = [...document.querySelectorAll("video")].filter((v) => !v.paused);
+    for (const video of playing) video.pause();
+
+    return () => {
+      reelOpenRef.current = false;
+      sceneApiRef.current?.setActive(window.scrollY <= 0);
+      for (const video of playing) video.play().catch(() => {});
+    };
+  }, [reel]);
+
   return (
     <div className="shell">
       <div className={ready ? "hero hero--holding is-blended" : "hero hero--holding"}>
@@ -185,12 +233,18 @@ export function HoldingPage() {
             <TitleWords words={TITLE_WORDS} />
           </h1>
           <nav className="site-nav" ref={navRef}>
-            <a className="site-contact" href={SHOWREEL_URL} target="_blank" rel="noopener noreferrer">
-              2020–2026 Showreel
-            </a>
-            <a className="site-contact" href={PRE_EPIC_URL} target="_blank" rel="noopener noreferrer">
-              Pre-Epic Works
-            </a>
+            {REELS.map((item) => (
+              <a
+                key={item.href}
+                className="site-contact"
+                href={item.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={(e) => openReel(e, item)}
+              >
+                {item.title}
+              </a>
+            ))}
           </nav>
         </div>
         <button
@@ -205,6 +259,9 @@ export function HoldingPage() {
         </button>
       </div>
       <ProjectSplits />
+      <Services />
+      <AdditionalLinks />
+      {reel ? <TrailerLightbox trailer={reel} onClosed={closeReel} /> : null}
     </div>
   );
 }

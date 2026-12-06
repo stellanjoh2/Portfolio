@@ -1,0 +1,122 @@
+import * as THREE from "three";
+import { SVGLoader } from "three/addons/loaders/SVGLoader.js";
+import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
+import logoSvg from "../assets/s-logo.svg?raw";
+import { createHolographicMaterial } from "./holographic.js";
+import { LOOK } from "./scene.js";
+
+const REVOLUTION_SECONDS = 10;
+const FILL_HEIGHT = 0.85; // share of the host's height the mark spans
+const FILL_WIDTH = 0.95; // cap on narrow screens so the widest pose stays in frame
+const MARK_HEIGHT = 2; // world units; matches the excavator's fit so the shader pattern reads the same
+const FOV = 30;
+const REDUCED_MOTION_ANGLE = 0.45; // rad; a static three-quarter pose shows the extrusion
+// In SVG units (the logo viewBox is 198 × 248.77).
+const EXTRUDE = {
+  depth: 42,
+  bevelEnabled: true,
+  bevelThickness: 1,
+  bevelSize: 1,
+  bevelSegments: 1,
+  curveSegments: 32,
+};
+// Blender's auto-smooth default: curve segments blend, the 45° chamfer and 60° corners stay hard.
+const CREASE_ANGLE = THREE.MathUtils.degToRad(30);
+
+function buildGeometry() {
+  const shapes = new SVGLoader().parse(logoSvg).paths.flatMap((path) => path.toShapes(true));
+  let geometry = new THREE.ExtrudeGeometry(shapes, EXTRUDE);
+  // SVG y points down; a half-turn about X flips it upright without inverting the winding.
+  geometry.rotateX(Math.PI);
+  geometry.center();
+  geometry.computeBoundingBox();
+  const size = geometry.boundingBox.getSize(new THREE.Vector3());
+  geometry.scale(MARK_HEIGHT / size.y, MARK_HEIGHT / size.y, MARK_HEIGHT / size.y);
+  const creased = toCreasedNormals(geometry, CREASE_ANGLE);
+  geometry.dispose();
+  geometry = creased;
+  geometry.computeBoundingBox();
+  return geometry;
+}
+
+/**
+ * Extruded S mark in the excavator's holographic material, spinning about Y on a transparent canvas.
+ * Renders only while visibilityTarget (default: host) is on screen.
+ * @param {HTMLElement} host
+ * @param {{ visibilityTarget?: HTMLElement }} [opts]
+ */
+export function mountSpinningMark(host, { visibilityTarget = host } = {}) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1;
+  host.appendChild(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 100);
+  const geometry = buildGeometry();
+  const material = createHolographicMaterial(LOOK);
+  const mesh = new THREE.Mesh(geometry, material);
+  mesh.rotation.y = reduceMotion ? REDUCED_MOTION_ANGLE : 0;
+  scene.add(mesh);
+
+  const markSize = geometry.boundingBox.getSize(new THREE.Vector3());
+  const halfTan = Math.tan(THREE.MathUtils.degToRad(FOV / 2));
+
+  function resize() {
+    const w = host.clientWidth || 1;
+    const h = host.clientHeight || 1;
+    const aspect = w / h;
+    renderer.setSize(w, h, false);
+    camera.aspect = aspect;
+    camera.updateProjectionMatrix();
+    const viewHeight = Math.max(markSize.y / FILL_HEIGHT, markSize.x / (FILL_WIDTH * aspect));
+    camera.position.set(0, 0, viewHeight / (2 * halfTan));
+    camera.lookAt(0, 0, 0);
+    if (!running) renderer.render(scene, camera);
+  }
+
+  const timer = new THREE.Timer();
+  timer.connect(document);
+  let elapsed = 0;
+  let running = false;
+
+  function frame(now) {
+    timer.update(now);
+    const delta = Math.min(timer.getDelta(), 0.1);
+    elapsed += delta;
+    material.uniforms.uTime.value = elapsed * LOOK.shaderAnimationSpeed;
+    if (!reduceMotion) mesh.rotation.y = (elapsed / REVOLUTION_SECONDS) * Math.PI * 2;
+    renderer.render(scene, camera);
+  }
+
+  function setRunning(next) {
+    if (next === running) return;
+    running = next;
+    if (running) timer.reset();
+    renderer.setAnimationLoop(running ? frame : null);
+  }
+
+  const ro = new ResizeObserver(resize);
+  ro.observe(host);
+  resize();
+
+  const io = new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting));
+  io.observe(visibilityTarget);
+
+  return {
+    dispose() {
+      io.disconnect();
+      ro.disconnect();
+      renderer.setAnimationLoop(null);
+      timer.dispose();
+      geometry.dispose();
+      material.dispose();
+      renderer.dispose();
+      renderer.domElement.remove();
+    },
+  };
+}

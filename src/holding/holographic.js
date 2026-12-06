@@ -87,6 +87,9 @@ void main() {
   // NaN/Inf fails every comparison; one bad pixel turns into a black block after the bloom blur.
   if (!(col.r < 1e4 && col.g < 1e4 && col.b < 1e4)) col = vec3(0.0);
   gl_FragColor = vec4(col, 1.0);
+  // No-ops inside the hero's composer (render targets skip them); active when drawn straight to a canvas.
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
 }
 `;
 
