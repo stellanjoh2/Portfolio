@@ -105,9 +105,11 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
   controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.enablePan = false;
+  // Wheel and pinch scroll the page down to the projects instead of dollying the camera.
+  controls.enableZoom = false;
   controls.target.copy(CAMERA.target);
-  controls.minDistance = 0.6;
-  controls.maxDistance = 6;
+  // OrbitControls sets touch-action: none inline, which would trap touch scrolling on the hero.
+  renderer.domElement.style.touchAction = "pan-y";
   controls.minPolarAngle = 0.15;
   controls.maxPolarAngle = Math.PI - 0.15;
 
@@ -201,6 +203,7 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
   scene.add(pivot);
 
   let disposed = false;
+  let active = true;
   new GLTFLoader().load(modelUrl, (gltf) => {
     if (disposed) return;
     const model = gltf.scene;
@@ -247,6 +250,11 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
     // GPU storage is allocated at the first upload's size; a resized canvas needs a fresh texture.
     if (overlayCanvas.width !== width || overlayCanvas.height !== height) overlayTexture.dispose();
     overlayTexture.needsUpdate = true;
+    // Resizing clears the canvas, and hover colours live in the overlay; redraw the frozen frame.
+    if (!active && !disposed) {
+      if (videoUrl) renderMask();
+      composer.render();
+    }
   }
 
   const ro = new ResizeObserver(resize);
@@ -280,7 +288,7 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
     camera.position.setFromSpherical(orbit).add(controls.target);
   }
 
-  renderer.setAnimationLoop((now) => {
+  function frame(now) {
     timer.update(now);
     const delta = Math.min(timer.getDelta(), 0.1);
     elapsed += delta;
@@ -295,10 +303,26 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
     controls.update();
     if (videoUrl) renderMask();
     composer.render();
-  });
+  }
+  renderer.setAnimationLoop(frame);
+
+  // Freeze rendering and the background clip while the hero is hidden.
+  function setActive(next) {
+    if (disposed || next === active) return;
+    active = next;
+    if (active) {
+      timer.reset();
+      renderer.setAnimationLoop(frame);
+      if (videoUrl && !reduceMotion) playVideo();
+    } else {
+      renderer.setAnimationLoop(null);
+      video.pause();
+    }
+  }
 
   return {
     repaintOverlay,
+    setActive,
     /** GSAP targets for the entry sequence: videoMix.value, modelScale.{x,y,z}. */
     intro: {
       videoMix: overlay.uniforms.uVideoMix,

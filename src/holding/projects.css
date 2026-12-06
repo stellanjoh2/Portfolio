@@ -1,0 +1,455 @@
+/*
+ * Mini-portfolio below the hero — port of Orby's marketing "Other projects" splits
+ * (meshgl styles/marketing/04-split.css, 10-in-progress.css), inverted to white on dark.
+ */
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/GeistMono-Light.woff2") format("woff2");
+  font-weight: 300 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+.projects {
+  /* Frame inset — same ramp as Orby's --orby-home-padding-x (10.25vw ≤1710 → 1790px column @ 2560). */
+  --pad-x: calc(100vw * (1 - 0.795) / 2);
+  /* Linear ramps anchored at 1920 → 2560 (Orby's wide-type ramp), clamped at both ends. */
+  --col-gap: clamp(48px, calc(94px + (100vw - 1920px) * 0.028125), 112px);
+  --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
+  --copy-gap: clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px);
+  --cta-gap: 54px;
+  --media-radius: clamp(12px, 1.667vw, 24px);
+
+  --eyebrow-size: clamp(11px, calc(11px + (100vw - 1920px) * 0.0046875), 14px);
+  --title-size: clamp(48px, calc(48px + (100vw - 1920px) * 0.03125), 68px);
+  --lede-size: clamp(18px, calc(18px + (100vw - 1920px) * 0.00625), 22px);
+
+  --ink: #ffffff;
+  --ink-body: rgba(255, 255, 255, 0.88);
+  --ink-dim: rgba(255, 255, 255, 0.58);
+  --bg: #121212;
+  /* Orby lime */
+  --accent: #c4ff00;
+  --placeholder: #202020;
+
+  position: relative;
+  z-index: 1;
+  padding: var(--gap-big) 0 0;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: clip;
+}
+
+@media (min-width: 1710px) and (max-width: 1919px) {
+  .projects {
+    /* ~175px @ 1710 → ~329px @ 1920 (linearised Orby narrow-content ratio). */
+    --pad-x: calc(175.3px + (100vw - 1710px) * 0.7333);
+  }
+}
+
+@media (min-width: 1920px) {
+  .projects {
+    /* ~329px @ 1920 → 385px @ 2560. */
+    --pad-x: calc(329.3px + (100vw - 1920px) * 0.0886);
+  }
+}
+
+@media (min-width: 2560px) {
+  .projects {
+    --pad-x: calc((100vw - 1790px) / 2);
+  }
+}
+
+/*
+ * Small laptops — headlines keep shrinking below 1440 wide and below 900 tall
+ * (48px @ 1440×900, ~41px @ 768 tall, ~36px @ 1024 wide).
+ */
+@media (max-width: 1919px) {
+  .projects {
+    --title-size: clamp(34px, min(calc(48px + (100vw - 1440px) * 0.02885), 5.333vh), 48px);
+  }
+}
+
+/*
+ * Ultra-wide / 4K — scale the 2560 layout with the viewport (Orby's 14-ultra-wide.css idea).
+ * --u is 1px at 2560×1440; capped by height so 3440×1440 ultrawides keep the 2560 sizes.
+ */
+@media (min-width: 2561px) {
+  .projects {
+    --u: min(calc(100vw / 2560), calc(100vh / 1440));
+    --pad-x: calc((100vw - 1790 * var(--u)) / 2);
+    --col-gap: calc(112 * var(--u));
+    --gap-big: calc(192 * var(--u));
+    --copy-gap: calc(36 * var(--u));
+    --cta-gap: calc(54 * var(--u));
+    --media-radius: calc(24 * var(--u));
+    --eyebrow-size: calc(14 * var(--u));
+    --title-size: calc(68 * var(--u));
+    --lede-size: calc(22 * var(--u));
+  }
+
+  .project-btn {
+    --btn-min-h: calc(64 * var(--u));
+    --btn-pad-block: calc(24 * var(--u));
+    --btn-pad-inline: calc(28 * var(--u));
+    --btn-gap: calc(8 * var(--u));
+    --btn-nudge: calc(4 * var(--u));
+    --btn-arrow-shift: calc(9 * var(--u));
+    font-size: calc(16 * var(--u));
+  }
+
+  .project-btn::before {
+    border-width: calc(1.5 * var(--u));
+  }
+
+  .project-btn__arrow {
+    width: calc(18 * var(--u));
+    height: calc(18 * var(--u));
+  }
+}
+
+.project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--col-gap);
+  padding: 0 0 var(--gap-big);
+}
+
+.project__copy {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+}
+
+.project__eyebrow {
+  margin: 0 0 var(--copy-gap);
+  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: var(--eyebrow-size);
+  font-weight: 600;
+  letter-spacing: 0.242em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.project__title {
+  margin: 0;
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: var(--title-size);
+  line-height: 0.95;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.project__word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.project__lede {
+  margin: var(--copy-gap) 0 0;
+  /* Neue Haas Grotesk Text Pro 55 Roman (Adobe Fonts kit). */
+  font-family: "neue-haas-grotesk-text", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  font-size: var(--lede-size);
+  line-height: 1.6;
+  color: var(--ink-body);
+}
+
+.project__cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: var(--cta-gap);
+}
+
+.project__figure {
+  margin: 0;
+  width: 100%;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.project__mask {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: inherit;
+  background: var(--bg);
+  isolation: isolate;
+  contain: paint;
+}
+
+.project__ph {
+  position: absolute;
+  inset: 1px;
+  z-index: 0;
+  border-radius: inherit;
+  background: var(--placeholder);
+  pointer-events: none;
+}
+
+.project__video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.project__mask {
+  display: block;
+  color: inherit;
+}
+
+/*
+ * "Opens elsewhere" cue — Phosphor arrow-square-in (regular), Orby lime — that replaces the
+ * cursor over the card. Centred on the pointer (the arrow tip sits near the middle).
+ * 192px @ 2560×1440, scaled by the tighter of width/height (~108px @ 1440×900), floor 72px.
+ * Position lives in `translate` (instant) so only `scale`/opacity animate.
+ */
+.project__open {
+  --open-size: max(72px, min(calc(192 * 100vw / 2560), calc(192 * 100vh / 1440)));
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: var(--open-size);
+  height: var(--open-size);
+  background-color: var(--accent);
+  -webkit-mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
+  mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
+  opacity: 0;
+  translate: calc(var(--dx, 0px) - 50%) calc(var(--dy, 0px) - 50%);
+  scale: 0.7;
+  transition:
+    opacity 0.2s ease,
+    scale 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  will-change: translate;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project__mask {
+    cursor: none;
+  }
+
+  .project__mask:hover .project__open,
+  .project__mask:focus-visible .project__open {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.project__mask:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  outline-offset: -2px;
+}
+
+/* Reduced motion: no reveal, media sits on top of the plate as soon as it decodes. */
+.projects.is-static .project__ph {
+  display: none;
+}
+
+/* —— Mono pill CTA (Orby .orby-magic-btn--mono, inverted for black) —— */
+.project-btn {
+  /* Orby's 0.78 → 1 pill scale over 1920 → 2560, expanded per property. */
+  --btn-min-h: clamp(49.92px, calc(49.92px + (100vw - 1920px) * 0.022), 64px);
+  --btn-pad-block: clamp(18.72px, calc(18.72px + (100vw - 1920px) * 0.00825), 24px);
+  --btn-pad-inline: clamp(21.84px, calc(21.84px + (100vw - 1920px) * 0.009625), 28px);
+  --btn-gap: clamp(6.24px, calc(6.24px + (100vw - 1920px) * 0.00275), 8px);
+  /* Hover: label nudges 4px, arrow 9px further; the pill widens by the sum so the arrow keeps its padding. */
+  --btn-nudge: 4px;
+  --btn-arrow-shift: 9px;
+  --btn-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: var(--btn-min-h);
+  border-radius: 999px;
+  color: var(--accent);
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  text-decoration: none;
+  isolation: isolate;
+  transition: color 0.16s var(--btn-ease);
+}
+
+.project-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: inherit;
+  border: 1.5px solid var(--accent);
+  pointer-events: none;
+}
+
+.project-btn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s var(--btn-ease);
+}
+
+.project-btn__inner {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--btn-gap);
+  padding: var(--btn-pad-block) var(--btn-pad-inline);
+  pointer-events: none;
+  transition:
+    transform 0.38s var(--btn-ease),
+    padding-right 0.38s var(--btn-ease);
+}
+
+.project-btn__label {
+  white-space: nowrap;
+}
+
+.project-btn__arrow {
+  display: inline-flex;
+  flex-shrink: 0;
+  width: 1.125rem;
+  height: 1.125rem;
+  transition: transform 0.38s var(--btn-ease);
+}
+
+.project-btn__arrow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.project-btn:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--ink) 55%, transparent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .project-btn:hover {
+    color: var(--bg);
+  }
+
+  .project-btn:hover .project-btn__fill {
+    opacity: 1;
+  }
+
+  .project-btn:hover .project-btn__inner {
+    padding-right: calc(var(--btn-pad-inline) + var(--btn-nudge) + var(--btn-arrow-shift));
+    transform: translateX(var(--btn-nudge));
+  }
+
+  .project-btn:hover .project-btn__arrow {
+    transform: translateX(var(--btn-arrow-shift));
+  }
+}
+
+/* —— Desktop: 50/50 split, media bleeds to the viewport edge —— */
+@media (min-width: 900px) {
+  .project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--col-gap);
+  }
+
+  .project__copy {
+    display: flex;
+    align-items: center;
+  }
+
+  /* Body measure stays inside the copy column; headline uses the full column for wrap. */
+  .project__lede {
+    max-width: calc((100vw - var(--col-gap)) / 2 - var(--pad-x));
+  }
+
+  .project__media {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+  }
+
+  .project--media-right .project__copy {
+    padding-left: var(--pad-x);
+  }
+
+  .project--media-right .project__figure {
+    border-radius: var(--media-radius) 0 0 var(--media-radius);
+  }
+
+  .project--media-left .project__media {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .project--media-left .project__copy {
+    grid-column: 2;
+    grid-row: 1;
+    padding-right: var(--pad-x);
+  }
+
+  .project--media-left .project__figure {
+    border-radius: 0 var(--media-radius) var(--media-radius) 0;
+  }
+}
+
+/* Below 2560 — taller frames, cropping the left of the clip (same as Orby splits). */
+@media (min-width: 900px) and (max-width: 2559px) {
+  .project__mask {
+    min-height: clamp(18rem, 34vmin, 26rem);
+    max-height: 37.5rem;
+    aspect-ratio: auto;
+    height: calc((50vw - var(--col-gap) / 2) * 9 / 16);
+  }
+}
+
+/* —— Mobile / tablet: stacked, media first —— */
+@media (max-width: 899px) {
+  .projects {
+    --pad-x: clamp(1.25rem, 5vw, 1.5rem);
+    --gap-big: 96px;
+    --col-gap: 32px;
+    --copy-gap: 20px;
+    --cta-gap: 32px;
+    --title-size: clamp(30px, 8vw, 44px);
+    --lede-size: 17px;
+    --eyebrow-size: 11px;
+  }
+
+  .project {
+    padding-inline: var(--pad-x);
+  }
+
+  .project__media {
+    order: -1;
+  }
+
+  .project__mask {
+    min-height: 14rem;
+  }
+}

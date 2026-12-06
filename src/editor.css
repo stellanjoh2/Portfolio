@@ -11,9 +11,10 @@
   box-sizing: border-box;
 }
 
-*,
-*::before,
-*::after {
+/* Custom pixel cursor for the editor; holding page keeps the native arrow. */
+html:not(.holding-page) *,
+html:not(.holding-page) *::before,
+html:not(.holding-page) *::after {
   cursor: url("./assets/cursor.svg") 0 0, auto;
 }
 
@@ -23,6 +24,12 @@ html {
   overscroll-behavior: none;
   background: var(--bg);
   color: var(--ink);
+}
+
+html.holding-page {
+  overflow-x: clip;
+  overflow-y: auto;
+  overscroll-behavior-y: none;
 }
 
 body,
@@ -117,7 +124,7 @@ body {
   grid-template-rows: 1fr auto 1fr;
   justify-items: center;
   align-items: center;
-  padding-block: max(16px, 3.5dvh);
+  padding-block: max(16px, 3.5svh);
   pointer-events: none;
 }
 
@@ -144,10 +151,136 @@ body {
   }
 }
 
-/* iOS: 100vh includes the area behind the browser toolbars; dvh is the visible viewport. */
+/* iOS: 100vh includes the area behind the browser toolbars. svh is the visible viewport with
+   toolbars shown, and unlike dvh it stays fixed while scrolling, so the WebGL canvas doesn't resize. */
 .hero--holding {
   height: 100vh;
-  height: 100dvh;
+  height: 100svh;
+  /* Pinned in place; the project list scrolls up over it. */
+  position: sticky;
+  top: 0;
+  z-index: 0;
+}
+
+/* "Scroll down" cue — port of Orby's marketing hero cue (09-scroll-cue-responsive.css), white → lime. */
+.scroll-cue {
+  --cue-drop: 5px;
+  position: absolute;
+  left: 50%;
+  bottom: calc(max(1.25rem, env(safe-area-inset-bottom)) + 12px);
+  z-index: 6;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: #fff;
+  transform: translateX(-50%);
+  transition: opacity 0.14s ease-out;
+}
+
+.scroll-cue.is-faded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Same type as the project buttons' labels (.project-btn in projects.css). */
+.scroll-cue__label {
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-size: clamp(0.9rem, 1.1vw, 1rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.scroll-cue__icon {
+  display: block;
+  width: 16px;
+  aspect-ratio: 86.6 / 75;
+  background-color: currentColor;
+  -webkit-mask: url("./assets/arrow-down.svg") center / contain no-repeat;
+  mask: url("./assets/arrow-down.svg") center / contain no-repeat;
+  animation: scroll-cue-drop 1.35s ease-out infinite;
+  transition: filter 0.2s ease;
+}
+
+.scroll-cue:hover,
+.scroll-cue:focus-visible {
+  color: #c4ff00;
+  outline: none;
+}
+
+.scroll-cue:hover .scroll-cue__icon,
+.scroll-cue:focus-visible .scroll-cue__icon {
+  animation-play-state: paused;
+  filter: drop-shadow(0 0 3px #c4ff00) drop-shadow(0 0 10px rgb(196 255 0 / 0.62));
+}
+
+@keyframes scroll-cue-drop {
+  0% {
+    transform: translateY(0);
+  }
+  72% {
+    transform: translateY(var(--cue-drop));
+  }
+  73%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue__icon {
+    animation: none;
+  }
+}
+
+@media (max-width: 920px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+  .scroll-cue {
+    display: none;
+  }
+}
+
+/* Short laptop screens (≤900px tall): equal extra inset top and bottom keeps the headline
+   centred while pulling the nav up clear of the scroll cue. */
+@media (min-width: 921px) and (min-height: 501px) and (max-height: 900px) {
+  .holding-layout {
+    padding-block: calc(max(16px, 3.5svh) + 80px);
+  }
+}
+
+/* Past 2560 the cue scales with the viewport like the rest of the hero (1px at 2560×1440). */
+@media (min-width: 2561px) {
+  .scroll-cue {
+    --u: min(calc(100vw / 2560), calc(100vh / 1440));
+    --cue-drop: calc(5 * var(--u));
+    gap: calc(16 * var(--u));
+    bottom: calc(32 * var(--u));
+  }
+
+  .scroll-cue__label {
+    font-size: calc(16 * var(--u));
+  }
+
+  .scroll-cue__icon {
+    width: calc(16 * var(--u));
+  }
+}
+
+/* Darkens the frozen hero as the project list scrolls over it (opacity set from scroll). */
+.hero-dim {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
 }
 
 /* Once WebGL composites the difference-blended UI, the DOM copies only provide layout, links and a11y. */
@@ -162,7 +295,7 @@ body {
 
 /* ~112px at 1080p → ~225px at 4K; mobile MQ below overrides on narrow portrait. */
 .holding-layout .site-mark {
-  --mark-h: min(10.4vh, 10.4dvh, 7.5vw);
+  --mark-h: min(10.4vh, 10.4svh, 7.5vw);
   position: static;
   width: calc(var(--mark-h) * 198 / 248.77);
   height: var(--mark-h);
@@ -174,7 +307,7 @@ body {
   justify-content: center;
   gap: 0.75em;
   /* ~54px at 1080p → ~108px at 4K */
-  font-size: min(5vw, 5vh, 5dvh);
+  font-size: min(5vw, 5vh, 5svh);
   pointer-events: auto;
 }
 
@@ -220,7 +353,7 @@ body {
   font-weight: 900;
   font-style: italic;
   /* ~190px at 1080p → ~380px at 4K — no pixel cap so it keeps scaling past 1440p. */
-  font-size: min(22vw, 17.6vh, 17.6dvh);
+  font-size: min(22vw, 17.6vh, 17.6svh);
   line-height: 0.85;
   letter-spacing: -0.03em;
   text-align: center;
@@ -231,7 +364,8 @@ body {
   position: absolute;
   inset: 0;
   opacity: 0;
-  touch-action: none;
+  /* Vertical swipes scroll to the projects; horizontal drags still orbit the model. */
+  touch-action: pan-y;
 }
 
 /* Canvas shows as soon as assets are ready; video/model/UI intros are GSAP-driven. */
@@ -253,7 +387,7 @@ body {
 @media (max-width: 920px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
   .holding-layout .site-mark {
     /* 20% larger than the previous 45.5px / 9vh mobile mark. */
-    --mark-h: min(54.6px, 10.8vh, 10.8dvh);
+    --mark-h: min(54.6px, 10.8vh, 10.8svh);
   }
 }
 
@@ -261,13 +395,13 @@ body {
   /* Mark and nav size the outer rows; title centers in the space between so the tall link stack doesn't pull the composition down. */
   .holding-layout {
     grid-template-rows: auto 1fr auto;
-    padding-block: max(20px, 4.5dvh);
+    padding-block: max(20px, 4.5svh);
   }
 
   /* Keep the pre–large-display mobile size (~58px on a 390px phone) so lines stay centered and fit. */
   .holding-title {
     width: 100%;
-    font-size: min(15vw, 9vh, 9dvh);
+    font-size: min(15vw, 9vh, 9svh);
     text-align: center;
   }
 
@@ -276,7 +410,7 @@ body {
     flex-wrap: nowrap;
     align-items: center;
     gap: 0.1em;
-    font-size: min(40px, 8.5vw, 5.5vh, 5.5dvh);
+    font-size: min(40px, 8.5vw, 5.5vh, 5.5svh);
   }
 }
 

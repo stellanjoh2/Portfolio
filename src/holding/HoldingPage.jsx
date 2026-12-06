@@ -3,14 +3,17 @@ import gsap from "gsap";
 import logoUrl from "../assets/s-logo.svg?url";
 import { mountHoldingScene } from "./scene.js";
 import { markImagesReady, paintUiMask } from "./uiMask.js";
+import { ProjectSplits } from "./ProjectSplits.jsx";
 
 const SHOWREEL_URL = "https://framerate.tv/watch/4Msh9IGs";
-// Split so the address never appears verbatim in the bundle for scrapers.
-const EMAIL_HREF = ["mailto:hello", "stellanjohansson.com"].join("@");
+const PRE_EPIC_URL = "https://framerate.tv/watch/gUFI1zZQ";
+// Matches Orby's marketing hero: the cue fades once the page has scrolled this far.
+const SCROLL_CUE_FADE_PX = 48;
 const MODEL_URL = `${import.meta.env.BASE_URL}excavator.glb`;
 const VIDEO_URL = `${import.meta.env.BASE_URL}microreel.mp4`;
 const INK = "#ffffff";
 const HOVER = "#c4ff00";
+const HERO_DIM_MAX = 0.85;
 const TITLE_WORDS = ["This", "website", "is", "still", "under", "construction"];
 
 function TitleWord({ word }) {
@@ -47,7 +50,15 @@ export function HoldingPage() {
   const titleRef = useRef(null);
   const navRef = useRef(null);
   const sceneApiRef = useRef(null);
+  const dimRef = useRef(null);
+  const cueRef = useRef(null);
   const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    // The editor locks the document; the holding page scrolls into the project list.
+    document.documentElement.classList.add("holding-page");
+    return () => document.documentElement.classList.remove("holding-page");
+  }, []);
 
   useEffect(() => {
     const nav = navRef.current;
@@ -73,7 +84,21 @@ export function HoldingPage() {
     });
     sceneApiRef.current = scene;
 
+    // The sticky hero only animates at the top of the page. Once scrolling starts it freezes on
+    // its last frame and dims as the project list slides over it.
+    const onScroll = () => {
+      const y = window.scrollY;
+      scene.setActive(y <= 0);
+      const progress = Math.min(1, Math.max(0, y / sceneRef.current.clientHeight));
+      dimRef.current.style.opacity = String(progress * HERO_DIM_MAX);
+      cueRef.current.classList.toggle("is-faded", y > SCROLL_CUE_FADE_PX);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
     gsap.set([markRef.current, ...words, ...links], { autoAlpha: 0, y: 28 });
+    // Intro drives the cue's children; the button's own opacity belongs to the scroll fade.
+    gsap.set(cueRef.current.children, { autoAlpha: 0 });
 
     const repaint = () => scene.repaintOverlay();
     Promise.all([document.fonts.ready, markImagesReady([logoUrl])]).then(repaint);
@@ -94,6 +119,7 @@ export function HoldingPage() {
     }
 
     return () => {
+      window.removeEventListener("scroll", onScroll);
       document.fonts.removeEventListener("loadingdone", repaint);
       for (const el of hoverables) {
         el.removeEventListener("pointerenter", onEnter);
@@ -123,11 +149,12 @@ export function HoldingPage() {
         gsap.set(videoMix, { value: 1 });
         gsap.set(modelScale, { x: 1, y: 1, z: 1 });
         gsap.set(items, { autoAlpha: 1, y: 0 });
+        gsap.set(cueRef.current.children, { autoAlpha: 1 });
         repaint();
         return;
       }
 
-      // video fade → truck scale → mark, per-word title, then links
+      // video fade → truck scale → mark, per-word title, links, then the scroll cue
       gsap
         .timeline()
         .to(videoMix, { value: 1, duration: 1.2, ease: "power2.out" })
@@ -140,7 +167,8 @@ export function HoldingPage() {
           ease: "power3.out",
           onUpdate: repaint,
           onComplete: repaint,
-        });
+        })
+        .to(cueRef.current.children, { autoAlpha: 1, duration: 0.6, ease: "power2.out" }, "-=0.2");
     }, layoutRef);
 
     return () => ctx.revert();
@@ -150,6 +178,7 @@ export function HoldingPage() {
     <div className="shell">
       <div className={ready ? "hero hero--holding is-blended" : "hero hero--holding"}>
         <div className={ready ? "holding-scene is-ready" : "holding-scene"} ref={sceneRef} />
+        <div className="hero-dim" ref={dimRef} aria-hidden="true" />
         <div className="holding-layout" ref={layoutRef}>
           <div className="site-mark" ref={markRef} aria-hidden="true" />
           <h1 className="holding-title" ref={titleRef}>
@@ -157,25 +186,25 @@ export function HoldingPage() {
           </h1>
           <nav className="site-nav" ref={navRef}>
             <a className="site-contact" href={SHOWREEL_URL} target="_blank" rel="noopener noreferrer">
-              Showreel
+              2020–2026 Showreel
             </a>
-            <a
-              className="site-contact"
-              href="https://www.linkedin.com/in/stellanj/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              LinkedIn
-            </a>
-            <a className="site-contact" href="https://x.com/johstell" target="_blank" rel="noopener noreferrer">
-              X
-            </a>
-            <a className="site-contact" href={EMAIL_HREF}>
-              Email me
+            <a className="site-contact" href={PRE_EPIC_URL} target="_blank" rel="noopener noreferrer">
+              Pre-Epic Works
             </a>
           </nav>
         </div>
+        <button
+          type="button"
+          className="scroll-cue"
+          ref={cueRef}
+          aria-label="Scroll down to projects"
+          onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+        >
+          <span className="scroll-cue__label">Scroll down</span>
+          <span className="scroll-cue__icon" aria-hidden="true" />
+        </button>
       </div>
+      <ProjectSplits />
     </div>
   );
 }
