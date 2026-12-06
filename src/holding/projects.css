@@ -172,6 +172,19 @@
   color: var(--ink-body);
 }
 
+.project__lede-link {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+  transition: color 0.15s ease;
+}
+
+.project__lede-link:hover,
+.project__lede-link:focus-visible {
+  color: var(--accent);
+}
+
 .project__cta {
   display: flex;
   flex-wrap: wrap;

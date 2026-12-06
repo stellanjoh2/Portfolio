@@ -7,16 +7,10 @@ import { ProjectSplits } from "./ProjectSplits.jsx";
 import { Services } from "./Services.jsx";
 import { AdditionalLinks } from "./AdditionalLinks.jsx";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
-import { framerateEmbed } from "./projects.js";
+import { MAIN_REEL } from "./projects.js";
 
 // `href` stays as the open-in-new-tab fallback for modified clicks.
-const REELS = [
-  {
-    title: "2020–2026 Showreel",
-    href: "https://framerate.tv/watch/4Msh9IGs",
-    embed: framerateEmbed("6fb755f0-af82-4744-9eef-40e383b78abd"),
-  },
-];
+const REELS = [MAIN_REEL];
 // Matches Orby's marketing hero: the cue fades once the page has scrolled this far.
 const SCROLL_CUE_FADE_PX = 48;
 const MODEL_URL = `${import.meta.env.BASE_URL}excavator.glb`;

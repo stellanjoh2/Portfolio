@@ -47,6 +47,19 @@ function TitleWords({ text }) {
   );
 }
 
+function Lede({ lede }) {
+  if (!Array.isArray(lede)) return lede;
+  return lede.map((part, i) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <a key={i} className="project__lede-link" href={part.href} target="_blank" rel="noopener noreferrer">
+        {part.label}
+      </a>
+    )
+  );
+}
+
 function ProjectBtn({ label, href, onClick, opensSite = false }) {
   const external = /^https?:\/\//i.test(href);
   return (
@@ -95,7 +108,9 @@ function Project({ project, onTrailer }) {
           <h2 className="project__title" id={`project-${project.id}-title`}>
             <TitleWords text={project.title} />
           </h2>
-          <p className="project__lede">{project.lede}</p>
+          <p className="project__lede">
+            <Lede lede={project.lede} />
+          </p>
           {hasSite || hasTrailer ? (
             <div className="project__cta">
               {hasSite ? <ProjectBtn label={project.ctaLabel} href={project.ctaHref} opensSite /> : null}
