@@ -61,4 +61,18 @@ export const PROJECTS = [
     trailerHref: "https://framerate.tv/watch/vG6YDVbI",
     trailerEmbed: framerateEmbed("fa867539-7ea1-41fa-9a7b-47bc35ee6d9f"),
   },
+  {
+    id: "pre-epic",
+    eyebrow: "Showreel",
+    title: "Pre-Epic Works — Selected work before Epic",
+    lede: "A reel of selected work from the years before I joined Epic Games.",
+    layout: "media-right",
+    // Placeholder preview until a dedicated Pre-Epic clip exists.
+    videoSrc: `${import.meta.env.BASE_URL}microreel.mp4`,
+    imageAlt: "Pre-Epic Works showreel",
+    // No site to launch: the reel itself is the primary action.
+    trailerLabel: "Watch Showreel",
+    trailerHref: "https://framerate.tv/watch/gUFI1zZQ",
+    trailerEmbed: framerateEmbed("7bdeaafa-b335-4a94-b39c-995ad0c02a79"),
+  },
 ];

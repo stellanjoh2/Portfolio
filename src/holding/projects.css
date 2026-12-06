@@ -11,9 +11,47 @@
   font-display: swap;
 }
 
-.projects {
-  /* Frame inset — same ramp as Orby's --orby-home-padding-x (10.25vw ≤1710 → 1790px column @ 2560). */
+/*
+ * Page frame inset — same ramp as Orby's --orby-home-padding-x (10.25vw ≤1710 → 1790px column @ 2560).
+ * Lives on :root so the services and links sections line up with the project copy.
+ */
+:root {
   --pad-x: calc(100vw * (1 - 0.795) / 2);
+}
+
+@media (min-width: 1710px) and (max-width: 1919px) {
+  :root {
+    /* ~175px @ 1710 → ~329px @ 1920 (linearised Orby narrow-content ratio). */
+    --pad-x: calc(175.3px + (100vw - 1710px) * 0.7333);
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    /* ~329px @ 1920 → 385px @ 2560. */
+    --pad-x: calc(329.3px + (100vw - 1920px) * 0.0886);
+  }
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --pad-x: calc((100vw - 1790px) / 2);
+  }
+}
+
+@media (min-width: 2561px) {
+  :root {
+    --pad-x: calc((100vw - 1790 * min(calc(100vw / 2560), calc(100vh / 1440))) / 2);
+  }
+}
+
+@media (max-width: 899px) {
+  :root {
+    --pad-x: clamp(1.25rem, 5vw, 1.5rem);
+  }
+}
+
+.projects {
   /* Linear ramps anchored at 1920 → 2560 (Orby's wide-type ramp), clamped at both ends. */
   --col-gap: clamp(48px, calc(94px + (100vw - 1920px) * 0.028125), 112px);
   --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
@@ -40,26 +78,6 @@
   overflow-x: clip;
 }
 
-@media (min-width: 1710px) and (max-width: 1919px) {
-  .projects {
-    /* ~175px @ 1710 → ~329px @ 1920 (linearised Orby narrow-content ratio). */
-    --pad-x: calc(175.3px + (100vw - 1710px) * 0.7333);
-  }
-}
-
-@media (min-width: 1920px) {
-  .projects {
-    /* ~329px @ 1920 → 385px @ 2560. */
-    --pad-x: calc(329.3px + (100vw - 1920px) * 0.0886);
-  }
-}
-
-@media (min-width: 2560px) {
-  .projects {
-    --pad-x: calc((100vw - 1790px) / 2);
-  }
-}
-
 /*
  * Small laptops — headlines keep shrinking below 1440 wide and below 900 tall
  * (48px @ 1440×900, ~41px @ 768 tall, ~36px @ 1024 wide).
@@ -77,7 +95,6 @@
 @media (min-width: 2561px) {
   .projects {
     --u: min(calc(100vw / 2560), calc(100vh / 1440));
-    --pad-x: calc((100vw - 1790 * var(--u)) / 2);
     --col-gap: calc(112 * var(--u));
     --gap-big: calc(192 * var(--u));
     --copy-gap: calc(36 * var(--u));
@@ -490,7 +507,6 @@
 /* —— Mobile / tablet: stacked, media first —— */
 @media (max-width: 899px) {
   .projects {
-    --pad-x: clamp(1.25rem, 5vw, 1.5rem);
     --gap-big: 96px;
     --col-gap: 32px;
     --copy-gap: 20px;

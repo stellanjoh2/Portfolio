@@ -41,7 +41,8 @@ const CAMERA = {
 const BLOOM = { threshold: 1 * 0.78 + 0.08, strength: 0.2, radius: 0.2, tint: "#ffb3d9" };
 // The Orby framing was authored on a landscape viewport; pull back on narrow screens so the model stays in frame.
 const FRAMING_ASPECT = 1.2;
-const MAX_PORTRAIT_PULLBACK = 2;
+// Only phone-tall aspects hit this cap; 2 / 1.2 draws the excavator 20% larger there.
+const MAX_PORTRAIT_PULLBACK = 2 / 1.2;
 
 // Display-space composite of the finished frame: background video screened under the scene,
 // then the UI overlay (straight alpha) difference-blended on top.

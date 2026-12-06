@@ -19,7 +19,8 @@
   justify-content: center;
   min-height: 100vh;
   min-height: 100svh;
-  padding: max(32px, 7svh) max(48px, 3vw);
+  /* --pad-x is the page frame inset shared with the project copy (projects.css). */
+  padding: max(32px, 7svh) var(--pad-x);
   background: #ffffff;
 }
 
@@ -59,14 +60,9 @@
 
 .links__frame {
   mix-blend-mode: difference;
-  display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  column-gap: max(16px, 1.25vw);
 }
 
-/* Same mono preheader as the project eyebrows. */
 .links__title {
-  grid-column: 2 / -2;
   margin: 0 0 clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   /* 66px at 1920, 84px at 2560+. */
@@ -79,7 +75,6 @@
 }
 
 .links__list {
-  grid-column: 2 / -2;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -168,17 +163,6 @@
   .links:has(.links__link:hover) .links__open {
     opacity: 1;
     scale: 1;
-  }
-}
-
-@media (max-width: 899px) {
-  .links__panel {
-    padding-inline: clamp(1.25rem, 5vw, 1.5rem);
-  }
-
-  .links__title,
-  .links__list {
-    grid-column: 1 / -1;
   }
 }
 

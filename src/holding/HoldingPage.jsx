@@ -16,11 +16,6 @@ const REELS = [
     href: "https://framerate.tv/watch/4Msh9IGs",
     embed: framerateEmbed("6fb755f0-af82-4744-9eef-40e383b78abd"),
   },
-  {
-    title: "Pre-Epic Works",
-    href: "https://framerate.tv/watch/gUFI1zZQ",
-    embed: framerateEmbed("7bdeaafa-b335-4a94-b39c-995ad0c02a79"),
-  },
 ];
 // Matches Orby's marketing hero: the cue fades once the page has scrolled this far.
 const SCROLL_CUE_FADE_PX = 48;

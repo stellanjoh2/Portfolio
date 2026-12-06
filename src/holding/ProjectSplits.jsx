@@ -70,13 +70,19 @@ function ProjectBtn({ label, href, onClick, opensSite = false }) {
 }
 
 function Project({ project, onTrailer }) {
-  const external = /^https?:\/\//i.test(project.ctaHref);
+  const hasSite = Boolean(project.ctaLabel && project.ctaHref);
+  const hasTrailer = Boolean(project.trailerLabel && project.trailerHref);
+  // Reel-only cards (no site) send the clip itself to the trailer.
+  const maskHref = hasSite ? project.ctaHref : project.trailerHref;
+  const maskLabel = hasSite ? project.ctaLabel : project.trailerLabel;
+  const external = /^https?:\/\//i.test(maskHref);
   // Plain clicks open the lightbox; modified clicks keep the browser's new-tab behaviour.
   const openTrailer = (e) => {
     if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     onTrailer(project, e.currentTarget);
   };
+  const trailerClick = project.trailerEmbed ? openTrailer : undefined;
   return (
     <section
       className={`project project--${project.layout}`}
@@ -90,15 +96,11 @@ function Project({ project, onTrailer }) {
             <TitleWords text={project.title} />
           </h2>
           <p className="project__lede">{project.lede}</p>
-          {project.ctaLabel && project.ctaHref ? (
+          {hasSite || hasTrailer ? (
             <div className="project__cta">
-              <ProjectBtn label={project.ctaLabel} href={project.ctaHref} opensSite />
-              {project.trailerLabel && project.trailerHref ? (
-                <ProjectBtn
-                  label={project.trailerLabel}
-                  href={project.trailerHref}
-                  onClick={project.trailerEmbed ? openTrailer : undefined}
-                />
+              {hasSite ? <ProjectBtn label={project.ctaLabel} href={project.ctaHref} opensSite /> : null}
+              {hasTrailer ? (
+                <ProjectBtn label={project.trailerLabel} href={project.trailerHref} onClick={trailerClick} />
               ) : null}
             </div>
           ) : null}
@@ -110,8 +112,9 @@ function Project({ project, onTrailer }) {
           <figure className="project__figure">
             <a
               className="project__mask"
-              href={project.ctaHref}
-              aria-label={`${project.ctaLabel}: ${project.title}`}
+              href={maskHref}
+              onClick={hasSite ? undefined : trailerClick}
+              aria-label={`${maskLabel}: ${project.title}`}
               {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
             >
               <span className="project__ph" aria-hidden="true" />
