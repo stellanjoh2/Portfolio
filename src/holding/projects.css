@@ -525,7 +525,8 @@
   }
 
   .project__mask {
-    min-height: 14rem;
+    aspect-ratio: 1 / 1;
+    min-height: auto;
   }
 }
 
