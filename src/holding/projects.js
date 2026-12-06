@@ -67,8 +67,7 @@ export const PROJECTS = [
     title: "Pre-Epic Works — Selected work before Epic",
     lede: "A reel of selected work from the years before I joined Epic Games.",
     layout: "media-right",
-    // Placeholder preview until a dedicated Pre-Epic clip exists.
-    videoSrc: `${import.meta.env.BASE_URL}microreel.mp4`,
+    videoSrc: media("pre-epic-promo.mp4"),
     imageAlt: "Pre-Epic Works showreel",
     // No site to launch: the reel itself is the primary action.
     trailerLabel: "Watch Showreel",
