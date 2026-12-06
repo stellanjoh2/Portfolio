@@ -400,10 +400,14 @@ body {
     padding-block: max(20px, 4.5svh);
   }
 
-  /* Keep the pre–large-display mobile size (~58px on a 390px phone) so lines stay centered and fit. */
+  .holding-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* "under construction" never wraps and is ~8.15em wide, so size it to the width inside the 24px padding. */
   .holding-title {
     width: 100%;
-    font-size: min(15vw, 9vh, 9svh);
+    font-size: min(calc((100vw - 48px) / 8.2), 9vh, 9svh);
     text-align: center;
   }
 

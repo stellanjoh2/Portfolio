@@ -8,15 +8,17 @@ import { LOOK } from "./scene.js";
 const REVOLUTION_SECONDS = 10;
 const FILL_HEIGHT = 0.85; // share of the host's height the mark spans
 const FILL_WIDTH = 0.95; // cap on narrow screens so the widest pose stays in frame
+const MOBILE_QUERY = "(max-width: 899px)"; // matches the links CSS breakpoint
+const MOBILE_SCALE = 0.75;
 const MARK_HEIGHT = 2; // world units; matches the excavator's fit so the shader pattern reads the same
 const FOV = 30;
 const REDUCED_MOTION_ANGLE = 0.45; // rad; a static three-quarter pose shows the extrusion
 // In SVG units (the logo viewBox is 198 × 248.77).
 const EXTRUDE = {
-  depth: 42,
+  depth: 42.5,
   bevelEnabled: true,
-  bevelThickness: 1,
-  bevelSize: 1,
+  bevelThickness: 0.75,
+  bevelSize: 0.75,
   bevelSegments: 1,
   curveSegments: 32,
 };
@@ -73,7 +75,8 @@ export function mountSpinningMark(host, { visibilityTarget = host } = {}) {
     renderer.setSize(w, h, false);
     camera.aspect = aspect;
     camera.updateProjectionMatrix();
-    const viewHeight = Math.max(markSize.y / FILL_HEIGHT, markSize.x / (FILL_WIDTH * aspect));
+    const scale = window.matchMedia(MOBILE_QUERY).matches ? MOBILE_SCALE : 1;
+    const viewHeight = Math.max(markSize.y / FILL_HEIGHT, markSize.x / (FILL_WIDTH * aspect)) / scale;
     camera.position.set(0, 0, viewHeight / (2 * halfTan));
     camera.lookAt(0, 0, 0);
     if (!running) renderer.render(scene, camera);
@@ -116,6 +119,8 @@ export function mountSpinningMark(host, { visibilityTarget = host } = {}) {
       geometry.dispose();
       material.dispose();
       renderer.dispose();
+      // Browsers cap live WebGL contexts (~16) and kill the oldest — the hero's — once remounts pile up.
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };

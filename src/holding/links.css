@@ -1,18 +1,17 @@
 /* "Additional Links" — full-screen typographic link list below the project splits. */
 
 .links {
-  --links-ink: #ffffff;
-  --links-paint: #202020;
   position: relative;
   z-index: 1;
-  background: var(--brand-accent);
 }
 
 /*
- * The accent lives on .links, outside this isolated group, so the frame's difference blend
- * only sees the S: text keeps its own colour over empty space and inverts over the mesh.
+ * The frame is difference-blended over the white panel and the spinning S, so its colours are
+ * the inverses of what shows on white: #dfdfdf lands on #202020, the inverted secondary on the secondary.
  */
 .links__panel {
+  --links-ink: #dfdfdf;
+  --links-paint: rgb(from var(--brand-secondary) calc(255 - r) calc(255 - g) calc(255 - b));
   position: relative;
   isolation: isolate;
   display: flex;
@@ -21,6 +20,7 @@
   min-height: 100vh;
   min-height: 100svh;
   padding: max(32px, 7svh) max(48px, 3vw);
+  background: #ffffff;
 }
 
 /*

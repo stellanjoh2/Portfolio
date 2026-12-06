@@ -3,8 +3,12 @@
  * including the WebGL hero's hover (via getComputedStyle).
  */
 :root {
-  /* Orby Purple */
-  --brand-accent: #3b00ff;
+  /* Orby Lime */
+  --brand-accent: #c4ff00;
   /* Text and icons that sit on a solid accent fill. */
-  --brand-on-accent: #ffffff;
+  --brand-on-accent: #202020;
+  /* Orby Purple — secondary accent (footer link hovers). */
+  --brand-secondary: #3b00ff;
+  /* Orby Surface Muted */
+  --brand-surface: #202020;
 }

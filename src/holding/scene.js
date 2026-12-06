@@ -346,6 +346,8 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
       maskMaterial.dispose();
       composer.dispose();
       renderer.dispose();
+      // Release the context now rather than at GC, so remounts can't exhaust the browser's context cap.
+      renderer.forceContextLoss();
       renderer.domElement.remove();
     },
   };
