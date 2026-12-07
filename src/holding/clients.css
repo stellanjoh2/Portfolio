@@ -12,8 +12,8 @@
   display: flex;
   align-items: center;
   overflow: hidden;
-  /* Fixed strip height; logos stay vertically centered inside it. */
-  min-height: 720px;
+  /* Cap by viewport height so short screens (e.g. 945p) don't get a near-full black band. */
+  min-height: min(720px, 55svh);
   padding-block: var(--gap-big);
   background: #000000;
   color: #ffffff;
