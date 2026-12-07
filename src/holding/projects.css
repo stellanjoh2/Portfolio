@@ -147,9 +147,10 @@
 
 .project__title {
   margin: 0;
+  /* Neue Haas Grotesk Display Pro 95 Black. */
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: 900;
-  font-style: italic;
+  font-style: normal;
   font-size: var(--title-size);
   line-height: 0.95;
   letter-spacing: 0;
@@ -337,7 +338,7 @@
   color: var(--ink);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: 900;
-  font-style: italic;
+  font-style: normal;
   font-size: clamp(0.99rem, 1.21vw, 1.1rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;

@@ -7,21 +7,25 @@ gsap.registerPlugin(SplitText);
 
 const PARAGRAPHS = [
   <>
-    I work with companies and creative teams to develop{" "}
-    <mark className="services__mark">distinctive brands</mark> and{" "}
-    <mark className="services__mark">flexible visual identity systems</mark> from the ground up.
+    I develop <mark className="services__mark">distinctive brands</mark> and{" "}
+    <mark className="services__mark">flexible visual identity systems</mark>, whether
+    building from scratch or reimagining existing brands through a rebrand.
   </>,
   <>
     I offer focused <mark className="services__mark">2-week design sprints</mark> as well as
-    longer-term collaborations, combining creative direction with hands-on execution.
+    longer-term collaborations, with creative direction and hands-on execution in one.
   </>,
   <>
-    Depending on the scope, I work independently or, for larger projects, bring in trusted web developers, UI/UX
-    designers, motion designers, illustrators and 3D artists from my network — offering the
-    capabilities of a small creative studio with a{" "}
+    For larger projects, I bring in trusted web developers, UI/UX and motion designers,
+    illustrators and 3D artists, so you get the capabilities of a small studio with a{" "}
     <mark className="services__mark">single point of contact</mark>.
   </>,
   <>Based in Gothenburg, Sweden.</>,
+  <>
+    <a className="services__email" href="mailto:hello@stellanjohansson.com">
+      hello@stellanjohansson.com
+    </a>
+  </>,
 ];
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 
