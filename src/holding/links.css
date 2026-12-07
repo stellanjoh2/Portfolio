@@ -7,10 +7,10 @@
 
 /*
  * The frame is difference-blended over the white panel and the spinning S, so its colours are
- * the inverses of what shows on white: #dfdfdf lands on #202020, the inverted secondary on the secondary.
+ * the inverses of what shows on white: #e7e7e7 lands on #181818 (--brand-surface), the inverted secondary on the secondary.
  */
 .links__panel {
-  --links-ink: #dfdfdf;
+  --links-ink: #e7e7e7;
   --links-paint: rgb(from var(--brand-secondary) calc(255 - r) calc(255 - g) calc(255 - b));
   position: relative;
   isolation: isolate;
@@ -70,7 +70,8 @@
 }
 
 .links__title {
-  margin: 0 0 clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px);
+  /* Base gap plus half a line of the title itself (matches .services__title). */
+  margin: 0 0 calc(clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px) + 0.5em);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-size: 54px;
   font-weight: 400;
@@ -146,7 +147,7 @@
   outline-offset: 0.05em;
 }
 
-/* Same Phosphor arrow-square-in cursor as the video cards; follows the pointer via --x/--y. */
+/* Same Phosphor arrow-circle-up-right cursor as the video cards; follows the pointer via --x/--y. */
 .links__open {
   --open-size: max(72px, min(calc(192 * 100vw / 2560), calc(192 * 100vh / 1440)));
   position: fixed;
@@ -156,8 +157,8 @@
   width: var(--open-size);
   height: var(--open-size);
   background-color: var(--links-ink);
-  -webkit-mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
-  mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
+  -webkit-mask: url("../assets/arrow-circle-up-right.svg") center / contain no-repeat;
+  mask: url("../assets/arrow-circle-up-right.svg") center / contain no-repeat;
   mix-blend-mode: difference;
   opacity: 0;
   translate: calc(var(--x, -999px) - 50%) calc(var(--y, -999px) - 50%);

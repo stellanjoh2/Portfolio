@@ -23,15 +23,16 @@ const GLOW_H = 36;
 // Keep copying frames while the glow fades out (matches the CSS opacity transition).
 const GLOW_FADE_MS = 700;
 
+// Phosphor arrow-circle-right / arrow-circle-up-right (fill), cropped to the circle so it can sit
+// concentric with the pill's end cap.
 const ARROW = (
-  <svg width="18" height="18" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-    <path
-      d="M3.5 8h9M9 4.5L12.5 8 9 11.5"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
+  <svg viewBox="24 24 208 208" fill="currentColor" aria-hidden="true">
+    <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm45.66,109.66-32,32a8,8,0,0,1-11.32-11.32L148.69,136H88a8,8,0,0,1,0-16h60.69l-18.35-18.34a8,8,0,0,1,11.32-11.32l32,32A8,8,0,0,1,173.66,133.66Z" />
+  </svg>
+);
+const ARROW_OUT = (
+  <svg viewBox="24 24 208 208" fill="currentColor" aria-hidden="true">
+    <path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm40,120a8,8,0,0,1-16,0V115.31l-50.34,50.35a8,8,0,0,1-11.32-11.32L140.69,104H112a8,8,0,0,1,0-16h48a8,8,0,0,1,8,8Z" />
   </svg>
 );
 
@@ -72,11 +73,7 @@ function ProjectBtn({ label, href, onClick, opensSite = false }) {
       <span className="project-btn__fill" aria-hidden="true" />
       <span className="project-btn__inner">
         <span className="project-btn__label">{label}</span>
-        {opensSite ? (
-          <span className="project-btn__arrow project-btn__arrow--open" aria-hidden="true" />
-        ) : (
-          <span className="project-btn__arrow">{ARROW}</span>
-        )}
+        <span className="project-btn__arrow">{opensSite ? ARROW_OUT : ARROW}</span>
       </span>
     </a>
   );
@@ -142,7 +139,7 @@ function Project({ project, onTrailer }) {
                 preload="none"
                 aria-hidden="true"
               />
-              <span className="project__open" aria-hidden="true" />
+              <span className={hasSite ? "project__open" : "project__open project__open--in-page"} aria-hidden="true" />
             </a>
           </figure>
         </div>

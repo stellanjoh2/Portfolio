@@ -68,7 +68,7 @@
   --ink-dim: rgba(255, 255, 255, 0.58);
   --bg: #080808;
   --accent: var(--brand-accent);
-  --placeholder: #202020;
+  --placeholder: var(--brand-surface);
 
   position: relative;
   z-index: 1;
@@ -112,7 +112,7 @@
     --btn-gap: calc(8 * var(--u));
     --btn-nudge: calc(4 * var(--u));
     --btn-arrow-shift: calc(9 * var(--u));
-    --btn-arrow-size: calc(18 * var(--u));
+    --btn-ring: calc(6 * var(--u));
     font-size: calc(17.6 * var(--u));
   }
 
@@ -268,8 +268,8 @@
 }
 
 /*
- * "Opens elsewhere" cue — Phosphor arrow-square-in (regular), brand accent — that replaces the
- * cursor over the card. Centred on the pointer (the arrow tip sits near the middle).
+ * "Opens elsewhere" cue — Phosphor arrow-circle-up-right (fill), brand accent — that replaces the
+ * cursor over the card; reel-only cards play in the page and get arrow-circle-right. Centred on the pointer (the arrow tip sits near the middle).
  * 192px @ 2560×1440, scaled by the tighter of width/height (~108px @ 1440×900), floor 72px.
  * Position lives in `translate` (instant) so only `scale`/opacity animate.
  */
@@ -282,8 +282,8 @@
   width: var(--open-size);
   height: var(--open-size);
   background-color: var(--accent);
-  -webkit-mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
-  mask: url("../assets/arrow-square-in.svg") center / contain no-repeat;
+  -webkit-mask: url("../assets/arrow-circle-up-right.svg") center / contain no-repeat;
+  mask: url("../assets/arrow-circle-up-right.svg") center / contain no-repeat;
   opacity: 0;
   translate: calc(var(--dx, 0px) - 50%) calc(var(--dy, 0px) - 50%);
   scale: 0.7;
@@ -292,6 +292,11 @@
     scale 0.38s cubic-bezier(0.16, 1, 0.3, 1);
   pointer-events: none;
   will-change: translate;
+}
+
+.project__open--in-page {
+  -webkit-mask-image: url("../assets/arrow-circle-right.svg");
+  mask-image: url("../assets/arrow-circle-right.svg");
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -326,7 +331,10 @@
   /* Hover: label nudges 4px, arrow 9px further; the pill widens by the sum so the arrow keeps its padding. */
   --btn-nudge: 4px;
   --btn-arrow-shift: 9px;
-  --btn-arrow-size: 1.125rem;
+  /* Gap between the arrow circle and the pill edge; equal on all sides keeps the circle concentric with the end cap. */
+  --btn-ring: clamp(4.68px, calc(4.68px + (100vw - 1920px) * 0.0020625), 6px);
+  /* Pill height (padding + one line of label) minus the ring on both sides. */
+  --btn-arrow-size: calc(2 * var(--btn-pad-block) + 1em - 2 * var(--btn-ring));
   --btn-ease: cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;
   display: inline-flex;
@@ -375,7 +383,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--btn-gap);
-  padding: var(--btn-pad-block) var(--btn-pad-inline);
+  padding: var(--btn-pad-block) var(--btn-ring) var(--btn-pad-block) var(--btn-pad-inline);
   pointer-events: none;
   transition:
     transform 0.38s var(--btn-ease),
@@ -392,10 +400,13 @@
   flex-shrink: 0;
   width: var(--btn-arrow-size);
   height: var(--btn-arrow-size);
+  /* The circle overhangs the label line into the block padding without growing the pill. */
+  margin-block: calc(var(--btn-ring) - var(--btn-pad-block));
   transition:
     transform 0.38s var(--btn-ease),
     width 0.38s var(--btn-ease),
-    opacity 0.2s ease;
+    opacity 0.2s ease,
+    color 0.16s var(--btn-ease);
 }
 
 /* Icons keep their full size while the slot animates open, so they slide in instead of squashing. */
@@ -404,13 +415,6 @@
   flex-shrink: 0;
   width: var(--btn-arrow-size);
   height: var(--btn-arrow-size);
-}
-
-/* Same Phosphor arrow-square-in as the video card hover — "opens another site". */
-.project-btn__arrow--open {
-  background-color: currentColor;
-  -webkit-mask: url("../assets/arrow-square-in.svg") left center / var(--btn-arrow-size) no-repeat;
-  mask: url("../assets/arrow-square-in.svg") left center / var(--btn-arrow-size) no-repeat;
 }
 
 .project-btn:focus-visible {
@@ -422,6 +426,7 @@
   /* Icons only appear on hover; touch screens keep them visible since they can't hover. */
   .project-btn__inner {
     gap: 0;
+    padding-right: var(--btn-pad-inline);
   }
 
   .project-btn__arrow {
@@ -449,11 +454,13 @@
   }
 
   .project-btn:hover .project-btn__inner {
-    padding-right: calc(var(--btn-pad-inline) + var(--btn-nudge) + var(--btn-arrow-shift));
+    padding-right: calc(var(--btn-ring) + var(--btn-nudge) + var(--btn-arrow-shift));
     transform: translateX(var(--btn-nudge));
   }
 
+  /* Page black rather than on-accent, so the circle reads as a hole punched through the pill. */
   .project-btn:hover .project-btn__arrow {
+    color: var(--bg);
     transform: translateX(var(--btn-arrow-shift));
   }
 }

@@ -7,7 +7,7 @@ gsap.registerPlugin(SplitText);
 
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 
-export function StatementSection({ id, title, paragraphs }) {
+export function StatementSection({ id, sectionId, title, paragraphs }) {
   const rootRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -73,7 +73,7 @@ export function StatementSection({ id, title, paragraphs }) {
   }, []);
 
   return (
-    <section className="services" ref={rootRef} aria-labelledby={id}>
+    <section className="services" id={sectionId} ref={rootRef} aria-labelledby={id}>
       <h2 className="services__title" id={id}>
         {title}
       </h2>

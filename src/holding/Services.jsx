@@ -33,6 +33,32 @@ const WORK_PARAGRAPHS = [
   </>,
 ];
 
+const INTRO_PARAGRAPHS = [
+  <>
+    I'm Stellan Johansson, an independent Creative Director and Brand Designer offering a{" "}
+    <mark className="services__mark">next-generation approach to branding</mark>. I combine
+    creative direction, visual identity and emerging technology to bring ambitious brands to life
+    in <mark className="services__mark">two-week brand{"\u00A0"}sprints</mark>.
+  </>,
+];
+
+export function Intro() {
+  return (
+    <StatementSection
+      id="intro-title"
+      sectionId="intro"
+      title={
+        <>
+          <mark className="services__mark">Expressive brands</mark> through design,
+          <br />
+          code and motion.
+        </>
+      }
+      paragraphs={INTRO_PARAGRAPHS}
+    />
+  );
+}
+
 export function AliveBrands() {
   return (
     <StatementSection

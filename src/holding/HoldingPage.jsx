@@ -4,7 +4,7 @@ import logoUrl from "../assets/s-logo.svg?url";
 import { mountHoldingScene } from "./scene.js";
 import { markImagesReady, paintUiMask } from "./uiMask.js";
 import { ProjectSplits } from "./ProjectSplits.jsx";
-import { AliveBrands, Services } from "./Services.jsx";
+import { AliveBrands, Intro, Services } from "./Services.jsx";
 import { ClientLogos } from "./ClientLogos.jsx";
 import { AdditionalLinks } from "./AdditionalLinks.jsx";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
@@ -241,13 +241,14 @@ export function HoldingPage() {
           type="button"
           className="scroll-cue"
           ref={cueRef}
-          aria-label="Scroll down to projects"
-          onClick={() => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" })}
+          aria-label="Scroll down"
+          onClick={() => document.getElementById("intro")?.scrollIntoView({ behavior: "smooth" })}
         >
           <span className="scroll-cue__label">Scroll down</span>
           <span className="scroll-cue__icon" aria-hidden="true" />
         </button>
       </div>
+      <Intro />
       <ProjectSplits />
       <AliveBrands />
       <Services />

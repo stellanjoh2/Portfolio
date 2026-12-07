@@ -3,6 +3,11 @@
 .services {
   /* Same vertical rhythm as .projects (--gap-big). */
   --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
+  /*
+   * Statement body size. Cap 104px for 1440p+ screens. Prefer height so 1080p (~78px)
+   * doesn't match 1440p size and blow the statement past the viewport.
+   */
+  --statement-size: clamp(28px, min(5.42vw, 7.2vh, 7.2svh), 104px);
 
   position: relative;
   z-index: 1;
@@ -26,7 +31,8 @@
 
 /* Same small italic headline as .links__title — sits above the statement body. */
 .services__title {
-  margin: 0 0 clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px);
+  /* Base gap plus half a line of the title itself. */
+  margin: 0 0 calc(clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px) + 0.5em);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-size: 54px;
   font-weight: 400;
@@ -41,11 +47,7 @@
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: 900;
   font-style: normal;
-  /*
-   * Cap 104px for 1440p+ screens. Prefer height so 1080p (~78px) doesn't match
-   * 1440p size and blow the statement past the viewport.
-   */
-  font-size: clamp(28px, min(5.42vw, 7.2vh, 7.2svh), 104px);
+  font-size: var(--statement-size);
   line-height: 1;
   letter-spacing: -0.015em;
 }
