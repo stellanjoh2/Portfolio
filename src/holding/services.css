@@ -9,6 +9,24 @@
    */
   --statement-size: clamp(28px, min(5.42vw, 7.2vh, 7.2svh), 104px);
 
+  /*
+   * Column grid hairlines — same frame as the project splits.
+   * Main gutter is --col-gap; each half is bisected by a sub-gutter of exactly half that,
+   * so gutters stay one module: ½ · 1 · ½ across the four columns.
+   */
+  --col-line: color-mix(in srgb, #ffffff 9%, transparent);
+  --col-gap: clamp(48px, calc(94px + (100vw - 1920px) * 0.028125), 112px);
+  --sub-gutter: calc(var(--col-gap) / 2);
+  --half: calc((100% - var(--col-gap)) / 2);
+  --left-span: calc(var(--half) - var(--pad-x));
+  --right-span: var(--left-span);
+  --gutter-l: var(--half);
+  --gutter-r: calc(var(--half) + var(--col-gap));
+  --sub-l-a: calc(var(--pad-x) + var(--left-span) / 2 - var(--sub-gutter) / 2);
+  --sub-l-b: calc(var(--pad-x) + var(--left-span) / 2 + var(--sub-gutter) / 2);
+  --sub-r-a: calc(var(--gutter-r) + var(--right-span) / 2 - var(--sub-gutter) / 2);
+  --sub-r-b: calc(var(--gutter-r) + var(--right-span) / 2 + var(--sub-gutter) / 2);
+
   position: relative;
   z-index: 1;
   display: flex;
@@ -20,12 +38,39 @@
   padding: var(--gap-big) var(--pad-x);
   background: var(--brand-surface);
   color: #ffffff;
+  overflow: clip;
+}
+
+/* Full-bleed verticals: margin | col | gutter | col | gutter | col | gutter | col | margin */
+.services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--col-line), var(--col-line)) left var(--pad-x) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-l-a) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-l-b) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--gutter-l) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) center / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--gutter-r) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-r-a) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-r-b) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) right var(--pad-x) top / 1px 100% no-repeat;
+}
+
+.services__title,
+.services__body {
+  position: relative;
+  z-index: 1;
 }
 
 @media (min-width: 2561px) {
   .services {
     --u: min(calc(100vw / 2560), calc(100vh / 1440));
     --gap-big: calc(192 * var(--u));
+    --col-gap: calc(112 * var(--u));
   }
 }
 
@@ -55,6 +100,11 @@
 @media (max-width: 899px) {
   .services {
     --gap-big: 96px;
+  }
+
+  /* Phones are single-column — no grid diagram. */
+  .services::before {
+    display: none;
   }
 
   /*
