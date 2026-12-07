@@ -199,15 +199,19 @@
   width: 100%;
 }
 
-/* Ambilight — a 64×36 copy of the hovered clip, stretched behind the card and blurred. */
+/*
+ * Ambilight — a 64×36 copy of the hovered clip with a 12px transparent margin, blurred in JS
+ * (CSS filters on a live canvas render inconsistently in Safari). The insets are that margin
+ * as a share of the card (12/64 and 12/36) and must match GLOW_W / GLOW_H / GLOW_PAD.
+ */
 .project__glow {
   position: absolute;
-  inset: 0;
+  top: -33.333%;
+  left: -18.75%;
   z-index: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: var(--media-radius);
-  filter: blur(clamp(36px, 3.5vw, 120px)) saturate(1.5);
+  display: block;
+  width: 137.5%;
+  height: 166.667%;
   opacity: 0;
   transform: scale(0.96);
   transition:
