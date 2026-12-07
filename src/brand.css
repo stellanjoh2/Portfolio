@@ -12,3 +12,31 @@
   /* Orby Surface Muted */
   --brand-surface: #202020;
 }
+
+/* Firefox + overlay scroll areas inherit these. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--brand-accent) var(--brand-surface);
+}
+
+/* Chromium / Safari */
+html::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+html::-webkit-scrollbar-track {
+  background: var(--brand-surface);
+}
+
+html::-webkit-scrollbar-thumb {
+  background: var(--brand-accent);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--brand-accent) 82%, #ffffff);
+}
+
+html::-webkit-scrollbar-corner {
+  background: var(--brand-surface);
+}
