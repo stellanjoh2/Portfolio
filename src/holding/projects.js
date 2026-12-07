@@ -22,8 +22,7 @@ export const PROJECTS = [
     lede:
       "A selection of some of my favourite projects from my time at Epic Games (2020–2026), spanning brand identity, creative direction, art direction, motion design and 3D visuals, created alongside some incredibly talented teams and collaborators. The second part of the reel features my independent creative work, including interactive experiences, real-time 3D projects and tool development.",
     layout: "media-right",
-    // Same clip as the hero background, so it is usually already cached.
-    videoSrc: `${import.meta.env.BASE_URL}microreel.mp4`,
+    videoSrc: media("main-reel-promo.mp4"),
     imageAlt: "2020–2026 showreel",
     trailerLabel: "Watch Showreel",
     trailerHref: MAIN_REEL.href,
