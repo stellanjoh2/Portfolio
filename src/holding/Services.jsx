@@ -21,7 +21,7 @@ const PARAGRAPHS = [
     capabilities of a small creative studio with a{" "}
     <mark className="services__mark">single point of contact</mark>.
   </>,
-  <>Based in Gothenburg, Sweden. Available worldwide.</>,
+  <>Based in Gothenburg, Sweden.</>,
 ];
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 
@@ -32,12 +32,15 @@ export function Services() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const root = rootRef.current;
+    const title = root.querySelector(".services__title");
     const paras = root.querySelectorAll(".services__body p");
     let revealed = false;
     let split = null;
     let revealer = null;
     let cancelled = false;
-    const ctx = gsap.context(() => {}, root);
+    const ctx = gsap.context(() => {
+      gsap.set(title, { autoAlpha: 0, y: 10 });
+    }, root);
 
     document.fonts.ready.then(() => {
       if (cancelled) return;
@@ -59,12 +62,21 @@ export function Services() {
         if (!entry.isIntersecting || revealed || !split) return;
         revealed = true;
         revealer.disconnect();
-        gsap.to(split.words, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.7,
-          stagger: 0.035,
-          ease: "power3.out",
+        ctx.add(() => {
+          gsap
+            .timeline()
+            .to(title, { autoAlpha: 1, y: 0, duration: 0.33, ease: "power2.out" })
+            .to(
+              split.words,
+              {
+                autoAlpha: 1,
+                y: 0,
+                duration: 0.7,
+                stagger: 0.035,
+                ease: "power3.out",
+              },
+              "-=0.1"
+            );
         });
       }, REVEAL_IO);
       revealer.observe(root);
@@ -79,7 +91,10 @@ export function Services() {
   }, []);
 
   return (
-    <section className="services" ref={rootRef} aria-label="Services">
+    <section className="services" ref={rootRef} aria-labelledby="services-title">
+      <h2 className="services__title" id="services-title">
+        Let's work together
+      </h2>
       <div className="services__body">
         {PARAGRAPHS.map((text, i) => (
           <p key={i}>{text}</p>

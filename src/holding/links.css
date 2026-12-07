@@ -44,12 +44,18 @@
   }
 }
 
-/* Spinning extruded S (WebGL) — above the section background, below the type. */
+/* Spinning extruded S (WebGL) — above the section background, below the type.
+   Hit-testable so you can grab-spin it; the frame lets events fall through except on links. */
 .links__mark {
   position: absolute;
   inset: 0;
   z-index: -1;
-  pointer-events: none;
+  pointer-events: auto;
+  cursor: grab;
+}
+
+.links__mark.is-dragging {
+  cursor: grabbing;
 }
 
 .links__mark canvas {
@@ -60,13 +66,13 @@
 
 .links__frame {
   mix-blend-mode: difference;
+  pointer-events: none;
 }
 
 .links__title {
   margin: 0 0 clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  /* 66px at 1920, 84px at 2560+. */
-  font-size: clamp(28px, 3.44vw, 84px);
+  font-size: 54px;
   font-weight: 400;
   font-style: italic;
   letter-spacing: -0.01em;
@@ -95,6 +101,7 @@
  */
 .links__link {
   display: inline-block;
+  pointer-events: auto;
   color: var(--links-ink);
   text-decoration: none;
 }

@@ -242,7 +242,8 @@ body {
   }
 }
 
-@media (max-width: 920px) and (orientation: portrait), (max-height: 500px) and (orientation: landscape) {
+/* Short landscape (e.g. phones sideways): cue fights the layout, so leave it off. */
+@media (max-height: 500px) and (orientation: landscape) {
   .scroll-cue {
     display: none;
   }
@@ -394,14 +395,12 @@ body {
 }
 
 @media (max-width: 920px) and (orientation: portrait) {
-  /* Mark and nav size the outer rows; title centers in the space between so the tall link stack doesn't pull the composition down. */
+  /* Mark and nav size the outer rows; title centers in the space between.
+     Inset both ends (extra bottom for the scroll cue under the showreel). */
   .holding-layout {
     grid-template-rows: auto 1fr auto;
-    padding-block: max(20px, 4.5svh);
-  }
-
-  .holding-layout {
     grid-template-columns: minmax(0, 1fr);
+    padding-block: max(32px, 6svh) max(96px, 15svh);
   }
 
   /* "under construction" never wraps and is ~8.15em wide, so size it to the width inside the 24px padding. */

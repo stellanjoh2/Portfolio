@@ -24,6 +24,18 @@
   }
 }
 
+/* Same small italic headline as .links__title — sits above the statement body. */
+.services__title {
+  margin: 0 0 clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px);
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-size: 54px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  text-transform: none;
+  color: #ffffff;
+}
+
 .services__body {
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: 700;

@@ -6,7 +6,7 @@ import "./links.css";
 const LINKS = [
   { label: "Framerate.tv", href: "https://framerate.tv" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/stellanj" },
-  { label: "MobyGames", href: "https://www.mobygames.com" },
+  { label: "MobyGames", href: "https://www.mobygames.com/person/289121/stellan-johansson/credits/" },
   { label: "Email me", href: "mailto:hello@stellanjohansson.com" },
 ];
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
