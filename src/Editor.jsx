@@ -153,6 +153,11 @@ export function Editor() {
   const [engineTab, setEngineTab] = useState(() => (isSafari() ? "safari" : "chrome"));
 
   useEffect(() => {
+    document.documentElement.classList.add("editor-page");
+    return () => document.documentElement.classList.remove("editor-page");
+  }, []);
+
+  useEffect(() => {
     const inst = mount(stageRef.current, config);
     instRef.current = inst;
     skipUpdate.current = true;

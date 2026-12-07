@@ -20,10 +20,17 @@ html:not(.holding-page) *::after {
 
 html {
   margin: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
   background: var(--bg);
   color: var(--ink);
+}
+
+/*
+ * The editor opts into the lock rather than the holding page opting out: Safari doesn't always
+ * re-enable scrolling when the root flips from overflow: hidden to auto after load.
+ */
+html.editor-page {
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 html.holding-page {
