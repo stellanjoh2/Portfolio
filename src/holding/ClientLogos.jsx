@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from "react";
 import "./clients.css";
 
 // Pixels per second, so the loop keeps the same pace however wide the strip gets.
+// Phones see the same px/s across a narrower viewport as much faster — half the rate.
 const SPEED = 110;
+const SPEED_MOBILE = 55;
+const MOBILE_MQ = "(max-width: 899px)";
 // Start fetching the marks about a screen before the strip scrolls in.
 const LOAD_IO = { rootMargin: "100% 0px" };
 
@@ -99,15 +102,20 @@ export function ClientLogos() {
     });
     player.observe(root);
 
-    const sizer = new ResizeObserver(() => {
-      track.style.setProperty("--clients-duration", `${group.offsetWidth / SPEED}s`);
-    });
+    const syncDuration = () => {
+      const speed = window.matchMedia(MOBILE_MQ).matches ? SPEED_MOBILE : SPEED;
+      track.style.setProperty("--clients-duration", `${group.offsetWidth / speed}s`);
+    };
+    const sizer = new ResizeObserver(syncDuration);
     sizer.observe(group);
+    const mq = window.matchMedia(MOBILE_MQ);
+    mq.addEventListener("change", syncDuration);
 
     return () => {
       loader.disconnect();
       player.disconnect();
       sizer.disconnect();
+      mq.removeEventListener("change", syncDuration);
     };
   }, []);
 

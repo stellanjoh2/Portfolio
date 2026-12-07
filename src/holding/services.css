@@ -54,6 +54,14 @@
   .services {
     --gap-big: 96px;
   }
+
+  /*
+   * Desktop: title (54) sits under the display body (~80–104). Body floors at 28px
+   * on phones, so a fixed 54px title flips that hierarchy — keep it subordinate.
+   */
+  .services__title {
+    font-size: clamp(22px, 6vw, 36px);
+  }
 }
 
 /* Stacked statements share one about flow — don't open a second empty viewport between them. */
