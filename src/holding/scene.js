@@ -43,6 +43,11 @@ const BLOOM = { threshold: 1 * 0.78 + 0.08, strength: 0.2, radius: 0.2, tint: "#
 const FRAMING_ASPECT = 1.2;
 // Only phone-tall aspects hit this cap; 2 / 1.2 draws the excavator 20% larger there.
 const MAX_PORTRAIT_PULLBACK = 2 / 1.2;
+// Shaded-pixel cap for the full-screen hero; large/HiDPI displays render below native and upscale.
+const PIXEL_BUDGET = 2.5e6;
+const MAX_DPR = 2;
+// The model mask only gates the video, so it can be coarse.
+const MASK_SCALE = 0.5;
 
 // Display-space composite of the finished frame: background video screened under the scene,
 // then the UI overlay (straight alpha) difference-blended on top.
@@ -92,7 +97,6 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setClearColor(0x000000, 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
@@ -149,11 +153,13 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
   overlay.uniforms.tVideo.value = videoTexture;
 
   // Coverage of the model, so the video sits behind it instead of screening through it.
-  const maskTarget = new THREE.WebGLRenderTarget(1, 1, { samples: 4 });
+  const maskTarget = new THREE.WebGLRenderTarget(1, 1);
   const maskMaterial = new THREE.MeshBasicMaterial({ color: 0xffffff });
   overlay.uniforms.tModelMask.value = maskTarget.texture;
   const black = new THREE.Color(0x000000);
   function renderMask() {
+    // Fully faded-out video ignores the mask.
+    if (overlay.uniforms.uVideoMix.value <= 0) return;
     scene.overrideMaterial = maskMaterial;
     renderer.setRenderTarget(maskTarget);
     renderer.setClearColor(black, 1);
@@ -226,11 +232,12 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
     const w = host.clientWidth || window.innerWidth;
     const h = host.clientHeight || window.innerHeight;
     const aspect = w / h;
-    const dpr = renderer.getPixelRatio();
+    const dpr = Math.min(window.devicePixelRatio, MAX_DPR, Math.sqrt(PIXEL_BUDGET / (w * h)));
+    renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     composer.setPixelRatio(dpr);
     composer.setSize(w, h);
-    maskTarget.setSize(w * dpr, h * dpr);
+    maskTarget.setSize(Math.ceil(w * dpr * MASK_SCALE), Math.ceil(h * dpr * MASK_SCALE));
     fxaa.material.uniforms.resolution.value.set(1 / (w * dpr), 1 / (h * dpr));
 
     camera.aspect = aspect;
