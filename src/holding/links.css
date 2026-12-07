@@ -147,6 +147,49 @@
   outline-offset: 0.05em;
 }
 
+/*
+ * End-of-page spine label — mono eyebrow type, right edge, vertically centered.
+ * Outer box is what GSAP translates (keeps yPercent:-50 for centering); the inner
+ * span owns the vertical flip so the transform doesn't fight the slide-up.
+ */
+.links__launch {
+  --eyebrow-size: clamp(11px, calc(11px + (100vw - 1920px) * 0.0046875), 14px);
+  position: absolute;
+  right: max(72px, env(safe-area-inset-right, 0px));
+  top: 50%;
+  z-index: 1;
+  margin: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.links__launch-text {
+  display: block;
+  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: calc(var(--eyebrow-size) * 1.25);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0.242em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #181818;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
+
+@media (min-width: 2561px) {
+  .links__launch {
+    --u: min(calc(100vw / 2560), calc(100vh / 1440));
+    --eyebrow-size: calc(14 * var(--u));
+  }
+}
+
+@media (max-width: 899px) {
+  .links__launch {
+    display: none;
+  }
+}
+
 /* Same Phosphor arrow-circle-up-right cursor as the video cards; follows the pointer via --x/--y. */
 .links__open {
   --open-size: max(72px, min(calc(192 * 100vw / 2560), calc(192 * 100vh / 1440)));

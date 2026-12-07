@@ -40,9 +40,11 @@ export function AdditionalLinks() {
 
     const title = root.querySelector(".links__title");
     const links = root.querySelectorAll(".links__link");
+    const launch = root.querySelector(".links__launch");
     const ctx = gsap.context(() => {
       gsap.set(title, { autoAlpha: 0, y: 10 });
       gsap.set(links, { autoAlpha: 0, yPercent: 40 });
+      gsap.set(launch, { autoAlpha: 0, y: 36, yPercent: -50 });
     }, root);
 
     const revealer = new IntersectionObserver(([entry]) => {
@@ -56,6 +58,12 @@ export function AdditionalLinks() {
             links,
             { autoAlpha: 1, yPercent: 0, duration: 0.9, stagger: 0.09, ease: "power3.out" },
             "-=0.16"
+          )
+          // Final beat once the list has landed — vertical Q1 label slides up in the corner.
+          .to(
+            launch,
+            { autoAlpha: 1, y: 0, yPercent: -50, duration: 0.7, ease: "power3.out" },
+            "-=0.15"
           );
       });
     }, REVEAL_IO);
@@ -92,6 +100,9 @@ export function AdditionalLinks() {
             ))}
           </ul>
         </div>
+        <p className="links__launch">
+          <span className="links__launch-text">Full site launching Q1 2027</span>
+        </p>
         <span className="links__open" ref={openRef} aria-hidden="true" />
       </div>
     </section>

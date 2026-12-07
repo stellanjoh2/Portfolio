@@ -54,9 +54,9 @@ const WORK_PARAGRAPHS = [
     longer-term collaborations, with creative direction and hands-on execution in one.
   </>,
   <>
-    For larger projects, I bring in trusted web developers, UI/UX and motion designers,
-    illustrators and 3D artists, so you get the capabilities of a small studio with a{" "}
-    <mark className="services__mark">single point of contact</mark>.
+    For larger projects, I can also bring in a network of trusted web developers, UI/UX and
+    motion designers, illustrators and 3D artists, so you get the capabilities of a small
+    studio with <mark className="services__mark">one dedicated contact</mark>.
   </>,
   <>Based in Gothenburg, Sweden.</>,
   <>
