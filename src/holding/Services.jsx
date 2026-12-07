@@ -7,10 +7,9 @@ const ALIVE_PARAGRAPHS = [
     adapt, evolve and interact.
   </>,
   <>
-    Each brand sprint combines creative direction, visual identity and flexible design
-    systems with parametric design, procedural graphics and custom creative tools.
-    Interactive web prototypes demonstrate the brand in action, with the final identity
-    delivered through{" "}
+    Each brand sprint combines creative direction, visual identity development and flexible
+    identity systems with custom-built procedural tools. Interactive web prototypes showcase
+    the brand in action, with the final identity delivered through{" "}
     <mark className="services__mark">interactive, web-based guidelines</mark> rather than a
     static PDF.
   </>,
