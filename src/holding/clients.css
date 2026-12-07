@@ -29,10 +29,10 @@
 
 @media (max-width: 899px) {
   .clients {
-    --gap-big: 64px;
+    --gap-big: 52px;
     --eyebrow-size: 11px;
     /* Logos are ~80px tall on phones; don't keep a near-full-viewport black band. */
-    min-height: min(420px, 48svh);
+    min-height: min(336px, 38.4svh);
   }
 
   .clients__title {
