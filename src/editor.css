@@ -33,6 +33,12 @@ html.holding-page {
   overscroll-behavior-y: none;
 }
 
+/* Dark panels use white type; without an explicit selection fill, Safari paints white-on-white. */
+html.holding-page ::selection {
+  background: var(--brand-accent);
+  color: var(--brand-on-accent);
+}
+
 body,
 #root {
   margin: 0;

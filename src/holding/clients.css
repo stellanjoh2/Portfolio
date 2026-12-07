@@ -1,0 +1,121 @@
+/* "Past clients and employers" — full-bleed rolling logo strip between Services and the links. */
+
+.clients {
+  /* Same vertical rhythm as .services (--gap-big). */
+  --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
+  --clients-max-h: min(250px, 20svh, 21vw);
+  --clients-gap: clamp(96px, 13.5vw, 330px);
+  --eyebrow-size: clamp(11px, calc(11px + (100vw - 1920px) * 0.0046875), 14px);
+
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  /* Fixed strip height; logos stay vertically centered inside it. */
+  min-height: 720px;
+  padding-block: var(--gap-big);
+  background: #000000;
+  color: #ffffff;
+}
+
+@media (min-width: 2561px) {
+  .clients {
+    --u: min(calc(100vw / 2560), calc(100vh / 1440));
+    --gap-big: calc(192 * var(--u));
+    --eyebrow-size: calc(14 * var(--u));
+  }
+}
+
+@media (max-width: 899px) {
+  .clients {
+    --gap-big: 96px;
+    --eyebrow-size: 11px;
+    min-height: min(720px, 70svh);
+  }
+}
+
+/* Same mono eyebrow as .project__eyebrow ("Personal Project"). */
+.clients__title {
+  position: absolute;
+  top: max(24px, calc(var(--gap-big) * 0.35));
+  left: var(--pad-x);
+  right: var(--pad-x);
+  margin: 0;
+  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: var(--eyebrow-size);
+  font-weight: 600;
+  letter-spacing: 0.242em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.clients__viewport {
+  flex: 0 0 auto;
+  width: 100%;
+  overflow: hidden;
+}
+
+.clients__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: clients-roll var(--clients-duration, 120s) linear infinite;
+  animation-play-state: paused;
+}
+
+.clients.is-playing .clients__track {
+  animation-play-state: running;
+}
+
+/* Trailing padding equals the gap, so the seam between the two groups matches every other gap. */
+.clients__group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--clients-gap);
+  margin: 0;
+  padding: 0 var(--clients-gap) 0 0;
+  list-style: none;
+}
+
+.clients__item {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: var(--clients-max-h);
+}
+
+.clients__img {
+  display: block;
+  width: auto;
+  height: calc(var(--clients-max-h) * var(--k, 1));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+@keyframes clients-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .clients__track {
+    animation: none;
+  }
+
+  .clients__viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+  }
+
+  .clients__group:last-child {
+    display: none;
+  }
+
+  .clients__group {
+    padding-inline-start: var(--pad-x);
+  }
+}

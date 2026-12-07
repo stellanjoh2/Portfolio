@@ -4,7 +4,8 @@ import logoUrl from "../assets/s-logo.svg?url";
 import { mountHoldingScene } from "./scene.js";
 import { markImagesReady, paintUiMask } from "./uiMask.js";
 import { ProjectSplits } from "./ProjectSplits.jsx";
-import { Services } from "./Services.jsx";
+import { AliveBrands, Services } from "./Services.jsx";
+import { ClientLogos } from "./ClientLogos.jsx";
 import { AdditionalLinks } from "./AdditionalLinks.jsx";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
 import { MAIN_REEL } from "./projects.js";
@@ -248,7 +249,9 @@ export function HoldingPage() {
         </button>
       </div>
       <ProjectSplits />
+      <AliveBrands />
       <Services />
+      <ClientLogos />
       <AdditionalLinks />
       {reel ? <TrailerLightbox trailer={reel} onClosed={closeReel} /> : null}
     </div>
