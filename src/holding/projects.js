@@ -38,7 +38,7 @@ export const PROJECTS = [
       { label: "1910", href: "https://weare1910.com/" },
       " and ",
       { label: "Ritual Design & Development", href: "https://madebyritual.com/" },
-      ". Game cinematics and gameplay footage included for context.",
+      ". Game cinematics and gameplay footage included for context. Note: Polyrig logotype is from 2026.",
     ],
     layout: "media-left",
     videoSrc: media("pre-epic-promo.mp4"),
