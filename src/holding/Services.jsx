@@ -17,11 +17,6 @@ const ALIVE_PARAGRAPHS = [
 
 const WORK_PARAGRAPHS = [
   <>
-    I develop <mark className="services__mark">distinctive brands</mark> and flexible
-    visual identity systems, whether building from scratch or reimagining existing brands
-    through a rebrand.
-  </>,
-  <>
     I offer focused <mark className="services__mark">2-week design sprints</mark> as well as
     longer-term collaborations, with creative direction and hands-on execution in one.
   </>,
