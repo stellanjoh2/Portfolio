@@ -16,6 +16,7 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
     const root = rootRef.current;
     const titleEl = root.querySelector(".services__title");
     const paras = root.querySelectorAll(".services__body p");
+    const icons = [...root.querySelectorAll(".services__icon")];
     let revealed = false;
     let split = null;
     let revealer = null;
@@ -33,10 +34,10 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
         autoSplit: true,
         onSplit(self) {
           if (revealed) {
-            gsap.set(self.words, { autoAlpha: 1, y: 0 });
+            gsap.set([...self.words, ...icons], { autoAlpha: 1, y: 0 });
             return;
           }
-          gsap.set(self.words, { autoAlpha: 0, y: 28 });
+          gsap.set([...self.words, ...icons], { autoAlpha: 0, y: 28 });
         },
       });
 
@@ -49,7 +50,9 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
             .timeline()
             .to(titleEl, { autoAlpha: 1, y: 0, duration: 0.33, ease: "power2.out" })
             .to(
-              split.words,
+              [...split.words, ...icons].sort((a, b) =>
+                a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+              ),
               {
                 autoAlpha: 1,
                 y: 0,
