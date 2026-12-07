@@ -383,7 +383,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--btn-gap);
-  padding: var(--btn-pad-block) var(--btn-ring) var(--btn-pad-block) var(--btn-pad-inline);
+  padding: var(--btn-pad-block) var(--btn-pad-inline);
   pointer-events: none;
   transition:
     transform 0.38s var(--btn-ease),
@@ -395,26 +395,9 @@
   white-space: nowrap;
 }
 
+/* Hidden on touch / coarse pointers; desktop reveals them on hover below. */
 .project-btn__arrow {
-  display: inline-flex;
-  flex-shrink: 0;
-  width: var(--btn-arrow-size);
-  height: var(--btn-arrow-size);
-  /* The circle overhangs the label line into the block padding without growing the pill. */
-  margin-block: calc(var(--btn-ring) - var(--btn-pad-block));
-  transition:
-    transform 0.38s var(--btn-ease),
-    width 0.38s var(--btn-ease),
-    opacity 0.2s ease,
-    color 0.16s var(--btn-ease);
-}
-
-/* Icons keep their full size while the slot animates open, so they slide in instead of squashing. */
-.project-btn__arrow svg {
-  display: block;
-  flex-shrink: 0;
-  width: var(--btn-arrow-size);
-  height: var(--btn-arrow-size);
+  display: none;
 }
 
 .project-btn:focus-visible {
@@ -423,20 +406,38 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Icons only appear on hover; touch screens keep them visible since they can't hover. */
   .project-btn__inner {
     gap: 0;
-    padding-right: var(--btn-pad-inline);
   }
 
   .project-btn__arrow {
+    display: inline-flex;
+    flex-shrink: 0;
     width: 0;
+    height: var(--btn-arrow-size);
+    /* The circle overhangs the label line into the block padding without growing the pill. */
+    margin-block: calc(var(--btn-ring) - var(--btn-pad-block));
     opacity: 0;
+    transition:
+      transform 0.38s var(--btn-ease),
+      width 0.38s var(--btn-ease),
+      opacity 0.2s ease,
+      color 0.16s var(--btn-ease);
+  }
+
+  /* Icons keep their full size while the slot animates open, so they slide in instead of squashing. */
+  .project-btn__arrow svg {
+    display: block;
+    flex-shrink: 0;
+    width: var(--btn-arrow-size);
+    height: var(--btn-arrow-size);
   }
 
   .project-btn:hover .project-btn__inner,
   .project-btn:focus-visible .project-btn__inner {
     gap: var(--btn-gap);
+    padding-right: calc(var(--btn-ring) + var(--btn-nudge) + var(--btn-arrow-shift));
+    transform: translateX(var(--btn-nudge));
   }
 
   .project-btn:hover .project-btn__arrow,
@@ -451,11 +452,6 @@
 
   .project-btn:hover .project-btn__fill {
     opacity: 1;
-  }
-
-  .project-btn:hover .project-btn__inner {
-    padding-right: calc(var(--btn-ring) + var(--btn-nudge) + var(--btn-arrow-shift));
-    transform: translateX(var(--btn-nudge));
   }
 
   /* Page black rather than on-accent, so the circle reads as a hole punched through the pill. */
