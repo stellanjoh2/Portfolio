@@ -549,7 +549,7 @@
   .projects,
   .in-progress,
   .playground {
-    --gap-big: 96px;
+    --gap-big: 80px;
     --col-gap: 32px;
     --copy-gap: 20px;
     --cta-gap: 32px;

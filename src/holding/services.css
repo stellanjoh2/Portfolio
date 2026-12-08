@@ -105,7 +105,7 @@
 
 @media (max-width: 899px) {
   .services {
-    --gap-big: 96px;
+    --gap-big: 80px;
   }
 
   /* Phones are single-column — no grid diagram. */
