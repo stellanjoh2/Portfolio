@@ -369,7 +369,11 @@
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: var(--type-cta-weight, 900);
   font-style: normal;
-  font-size: calc(clamp(0.99rem, 1.21vw, 1.1rem) * var(--type-cta-scale, 1));
+  /* Same 0.78 → 1 ramp as the pill padding (13.73px @ ≤1920 → 17.6px @ 2560).
+   * The old vw clamp capped at 1.1rem by ~1455px, so 1080p got full-size type in a 0.78 pill. */
+  font-size: calc(
+    clamp(13.73px, calc(13.73px + (100vw - 1920px) * 0.00605), 17.6px) * var(--type-cta-scale, 1)
+  );
   letter-spacing: var(--type-cta-tracking, 0.04em);
   text-transform: uppercase;
   line-height: 1;
