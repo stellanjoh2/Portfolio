@@ -7,7 +7,9 @@
    * Statement body size. Cap 104px for 1440p+ screens. Prefer height so 1080p (~78px)
    * doesn't match 1440p size and blow the statement past the viewport.
    */
-  --statement-size: clamp(28px, min(5.42vw, 7.2vh, 7.2svh), 104px);
+  --statement-size: calc(
+    clamp(28px, min(5.42vw, 7.2vh, 7.2svh), 104px) * var(--type-statement-scale, 1)
+  );
 
   /*
    * Column grid hairlines — same frame as the project splits.
@@ -74,22 +76,23 @@
   /* Base gap plus half a line of the title itself. */
   margin: 0 0 calc(clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px) + 0.5em);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-size: 54px;
-  font-weight: 400;
+  font-size: calc(54px * var(--type-section-title-scale, 1));
+  font-weight: var(--type-section-title-weight, 400);
   font-style: normal;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--type-section-title-tracking, -0.01em);
   text-transform: none;
-  color: #ffffff;
+  color: var(--type-section-title-colour, #ffffff);
 }
 
 .services__body {
   /* Neue Haas Grotesk Display Pro 95 Black. */
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 900;
+  font-weight: var(--type-statement-weight, 900);
   font-style: normal;
   font-size: var(--statement-size);
-  line-height: 1;
-  letter-spacing: -0.015em;
+  line-height: var(--type-statement-leading, 1);
+  letter-spacing: var(--type-statement-tracking, -0.015em);
+  color: var(--type-statement-colour, #ffffff);
 }
 
 @media (max-width: 899px) {
@@ -107,7 +110,7 @@
    * on phones, so a fixed 54px title flips that hierarchy — keep it subordinate.
    */
   .services__title {
-    font-size: clamp(22px, 6vw, 36px);
+    font-size: calc(clamp(22px, 6vw, 36px) * var(--type-section-title-scale, 1));
   }
 }
 

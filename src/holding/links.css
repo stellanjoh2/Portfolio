@@ -10,7 +10,7 @@
  * the inverses of what shows on white: #e7e7e7 lands on #181818 (--brand-surface), the inverted secondary on the secondary.
  */
 .links__panel {
-  --links-ink: #e7e7e7;
+  --links-ink: var(--type-links-colour, #e7e7e7);
   --links-paint: rgb(from var(--brand-secondary) calc(255 - r) calc(255 - g) calc(255 - b));
   position: relative;
   isolation: isolate;
@@ -73,18 +73,18 @@
   /* Base gap plus half a line of the title itself (matches .services__title). */
   margin: 0 0 calc(clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px) + 0.5em);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-size: 54px;
-  font-weight: 400;
+  font-size: calc(54px * var(--type-section-title-scale, 1));
+  font-weight: var(--type-section-title-weight, 400);
   font-style: normal;
-  letter-spacing: -0.01em;
+  letter-spacing: var(--type-section-title-tracking, -0.01em);
   text-transform: none;
-  color: var(--links-ink);
+  color: var(--type-section-title-colour, var(--links-ink));
 }
 
 /* Match .services__title — keep the eyebrow under the display list on phones. */
 @media (max-width: 899px) {
   .links__title {
-    font-size: clamp(22px, 6vw, 36px);
+    font-size: calc(clamp(22px, 6vw, 36px) * var(--type-section-title-scale, 1));
   }
 }
 
@@ -94,11 +94,11 @@
   list-style: none;
   /* Same type as the hero's .holding-title — sized to the content frame. */
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-weight: 900;
+  font-weight: var(--type-links-weight, 900);
   font-style: italic;
-  font-size: min(22vw, 17.6vh, 17.6svh);
-  line-height: 0.8925;
-  letter-spacing: -0.03em;
+  font-size: calc(min(22vw, 17.6vh, 17.6svh) * var(--type-links-scale, 1));
+  line-height: var(--type-links-leading, 0.8925);
+  letter-spacing: var(--type-links-tracking, -0.03em);
   text-align: left;
 }
 
@@ -166,13 +166,13 @@
 .links__launch-text {
   display: block;
   font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
-  font-size: calc(var(--eyebrow-size) * 1.25);
-  font-weight: 600;
+  font-size: calc(var(--eyebrow-size) * 1.25 * var(--type-launch-scale, 1));
+  font-weight: var(--type-launch-weight, 600);
   font-style: normal;
-  letter-spacing: 0.242em;
+  letter-spacing: var(--type-launch-tracking, 0.242em);
   line-height: 1;
   text-transform: uppercase;
-  color: #181818;
+  color: var(--type-launch-colour, #181818);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }
@@ -226,6 +226,6 @@
 
 @media (max-width: 920px) and (orientation: portrait) {
   .links__list {
-    font-size: min(15vw, 9vh, 9svh);
+    font-size: calc(min(15vw, 9vh, 9svh) * var(--type-links-scale, 1));
   }
 }

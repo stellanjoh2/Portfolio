@@ -1,5 +1,5 @@
 // Mini-portfolio below the hero — same entries as Orby's marketing "Other projects" panel.
-// `eyebrow` is the category preheader (Personal Project, Showreel, …).
+// `eyebrow` is the category preheader (2026 — personal project, Showreel, …).
 // `lede` is a string, or an array of strings and { label, href } inline links.
 
 const media = (file) => `${import.meta.env.BASE_URL}projects/${file}`;
@@ -18,7 +18,7 @@ export const PROJECTS = [
   {
     id: "main-reel",
     eyebrow: "Showreel",
-    title: "Selected work from 2020–2026",
+    title: "Selected work from Epic Games and personal projects, 2020–2026",
     lede:
       "A selection of some of my favourite projects from my time at Epic Games (2020–2026), spanning brand identity, creative direction, art direction, motion design and 3D visuals, created alongside some incredibly talented teams and collaborators. The second part of the reel features my independent creative work, including interactive experiences, real-time 3D projects and tool development.",
     layout: "media-right",
@@ -33,11 +33,11 @@ export const PROJECTS = [
     eyebrow: "Showreel",
     title: "Selected work done at co-founded agencies 1910 and Ritual",
     lede: [
-      "Logotypes, Websites and Motion Graphics done before Epic Games, during my time at both ",
+      "Logotypes, websites and motion graphics for studios such as Hazelight, Coffee Stain, Neon Giant and many more, done before Epic Games as Design Director at both ",
       { label: "1910", href: "https://weare1910.com/" },
       " and ",
       { label: "Ritual Design & Development", href: "https://madebyritual.com/" },
-      ". Game cinematics and gameplay footage included for context. Note: Polyrig logotype is from 2026.",
+      ", often building full visual identities. Game cinematics and gameplay footage included for context. Note: Polyrig logotype is from 2026.",
     ],
     layout: "media-left",
     videoSrc: media("pre-epic-promo.mp4"),
@@ -49,10 +49,10 @@ export const PROJECTS = [
   },
   {
     id: "orby",
-    eyebrow: "Personal Project",
-    title: "Orby — Your virtual studio, in the browser",
+    eyebrow: "2026 — personal project",
+    title: "Orby: Your virtual studio, in the browser",
     lede:
-      "Orby is more than a 3D viewer — set the stage on any model, in the browser. Go photoreal for portfolios and client decks, or push into expressive stylized territory for your designs and animations. Light, grade, and export stills or video without leaving the tab.",
+      "Orby is more than a 3D viewer. It's a browser-based studio where you can combine multiple models, create and animate type, and set up camera paths to export as video. Go photoreal for portfolios and client decks, or push into stylized looks for your designs and animations. I built it to learn more about three.js, and because I wanted lighting and camera setups in seconds, without booting up Unreal Engine or Blender.",
     layout: "media-right",
     videoSrc: media("orby-promo.mp4"),
     imageAlt: "Orby virtual studio — lighting and grading a 3D model in the browser",
@@ -61,10 +61,10 @@ export const PROJECTS = [
   },
   {
     id: "ultrapilled",
-    eyebrow: "Personal Project",
-    title: "Ultrapilled — Physics-driven layouts",
+    eyebrow: "2026 — personal project",
+    title: "Ultrapilled: Expressive layouts powered by gravity",
     lede:
-      "Ultrapilled is a free browser physics playground that makes your designs move. Drop in text pills, icons, images, GIFs, and video clips, then watch it all bounce, stack, and pile up. Restyle with palettes and look FX, then export stills, GIF, MP4, ProRes MOV, or a temporary share link with your friends.",
+      "Ultrapilled is a free browser playground for making visuals with physics. You drop in words, shapes, icons, photos, GIFs or video clips, press a key, and everything falls, bounces and piles up. Export the moment it lands as a still, or capture the whole fall as an animation. You can also switch to a Layout mode and arrange things by hand, a bit like a simple design tool.",
     layout: "media-left",
     videoSrc: media("ultrapilled-promo.mp4"),
     imageAlt: "Ultrapilled physics playground — text pills and media in motion",
@@ -73,8 +73,8 @@ export const PROJECTS = [
   },
   {
     id: "mozayk",
-    eyebrow: "Personal Project",
-    title: "Mozayk — Complex visuals, made easy",
+    eyebrow: "2026 — personal project",
+    title: "Mozayk: Build visuals from a grid of shapes",
     lede:
       "Mozayk is a free mosaic generator for random abstract visuals — start on a blank canvas, generate a clean layout, or import a photo or video. Scramble, restyle, and export. Shape palettes, colour, overlays, and a timeline, then ship stills or a short animation.",
     layout: "media-right",
@@ -85,10 +85,10 @@ export const PROJECTS = [
   },
   {
     id: "lx01",
-    eyebrow: "Personal Project",
-    title: "LX01 — Text in, cyborg out",
+    eyebrow: "2026 — personal project",
+    title: "LX01: A Speech Synthesizer for Robotic Voices",
     lede:
-      "LX01 is a free browser speech synthesizer for robotic voices — type a line, pick from four voice engines, or dial in a classic reciter preset. Vocode, crush, and reshape. Tune formants, EQ, and pronunciation, then ship synthetic speech or a fully vocoded take.",
+      "LX01 is a free, browser-based text-to-speech tool for making robotic voices. You type a line of text, choose one of four voice engines or start from a classic reciter preset, and then shape the sound with formant, EQ, crush and pronunciation controls until it sounds the way you want.",
     layout: "media-left",
     videoSrc: media("lx01-promo.mp4"),
     imageAlt: "LX01 speech synthesizer — robotic voice vocoder",

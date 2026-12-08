@@ -8,6 +8,8 @@ import { AliveBrands, Intro, Services } from "./Services.jsx";
 import { ClientLogos } from "./ClientLogos.jsx";
 import { AdditionalLinks } from "./AdditionalLinks.jsx";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
+import { TypePanel } from "./TypePanel.jsx";
+import { typeColour } from "./typeSettings.js";
 import { MAIN_REEL } from "./projects.js";
 
 // `href` stays as the open-in-new-tab fallback for modified clicks.
@@ -58,8 +60,13 @@ export function HoldingPage() {
   const cueRef = useRef(null);
   const [ready, setReady] = useState(false);
   const [reel, setReel] = useState(null);
+  const [typeOpen, setTypeOpen] = useState(false);
   const reelTriggerRef = useRef(null);
   const reelOpenRef = useRef(false);
+
+  const onTypeChange = useCallback(() => {
+    requestAnimationFrame(() => sceneApiRef.current?.repaintOverlay());
+  }, []);
 
   // Plain clicks open the lightbox; modified clicks keep the browser's new-tab behaviour.
   const openReel = (e, item) => {
@@ -89,15 +96,18 @@ export function HoldingPage() {
     // The overlay is painted on a canvas, so the brand accent comes from CSS at runtime.
     const HOVER = getComputedStyle(document.documentElement).getPropertyValue("--brand-accent").trim();
 
-    const paintOverlay = (canvas, dpr) =>
-      paintUiMask(canvas, sceneRef.current, {
+    const paintOverlay = (canvas, dpr) => {
+      const heroInk = typeColour("hero", INK);
+      const navInk = typeColour("nav", INK);
+      return paintUiMask(canvas, sceneRef.current, {
         dpr,
         texts: [
-          { el: titleRef.current, color: INK },
-          ...links.map((el) => ({ el, color: el === hovered ? HOVER : INK })),
+          { el: titleRef.current, color: heroInk },
+          ...links.map((el) => ({ el, color: el === hovered ? HOVER : navInk })),
         ],
         marks: [{ el: markRef.current, color: hovered === markRef.current ? HOVER : INK, url: logoUrl }],
       });
+    };
 
     const scene = mountHoldingScene(sceneRef.current, {
       modelUrl: MODEL_URL,
@@ -212,6 +222,20 @@ export function HoldingPage() {
     };
   }, [reel]);
 
+  useEffect(() => {
+    function onKey(e) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const tag = e.target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (e.key === "h" || e.key === "H") {
+        e.preventDefault();
+        setTypeOpen((open) => !open);
+      }
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
   return (
     <div className="shell">
       <div className={ready ? "hero hero--holding is-blended" : "hero hero--holding"}>
@@ -255,6 +279,7 @@ export function HoldingPage() {
       <ClientLogos />
       <AdditionalLinks />
       {reel ? <TrailerLightbox trailer={reel} onClosed={closeReel} /> : null}
+      <TypePanel open={typeOpen} onClose={() => setTypeOpen(false)} onChange={onTypeChange} />
     </div>
   );
 }

@@ -5,7 +5,9 @@
   --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
   --clients-max-h: min(250px, 20svh, 21vw);
   --clients-gap: clamp(96px, 13.5vw, 330px);
-  --eyebrow-size: clamp(11px, calc(11px + (100vw - 1920px) * 0.0046875), 14px);
+  --eyebrow-size: calc(
+    clamp(11px, calc(11px + (100vw - 1920px) * 0.0046875), 14px) * var(--type-eyebrow-scale, 1)
+  );
 
   position: relative;
   z-index: 1;
@@ -23,14 +25,14 @@
   .clients {
     --u: min(calc(100vw / 2560), calc(100vh / 1440));
     --gap-big: calc(192 * var(--u));
-    --eyebrow-size: calc(14 * var(--u));
+    --eyebrow-size: calc(14 * var(--u) * var(--type-eyebrow-scale, 1));
   }
 }
 
 @media (max-width: 899px) {
   .clients {
     --gap-big: 52px;
-    --eyebrow-size: 11px;
+    --eyebrow-size: calc(11px * var(--type-eyebrow-scale, 1));
     /* Logos are ~80px tall on phones; don't keep a near-full-viewport black band. */
     min-height: min(336px, 38.4svh);
   }
@@ -40,7 +42,7 @@
   }
 }
 
-/* Same mono eyebrow as .project__eyebrow ("Personal Project"). */
+/* Same mono eyebrow as .project__eyebrow ("2026 — personal project"). */
 .clients__title {
   position: absolute;
   top: max(24px, calc(var(--gap-big) * 0.35));
@@ -49,10 +51,10 @@
   margin: 0;
   font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
   font-size: var(--eyebrow-size);
-  font-weight: 600;
-  letter-spacing: 0.242em;
+  font-weight: var(--type-eyebrow-weight, 600);
+  letter-spacing: var(--type-eyebrow-tracking, 0.2em);
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.58);
+  color: var(--type-eyebrow-colour, #ffffff);
 }
 
 .clients__viewport {

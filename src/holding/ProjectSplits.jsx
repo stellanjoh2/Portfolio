@@ -220,7 +220,7 @@ export function ProjectSplits() {
     const wasPlaying = preview && !preview.paused;
     if (wasPlaying) preview.pause();
     trailerReturnRef.current = { trigger, preview: wasPlaying ? preview : null };
-    setTrailer({ title: project.title.split(" — ")[0], embed: project.trailerEmbed });
+    setTrailer({ title: project.title.split(/\s*[—:]\s*/)[0], embed: project.trailerEmbed });
   }, []);
 
   const closeTrailer = useCallback(() => {

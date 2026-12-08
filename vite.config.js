@@ -13,6 +13,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(import.meta.dirname, "index.html"),
+        textfx: resolve(import.meta.dirname, "textfx/index.html"),
         keys: resolve(import.meta.dirname, "keys/index.html"),
         travel: resolve(import.meta.dirname, "travel/index.html"),
       },
