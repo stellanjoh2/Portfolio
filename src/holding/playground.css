@@ -1,0 +1,126 @@
+/*
+ * "Playground" — four WIP experiments in a two-up grid inside the content frame (pad-x).
+ * Sizes and gaps come from the shared project tokens in projects.css.
+ */
+
+.playground {
+  position: relative;
+  z-index: 1;
+  padding: var(--gap-big) var(--pad-x);
+  background: var(--bg);
+  color: var(--ink);
+  /* Experiment titles sit smaller than the In progress centerpiece headline. */
+  --exp-title-size: calc(
+    clamp(22px, calc(24px + (100vw - 1920px) * 0.0125), 32px) * var(--type-project-title-scale, 1)
+  );
+}
+
+@media (min-width: 2561px) {
+  .playground {
+    --exp-title-size: calc(32 * var(--u, 1) * var(--type-project-title-scale, 1));
+  }
+}
+
+@media (max-width: 899px) {
+  .playground {
+    --exp-title-size: calc(clamp(20px, 5.5vw, 26px) * var(--type-project-title-scale, 1));
+  }
+}
+
+/* Same mono eyebrow as .project__eyebrow, same gap down to the following text. */
+.playground__eyebrow {
+  margin: 0 0 var(--copy-gap);
+  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--type-eyebrow-weight, 600);
+  letter-spacing: var(--type-eyebrow-tracking, 0.182em);
+  text-transform: uppercase;
+  text-align: left;
+  color: var(--type-eyebrow-colour, #ffffff);
+}
+
+/* Same width as one experiment card — wraps at the right edge of the left column image. */
+.playground__lede {
+  margin: 0 0 var(--col-gap);
+  max-width: calc((100% - var(--col-gap)) / 2);
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--type-lede-weight, 400);
+  font-style: normal;
+  font-size: var(--lede-size);
+  line-height: var(--type-lede-leading, 1.4);
+  color: var(--type-lede-colour, #c8c8c8);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.playground__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--col-gap);
+}
+
+.playground__item {
+  min-width: 0;
+  text-align: left;
+}
+
+.playground__figure {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+  background: var(--placeholder);
+}
+
+.playground__soon {
+  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--type-eyebrow-weight, 600);
+  letter-spacing: var(--type-eyebrow-tracking, 0.182em);
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.playground__copy {
+  margin-top: var(--copy-gap);
+}
+
+.playground__title {
+  margin: 0;
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--type-project-title-weight, 900);
+  font-style: normal;
+  font-size: var(--exp-title-size);
+  line-height: var(--type-project-title-leading, 1);
+  letter-spacing: var(--type-project-title-tracking, 0);
+  color: var(--type-project-title-colour, var(--ink));
+}
+
+.playground__subtitle {
+  margin: calc(var(--copy-gap) * 0.45) 0 0;
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--type-lede-weight, 400);
+  font-style: normal;
+  font-size: var(--lede-size);
+  line-height: var(--type-lede-leading, 1.4);
+  color: var(--type-lede-colour, #c8c8c8);
+}
+
+.playground ::selection {
+  background: var(--brand-accent);
+  color: var(--brand-on-accent);
+}
+
+@media (max-width: 899px) {
+  .playground__lede {
+    max-width: none;
+  }
+
+  .playground__grid {
+    grid-template-columns: 1fr;
+  }
+}

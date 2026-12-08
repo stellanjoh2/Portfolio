@@ -84,6 +84,14 @@
   color: var(--type-section-title-colour, #ffffff);
 }
 
+/* Stay inside columns 1–2 — never cross the centre gutter.
+ * 50% is of the padded content box, so don't also subtract --pad-x (that's --left-span's job for the grid overlay). */
+@media (min-width: 900px) {
+  .services__title {
+    max-width: calc(50% - var(--col-gap) / 2);
+  }
+}
+
 .services__body {
   /* Neue Haas Grotesk Display Pro 95 Black. */
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;

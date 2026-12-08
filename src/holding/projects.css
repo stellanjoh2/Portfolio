@@ -51,7 +51,10 @@
   }
 }
 
-.projects {
+/* Tokens are shared with In progress + Playground. */
+.projects,
+.in-progress,
+.playground {
   /* Linear ramps anchored at 1920 → 2560 (Orby's wide-type ramp), clamped at both ends. */
   --col-gap: clamp(48px, calc(94px + (100vw - 1920px) * 0.028125), 112px);
   --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
@@ -76,7 +79,9 @@
   --bg: #080808;
   --accent: var(--brand-accent);
   --placeholder: var(--brand-surface);
+}
 
+.projects {
   position: relative;
   z-index: 1;
   padding: var(--gap-big) 0 0;
@@ -90,7 +95,9 @@
  * (48px @ 1440×900, ~41px @ 768 tall, ~36px @ 1024 wide).
  */
 @media (max-width: 1919px) {
-  .projects {
+  .projects,
+  .in-progress,
+  .playground {
     --title-size: calc(
       clamp(34px, min(calc(48px + (100vw - 1440px) * 0.02885), 5.333vh), 48px) *
         var(--type-project-title-scale, 1)
@@ -103,7 +110,9 @@
  * --u is 1px at 2560×1440; capped by height so 3440×1440 ultrawides keep the 2560 sizes.
  */
 @media (min-width: 2561px) {
-  .projects {
+  .projects,
+  .in-progress,
+  .playground {
     --u: min(calc(100vw / 2560), calc(100vh / 1440));
     --col-gap: calc(112 * var(--u));
     --gap-big: calc(192 * var(--u));
@@ -537,7 +546,9 @@
 
 /* —— Mobile / tablet: stacked, media first —— */
 @media (max-width: 899px) {
-  .projects {
+  .projects,
+  .in-progress,
+  .playground {
     --gap-big: 96px;
     --col-gap: 32px;
     --copy-gap: 20px;

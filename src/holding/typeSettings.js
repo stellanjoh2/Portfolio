@@ -5,6 +5,7 @@ const STORAGE_KEY = "holding.type.v6";
  * stylesheets (via --type-<id>-scale), so the responsive ramps keep their shape at any value.
  * Leading, tracking, weight and colour are never overridden by a media query, so they hold everywhere.
  * `defaults` mirror the shipped CSS; `selector` is the element whose computed size the panel reads.
+ * Entries without type keys (e.g. only `bg`) just get the controls for the keys they define.
  */
 export const TYPE_SECTIONS = [
   {
@@ -71,7 +72,12 @@ export const TYPE_SECTIONS = [
     id: "launch",
     label: "Links spine",
     selector: ".links__launch-text",
-    defaults: { scale: 1, tracking: 0.242, weight: 600, colour: "#181818" },
+    defaults: { scale: 1, tracking: 0.242, weight: 600, colour: "#141416" },
+  },
+  {
+    id: "in-progress",
+    label: "In progress",
+    defaults: { bg: "#141416" },
   },
 ];
 
@@ -100,7 +106,7 @@ export function saveTypeSettings(settings) {
   }
 }
 
-const UNITS = { scale: "", leading: "", tracking: "em", weight: "", colour: "" };
+const UNITS = { scale: "", leading: "", tracking: "em", weight: "", colour: "", bg: "" };
 
 export function applyTypeSettings(settings) {
   const root = document.documentElement.style;

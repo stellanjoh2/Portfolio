@@ -74,11 +74,11 @@ const WORK_PARAGRAPHS = [
 
 const INTRO_PARAGRAPHS = [
   <>
-    I'm Stellan Johansson, an independent Creative Director and Brand Designer building{" "}
-    <mark className="services__mark">expressive brands</mark> for the games and tech industries. I
-    combine
-    creative direction, visual identity and emerging technology to bring ambitious brands to life
-    in <mark className="services__mark">two-week brand{"\u00A0"}sprints</mark>.
+    I'm Stellan Johansson, an independent{" "}
+    <mark className="services__mark">Creative Director</mark> and{" "}
+    <mark className="services__mark">Brand Designer</mark> working with games and tech. I combine
+    visual identity and emerging technology to bring ambitious companies to life in{" "}
+    <mark className="services__mark">two-week brand{"\u00A0"}sprints</mark>.
   </>,
 ];
 
@@ -89,9 +89,8 @@ export function Intro() {
       sectionId="intro"
       title={
         <>
-          <mark className="services__mark">Expressive brands</mark> through design,
-          <br />
-          code and motion.
+          <mark className="services__mark">Expressive brands</mark> through design, code and
+          motion.
         </>
       }
       paragraphs={INTRO_PARAGRAPHS}

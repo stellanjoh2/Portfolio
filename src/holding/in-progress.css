@@ -1,0 +1,124 @@
+/*
+ * "In progress" — centerpiece below the case studies. A 16:9 loop across the full content frame
+ * (pad-x to pad-x, same width as the statement text), mono eyebrow above, centred copy below.
+ * Sizes and gaps come from the shared project tokens in projects.css.
+ */
+
+.in-progress {
+  position: relative;
+  z-index: 1;
+  padding: var(--gap-big) var(--pad-x);
+  background: var(--type-in-progress-bg, var(--brand-surface));
+  color: var(--ink);
+  text-align: center;
+}
+
+/* Same mono eyebrow as .project__eyebrow, same gap down to the following media. */
+.in-progress__eyebrow {
+  margin: 0 0 var(--copy-gap);
+  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--type-eyebrow-weight, 600);
+  letter-spacing: var(--type-eyebrow-tracking, 0.182em);
+  text-transform: uppercase;
+  color: var(--type-eyebrow-colour, #ffffff);
+}
+
+.in-progress__stage {
+  position: relative;
+  width: 100%;
+}
+
+/* Same ambilight geometry as .project__glow — lit for as long as the clip is on screen. */
+.in-progress__glow {
+  position: absolute;
+  top: -33.333%;
+  left: -18.75%;
+  z-index: 0;
+  display: block;
+  width: 137.5%;
+  height: 166.667%;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.7s ease,
+    transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.in-progress__stage.is-lit .in-progress__glow {
+  opacity: 0.9;
+  transform: scale(1.1);
+}
+
+.in-progress__figure {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--media-radius);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.in-progress__ph {
+  position: absolute;
+  inset: 0;
+  background: var(--placeholder);
+}
+
+.in-progress__video {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Same measure as a case-study copy column; centred so wrap matches despite text-align. */
+.in-progress__info {
+  margin-top: var(--col-gap);
+}
+
+.in-progress__title {
+  margin: 0;
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--type-project-title-weight, 900);
+  font-style: normal;
+  font-size: var(--title-size);
+  line-height: var(--type-project-title-leading, 1);
+  letter-spacing: var(--type-project-title-tracking, 0);
+  color: var(--type-project-title-colour, var(--ink));
+}
+
+.in-progress__lede {
+  margin: var(--copy-gap) 0 0;
+  font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
+  font-weight: var(--type-lede-weight, 400);
+  font-style: normal;
+  font-size: var(--lede-size);
+  line-height: var(--type-lede-leading, 1.4);
+  color: var(--type-lede-colour, #c8c8c8);
+}
+
+.in-progress ::selection {
+  background: var(--brand-accent);
+  color: var(--brand-on-accent);
+}
+
+/* Reduced motion: no reveal, the clip sits on the plate as soon as it decodes. */
+.in-progress.is-static .in-progress__ph {
+  display: none;
+}
+
+/* Desktop: title + lede wrap at the same width as the case-study copy column. */
+@media (min-width: 900px) {
+  .in-progress__info {
+    max-width: calc((100vw - var(--col-gap)) / 2 - var(--pad-x));
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

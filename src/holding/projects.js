@@ -3,6 +3,7 @@
 // `lede` is a string, or an array of strings and { label, href } inline links.
 
 const media = (file) => `${import.meta.env.BASE_URL}projects/${file}`;
+const publicMedia = (file) => `${import.meta.env.BASE_URL}media/${file}`;
 // Framerate player in the minimal white theme; `trailerHref` stays as the open-in-new-tab fallback.
 export const framerateEmbed = (id) =>
   `https://framerate.tv/embed/${id}?primary_color=%23ffffff&track_color=%23ffffff&theme=minimal`;
@@ -13,6 +14,42 @@ export const MAIN_REEL = {
   href: "https://framerate.tv/watch/4Msh9IGs",
   embed: framerateEmbed("6fb755f0-af82-4744-9eef-40e383b78abd"),
 };
+
+// The "In progress" centerpiece below the case studies. `videoSrc` should be a 16:9 loop.
+export const IN_PROGRESS = {
+  title: "Logotype & Parametric Brand Tool for Polyrig",
+  lede: "Case study coming soon",
+  videoSrc: publicMedia("polyrig-promo.mp4"),
+};
+
+// Small WIP / play experiments — two-up grid under the centerpiece. Placeholders until clips land.
+export const PLAYGROUND_INTRO = {
+  title: "Playground",
+  lede: "A canvas for trying new things: new tech, new tools, new ways of making stuff. Some experiments grow into real projects, most stay rough on purpose. It's how I learn and test ideas.",
+};
+
+export const PLAYGROUND = [
+  {
+    id: "exp-01",
+    title: "Experiment one",
+    subtitle: "Short note on what this sketch is exploring.",
+  },
+  {
+    id: "exp-02",
+    title: "Experiment two",
+    subtitle: "Short note on what this sketch is exploring.",
+  },
+  {
+    id: "exp-03",
+    title: "Experiment three",
+    subtitle: "Short note on what this sketch is exploring.",
+  },
+  {
+    id: "exp-04",
+    title: "Experiment four",
+    subtitle: "Short note on what this sketch is exploring.",
+  },
+];
 
 export const PROJECTS = [
   {

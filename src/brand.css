@@ -9,8 +9,8 @@
   --brand-on-accent: #202020;
   /* Orby Purple — secondary accent (footer link hovers). */
   --brand-secondary: #3b00ff;
-  /* Orby Surface Muted, darkened 25%. */
-  --brand-surface: #181818;
+  /* Standard dark gray — section bands, ghost boxes, scrollbar tracks. */
+  --brand-surface: #141416;
 }
 
 /* Firefox + overlay scroll areas inherit these. */

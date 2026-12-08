@@ -9,6 +9,10 @@ import {
 import "./type-panel.css";
 
 const WEIGHTS = [400, 600, 900];
+const COLOURS = [
+  ["colour", "colour"],
+  ["bg", "bg"],
+];
 
 const CONTROLS = {
   scale: { label: "size", min: 0.5, max: 2, step: 0.01, fmt: (v) => v.toFixed(2), suffix: "×" },
@@ -88,7 +92,7 @@ function EditableVal({ value, display, min, max, step, onCommit }) {
 }
 
 function measure(selector) {
-  const el = document.querySelector(selector);
+  const el = selector && document.querySelector(selector);
   if (!el) return null;
   return Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10;
 }
@@ -221,31 +225,38 @@ export function TypePanel({ open, onClose, onChange }) {
                 </Row>
               ) : null
             )}
-            <Row label="weight">
-              <select
-                value={values.weight}
-                onChange={(e) => {
-                  set(section.id, "weight", Number(e.target.value));
-                  e.target.blur();
-                }}
-              >
-                {WEIGHTS.map((w) => (
-                  <option key={w} value={w}>
-                    {w}
-                  </option>
-                ))}
-              </select>
-            </Row>
-            <Row
-              label="colour"
-              value={<span className="val type-panel-hex">{values.colour}</span>}
-            >
-              <input
-                type="color"
-                value={values.colour}
-                onChange={(e) => set(section.id, "colour", e.target.value)}
-              />
-            </Row>
+            {"weight" in values ? (
+              <Row label="weight">
+                <select
+                  value={values.weight}
+                  onChange={(e) => {
+                    set(section.id, "weight", Number(e.target.value));
+                    e.target.blur();
+                  }}
+                >
+                  {WEIGHTS.map((w) => (
+                    <option key={w} value={w}>
+                      {w}
+                    </option>
+                  ))}
+                </select>
+              </Row>
+            ) : null}
+            {COLOURS.map(([key, label]) =>
+              key in values ? (
+                <Row
+                  key={key}
+                  label={label}
+                  value={<span className="val type-panel-hex">{values[key]}</span>}
+                >
+                  <input
+                    type="color"
+                    value={values[key]}
+                    onChange={(e) => set(section.id, key, e.target.value)}
+                  />
+                </Row>
+              ) : null
+            )}
           </div>
         );
       })}

@@ -7,7 +7,7 @@
 
 /*
  * The frame is difference-blended over the white panel and the spinning S, so its colours are
- * the inverses of what shows on white: #e7e7e7 lands on #181818 (--brand-surface), the inverted secondary on the secondary.
+ * the inverses of what shows on white: #e7e7e7 lands on #141416 (--brand-surface), the inverted secondary on the secondary.
  */
 .links__panel {
   --links-ink: var(--type-links-colour, #e7e7e7);
@@ -172,7 +172,7 @@
   letter-spacing: var(--type-launch-tracking, 0.242em);
   line-height: 1;
   text-transform: uppercase;
-  color: var(--type-launch-colour, #181818);
+  color: var(--type-launch-colour, var(--brand-surface));
   writing-mode: vertical-rl;
   transform: rotate(180deg);
 }

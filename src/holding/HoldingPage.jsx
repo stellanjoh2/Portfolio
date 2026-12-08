@@ -4,6 +4,8 @@ import logoUrl from "../assets/s-logo.svg?url";
 import { mountHoldingScene } from "./scene.js";
 import { markImagesReady, paintUiMask } from "./uiMask.js";
 import { ProjectSplits } from "./ProjectSplits.jsx";
+import { InProgress } from "./InProgress.jsx";
+import { Playground } from "./Playground.jsx";
 import { AliveBrands, Intro, Services } from "./Services.jsx";
 import { ClientLogos } from "./ClientLogos.jsx";
 import { AdditionalLinks } from "./AdditionalLinks.jsx";
@@ -274,6 +276,8 @@ export function HoldingPage() {
       </div>
       <Intro />
       <ProjectSplits />
+      <InProgress />
+      <Playground />
       <AliveBrands />
       <Services />
       <ClientLogos />
