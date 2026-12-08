@@ -113,7 +113,7 @@ export function Services() {
   return (
     <StatementSection
       id="services-title"
-      title="Let's work together"
+      title="Let's work together."
       paragraphs={WORK_PARAGRAPHS}
     />
   );

@@ -150,7 +150,7 @@
   font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
   font-size: var(--eyebrow-size);
   font-weight: var(--type-eyebrow-weight, 600);
-  letter-spacing: var(--type-eyebrow-tracking, 0.2em);
+  letter-spacing: var(--type-eyebrow-tracking, 0.182em);
   text-transform: uppercase;
   color: var(--type-eyebrow-colour, #ffffff);
 }

@@ -1,4 +1,4 @@
-const STORAGE_KEY = "holding.type.v5";
+const STORAGE_KEY = "holding.type.v6";
 
 /*
  * One entry per typographic section. `scale` multiplies every breakpoint's size formula in the
@@ -41,7 +41,7 @@ export const TYPE_SECTIONS = [
     id: "eyebrow",
     label: "Eyebrows",
     selector: ".project__eyebrow",
-    defaults: { scale: 1, tracking: 0.2, weight: 600, colour: "#ffffff" },
+    defaults: { scale: 1, tracking: 0.182, weight: 600, colour: "#ffffff" },
   },
   {
     id: "project-title",
