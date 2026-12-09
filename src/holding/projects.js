@@ -44,7 +44,7 @@ export const PLAYGROUND = [
   {
     id: "exp-03",
     title: "Type reveal tool",
-    subtitle: "An editor I built for my own showreel.",
+    subtitle: "An editor I built for my own use in both video and on the web.",
     videoSrc: publicMedia("playground-typereveal.mp4"),
   },
   {
