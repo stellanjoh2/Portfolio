@@ -89,6 +89,61 @@ function Project({ project, onTrailer }) {
     onTrailer(project, e.currentTarget);
   };
   const trailerClick = project.trailerEmbed ? openTrailer : undefined;
+  const featured = project.layout === "featured";
+
+  // Featured centerpiece: same stack as In progress (eyebrow → full 16:9 → centred copy).
+  if (featured) {
+    return (
+      <section
+        className="project project--featured"
+        id={`project-${project.id}`}
+        aria-labelledby={`project-${project.id}-title`}
+      >
+        <p className="project__eyebrow">{project.eyebrow}</p>
+        <div className="project__stage">
+          <canvas className="project__glow" width={GLOW_CW} height={GLOW_CH} aria-hidden="true" />
+          <figure className="project__figure">
+            <a
+              className="project__mask"
+              href={maskHref}
+              onClick={hasSite ? undefined : trailerClick}
+              aria-label={`${maskLabel}: ${project.title}`}
+              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+            >
+              <span className="project__ph" aria-hidden="true" />
+              <video
+                className="project__video"
+                data-src={project.videoSrc}
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+              />
+              <span className={hasSite ? "project__open" : "project__open project__open--in-page"} aria-hidden="true" />
+            </a>
+          </figure>
+        </div>
+        <div className="project__info">
+          <h2 className="project__title" id={`project-${project.id}-title`}>
+            {project.title}
+          </h2>
+          <p className="project__lede">
+            <Lede lede={project.lede} />
+          </p>
+          {hasSite || hasTrailer ? (
+            <div className="project__cta">
+              {hasSite ? <ProjectBtn label={project.ctaLabel} href={project.ctaHref} opensSite /> : null}
+              {hasTrailer ? (
+                <ProjectBtn label={project.trailerLabel} href={project.trailerHref} onClick={trailerClick} />
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section
       className={`project project--${project.layout}`}
@@ -219,36 +274,56 @@ export function ProjectSplits() {
     root.addEventListener("pointermove", onPointerMove);
     window.addEventListener("scroll", trackIcon, { passive: true });
 
-    // Card + its CTAs share one glow — hovering either lights the clip.
+    // Featured: ambilight stays lit while on screen (same as In progress). Splits: hover.
     const glowCleanups = [...root.querySelectorAll(".project")].map((section) => {
       const stage = section.querySelector(".project__stage");
       const video = section.querySelector(".project__video");
       const glow = section.querySelector(".project__glow");
-      const hotspots = [
-        section.querySelector(".project__mask"),
-        ...section.querySelectorAll(".project-btn"),
-      ].filter(Boolean);
+      const featured = section.classList.contains("project--featured");
       const bufA = new Float32Array(GLOW_CW * GLOW_CH * 4);
       const bufB = new Float32Array(GLOW_CW * GLOW_CH * 4);
       let raf = 0;
       let stopAt = Infinity;
-      const stillOnHotspot = (node) =>
-        node instanceof Element && hotspots.some((h) => h === node || h.contains(node));
       const draw = (now) => {
         paintVideoGlow(glow, video, bufA, bufB);
         raf = now < stopAt ? requestAnimationFrame(draw) : 0;
       };
-      const onEnter = (e) => {
-        if (e.pointerType !== "mouse") return;
+      const startGlow = () => {
         stopAt = Infinity;
         stage.classList.add("is-lit");
         if (!raf) raf = requestAnimationFrame(draw);
       };
+      const stopGlow = () => {
+        stage.classList.remove("is-lit");
+        stopAt = performance.now() + GLOW_FADE_MS;
+      };
+
+      if (featured) {
+        const lit = new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) startGlow();
+          else stopGlow();
+        });
+        lit.observe(video);
+        return () => {
+          cancelAnimationFrame(raf);
+          lit.disconnect();
+        };
+      }
+
+      const hotspots = [
+        section.querySelector(".project__mask"),
+        ...section.querySelectorAll(".project-btn"),
+      ].filter(Boolean);
+      const stillOnHotspot = (node) =>
+        node instanceof Element && hotspots.some((h) => h === node || h.contains(node));
+      const onEnter = (e) => {
+        if (e.pointerType !== "mouse") return;
+        startGlow();
+      };
       // Ignore leave when the pointer is just moving between the card and a CTA.
       const onLeave = (e) => {
         if (stillOnHotspot(e.relatedTarget)) return;
-        stage.classList.remove("is-lit");
-        stopAt = performance.now() + GLOW_FADE_MS;
+        stopGlow();
       };
       for (const el of hotspots) {
         el.addEventListener("pointerenter", onEnter);
@@ -280,6 +355,15 @@ export function ProjectSplits() {
 
     const ctx = gsap.context(() => {
       for (const section of sections) {
+        if (section.classList.contains("project--featured")) {
+          gsap.set(section.querySelectorAll(".project__eyebrow, .project__title, .project__lede"), {
+            opacity: 0,
+            y: BLOCK_LIFT,
+          });
+          gsap.set(section.querySelectorAll(".project-btn"), { opacity: 0, y: 12 });
+          gsap.set(section.querySelectorAll(".project__video"), { opacity: 0 });
+          continue;
+        }
         gsap.set(section.querySelectorAll(".project__eyebrow, .project__lede"), {
           opacity: 0,
           y: BLOCK_LIFT,
@@ -293,6 +377,28 @@ export function ProjectSplits() {
     const reveal = (section) => {
       const video = section.querySelector(".project__video");
       const placeholder = section.querySelector(".project__ph");
+      // Featured matches In progress: eyebrow → media → title/lede (+ CTA).
+      if (section.classList.contains("project--featured")) {
+        ctx.add(() => {
+          gsap
+            .timeline({ defaults: { ease: "power2.out" } })
+            .to(section.querySelector(".project__eyebrow"), { opacity: 1, y: 0, duration: BLOCK_DUR })
+            .add(() => playVideo(video), `>-=${BLOCK_OVERLAP}`)
+            .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, "<")
+            .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
+            .to(
+              section.querySelectorAll(".project__title, .project__lede"),
+              { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP },
+              "<0.2"
+            )
+            .to(
+              section.querySelectorAll(".project-btn"),
+              { opacity: 1, y: 0, duration: CTA_DUR, ease: "power3.out" },
+              `>-=${BLOCK_OVERLAP}`
+            );
+        });
+        return;
+      }
       ctx.add(() => {
         gsap
           .timeline({ defaults: { ease: "power2.out" } })

@@ -148,6 +148,29 @@
   padding: 0 0 var(--gap-big);
 }
 
+/*
+ * Featured centerpiece — same frame as .in-progress (eyebrow → full 16:9 → centred copy),
+ * but stays on the projects black instead of the in-progress surface.
+ */
+.project--featured {
+  align-items: stretch;
+  gap: 0;
+  padding-inline: var(--pad-x);
+  text-align: center;
+}
+
+.project--featured .project__info {
+  margin-top: var(--col-gap);
+}
+
+.project--featured .project__cta {
+  justify-content: center;
+}
+
+.project--featured .project__video {
+  object-position: center center;
+}
+
 .project__copy {
   position: relative;
   z-index: 1;
@@ -490,20 +513,20 @@
 
 /* —— Desktop: 50/50 split, media bleeds to the viewport edge —— */
 @media (min-width: 900px) {
-  .project {
+  .project:not(.project--featured) {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--col-gap);
   }
 
-  .project__copy {
+  .project:not(.project--featured) .project__copy {
     display: flex;
     align-items: center;
   }
 
   /* Body measure stays inside the copy column; headline uses the full column for wrap. */
-  .project__lede {
+  .project:not(.project--featured) .project__lede {
     max-width: calc((100vw - var(--col-gap)) / 2 - var(--pad-x));
   }
 
@@ -536,11 +559,18 @@
   .project--media-left .project__figure {
     border-radius: 0 var(--media-radius) var(--media-radius) 0;
   }
+
+  /* Same measure as In progress — centred so wrap matches despite text-align. */
+  .project--featured .project__info {
+    max-width: calc((100vw - var(--col-gap)) / 2 - var(--pad-x));
+    margin-left: auto;
+    margin-right: auto;
+  }
 }
 
 /* Below 2560 — taller frames, cropping the left of the clip (same as Orby splits). */
 @media (min-width: 900px) and (max-width: 2559px) {
-  .project__mask {
+  .project:not(.project--featured) .project__mask {
     min-height: clamp(18rem, 34vmin, 26rem);
     max-height: 37.5rem;
     aspect-ratio: auto;
@@ -566,16 +596,16 @@
     padding-inline: var(--pad-x);
   }
 
-  .project__media {
+  .project:not(.project--featured) .project__media {
     order: -1;
   }
 
-  .project__mask {
+  .project:not(.project--featured) .project__mask {
     aspect-ratio: 1 / 1;
     min-height: auto;
   }
 
-  .project__video {
+  .project:not(.project--featured) .project__video {
     object-position: center center;
   }
 }

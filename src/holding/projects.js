@@ -74,7 +74,8 @@ export const PROJECTS = [
     title: "Selected work from Epic Games and personal projects, 2020–2026",
     lede:
       "A selection of some of my favourite projects from my time at Epic Games (2020–2026), spanning brand identity, creative direction, art direction, motion design and 3D visuals, created alongside some incredibly talented teams and collaborators. The second part of the reel features my independent creative work, including interactive experiences, real-time 3D projects and tool development.",
-    layout: "media-right",
+    // Full-width centerpiece (same frame as In progress), kept on the projects black.
+    layout: "featured",
     videoSrc: media("main-reel-promo.mp4"),
     imageAlt: "2020–2026 showreel",
     trailerLabel: "Watch Showreel",
