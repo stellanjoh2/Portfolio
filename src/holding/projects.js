@@ -53,6 +53,18 @@ export const PLAYGROUND = [
     subtitle: "A web-based virtual showroom in a stylized space.",
     videoSrc: publicMedia("playground-showroom.mp4"),
   },
+  {
+    id: "exp-05",
+    title: "Dynamic Gallery",
+    subtitle: "Built for my own use in both motion graphics and on the web.",
+    videoSrc: publicMedia("playground-gallery.mp4"),
+  },
+  {
+    id: "exp-06",
+    title: "Dreams",
+    subtitle: "A small platformer game, simply made to play around with Three.js.",
+    videoSrc: publicMedia("playground-dreams.mp4"),
+  },
 ];
 
 export const PROJECTS = [

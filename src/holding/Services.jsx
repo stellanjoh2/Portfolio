@@ -34,7 +34,7 @@ const PHONE = (
 
 const ALIVE_PARAGRAPHS = [
   <>
-    I build brands that go beyond the logotype. Combining design, code and animation, I
+    I build brands that go way beyond the logotype. Combining design, code and animation, I
     create <mark className="services__mark">expressive visual worlds</mark> that can move,
     adapt, evolve and interact.
   </>,
