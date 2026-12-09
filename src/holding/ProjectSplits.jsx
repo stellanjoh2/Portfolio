@@ -120,7 +120,7 @@ function Project({ project, onTrailer }) {
                 preload="none"
                 aria-hidden="true"
               />
-              <span className={hasSite ? "project__open" : "project__open project__open--in-page"} aria-hidden="true" />
+              <span className={hasSite ? "project__open" : "project__open project__open--play"} aria-hidden="true" />
             </a>
           </figure>
         </div>
@@ -190,7 +190,7 @@ function Project({ project, onTrailer }) {
                 preload="none"
                 aria-hidden="true"
               />
-              <span className={hasSite ? "project__open" : "project__open project__open--in-page"} aria-hidden="true" />
+              <span className={hasSite ? "project__open" : "project__open project__open--play"} aria-hidden="true" />
             </a>
           </figure>
         </div>

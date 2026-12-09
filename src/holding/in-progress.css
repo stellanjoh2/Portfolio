@@ -5,12 +5,62 @@
  */
 
 .in-progress {
+  /*
+   * Column grid hairlines — same diagram as .services on the brand-surface sections.
+   * --col-gap / --pad-x already come from the shared project tokens.
+   */
+  --col-line: color-mix(in srgb, #ffffff 9%, transparent);
+  --sub-gutter: calc(var(--col-gap) / 2);
+  --half: calc((100% - var(--col-gap)) / 2);
+  --left-span: calc(var(--half) - var(--pad-x));
+  --right-span: var(--left-span);
+  --gutter-l: var(--half);
+  --gutter-r: calc(var(--half) + var(--col-gap));
+  --sub-l-a: calc(var(--pad-x) + var(--left-span) / 2 - var(--sub-gutter) / 2);
+  --sub-l-b: calc(var(--pad-x) + var(--left-span) / 2 + var(--sub-gutter) / 2);
+  --sub-r-a: calc(var(--gutter-r) + var(--right-span) / 2 - var(--sub-gutter) / 2);
+  --sub-r-b: calc(var(--gutter-r) + var(--right-span) / 2 + var(--sub-gutter) / 2);
+
   position: relative;
   z-index: 1;
   padding: var(--gap-big) var(--pad-x);
   background: var(--type-in-progress-bg, var(--brand-surface));
   color: var(--ink);
   text-align: center;
+  overflow: clip;
+}
+
+/* Full-bleed verticals: margin | col | gutter | col | gutter | col | gutter | col | margin */
+.in-progress::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--col-line), var(--col-line)) left var(--pad-x) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-l-a) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-l-b) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--gutter-l) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) center / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--gutter-r) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-r-a) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) left var(--sub-r-b) top / 1px 100% no-repeat,
+    linear-gradient(var(--col-line), var(--col-line)) right var(--pad-x) top / 1px 100% no-repeat;
+}
+
+.in-progress__eyebrow,
+.in-progress__stage,
+.in-progress__info {
+  position: relative;
+  z-index: 1;
+}
+
+/* Phones are single-column — no grid diagram. */
+@media (max-width: 899px) {
+  .in-progress::before {
+    display: none;
+  }
 }
 
 /* Same mono eyebrow as .project__eyebrow, same gap down to the following media. */

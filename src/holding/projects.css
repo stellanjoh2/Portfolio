@@ -314,8 +314,8 @@
 }
 
 /*
- * "Opens elsewhere" cue — Phosphor arrow-circle-up-right (fill), brand accent — that replaces the
- * cursor over the card; reel-only cards play in the page and get arrow-circle-right. Centred on the pointer (the arrow tip sits near the middle).
+ * Cursor cue over cards — Phosphor fill icons in brand accent, following the pointer.
+ * Site launches: arrow-circle-up-right. Showreel / trailer thumbs: play-circle.
  * 192px @ 2560×1440, scaled by the tighter of width/height (~108px @ 1440×900), floor 72px.
  * Position lives in `translate` (instant) so only `scale`/opacity animate.
  */
@@ -340,9 +340,9 @@
   will-change: translate;
 }
 
-.project__open--in-page {
-  -webkit-mask-image: url("../assets/arrow-circle-right.svg");
-  mask-image: url("../assets/arrow-circle-right.svg");
+.project__open--play {
+  -webkit-mask-image: url("../assets/play-circle.svg");
+  mask-image: url("../assets/play-circle.svg");
 }
 
 @media (hover: hover) and (pointer: fine) {
