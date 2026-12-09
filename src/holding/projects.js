@@ -22,32 +22,36 @@ export const IN_PROGRESS = {
   videoSrc: publicMedia("polyrig-promo.mp4"),
 };
 
-// Small WIP / play experiments — two-up grid under the centerpiece. Placeholders until clips land.
+// Small WIP / play experiments — two-up grid under the centerpiece. Omit `videoSrc` for coming-soon.
 export const PLAYGROUND_INTRO = {
   title: "Playground",
-  lede: "A canvas for trying new things: new tech, new tools, new ways of making stuff. Some experiments grow into real projects, most stay rough on purpose. It's how I learn and test ideas.",
+  lede: "A canvas for trying new things: new tech, new tools, new ways of making stuff. Some experiments grow into real projects — others just stay sketches.",
 };
 
 export const PLAYGROUND = [
   {
     id: "exp-01",
-    title: "Experiment one",
-    subtitle: "Short note on what this sketch is exploring.",
+    title: "Web-based tank game",
+    subtitle: "Built to try the Blender MCP workflow right after it launched.",
+    videoSrc: publicMedia("playground-tanks.mp4"),
   },
   {
     id: "exp-02",
-    title: "Experiment two",
-    subtitle: "Short note on what this sketch is exploring.",
+    title: "Rfrct",
+    subtitle: "A small tool for distorting images and type.",
+    videoSrc: publicMedia("playground-rfrct.mp4"),
   },
   {
     id: "exp-03",
-    title: "Experiment three",
-    subtitle: "Short note on what this sketch is exploring.",
+    title: "Type reveal tool",
+    subtitle: "An editor I built for my own showreel.",
+    videoSrc: publicMedia("playground-typereveal.mp4"),
   },
   {
     id: "exp-04",
-    title: "Experiment four",
-    subtitle: "Short note on what this sketch is exploring.",
+    title: "Car configurator",
+    subtitle: "A web-based virtual showroom in a stylized space.",
+    videoSrc: publicMedia("playground-showroom.mp4"),
   },
 ];
 
