@@ -163,14 +163,29 @@
   background: none;
 }
 
+.services__contacts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0;
+}
+
 .services__contact {
-  /* Full Titles · 68 share — size, leading, weight, tracking, colour. */
+  /* Full Titles · 68 share — size, weight, tracking, colour. */
+  /* Leading floors at 1.2 so the 1em icons don't kiss when stacked on desktop. */
+  /* Same nudge as .links__label — easeInOutQuart, 0.15em right on desktop hover. */
+  --paint-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  display: inline-block;
   font-size: var(--title-size);
   font-weight: var(--type-project-title-weight, 900);
-  line-height: round(calc(1em * var(--type-project-title-leading, calc(72 / 68))), 1px);
+  line-height: round(
+    calc(1em * max(1.2, var(--type-project-title-leading, calc(72 / 68)))),
+    1px
+  );
   letter-spacing: var(--type-project-title-tracking, 0);
   color: var(--brand-ink, #ffffff);
   text-decoration: none;
+  transition: translate 0.45s var(--paint-ease), color 0.15s ease;
 }
 
 .services__icon {
@@ -185,4 +200,36 @@
 .services__contact:focus-visible {
   color: var(--brand-accent);
   outline: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .services__contact:hover,
+  .services__contact:focus-visible {
+    translate: 0.15em 0;
+  }
+}
+
+/*
+ * Icon-only contacts on phones: hide labels, bump icons 25% over --title-size,
+ * and sit them in a horizontal row. Lives after the base contact rules so the
+ * row direction isn't overridden by flex-direction: column above.
+ */
+@media (max-width: 899px) {
+  .services__contacts {
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .services__contact {
+    font-size: calc(var(--title-size) * 1.25);
+  }
+
+  .services__contact-label {
+    display: none;
+  }
+
+  .services__icon {
+    margin-right: 0;
+  }
 }

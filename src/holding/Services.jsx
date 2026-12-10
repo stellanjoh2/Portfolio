@@ -59,15 +59,26 @@ const WORK_PARAGRAPHS = [
   </>,
   <>Based in Gothenburg, Sweden.</>,
   <>
-    <a className="services__contact" href="mailto:hello@stellanjohansson.com">
-      {ENVELOPE}
-      hello@stellanjohansson.com
-    </a>
-    <br />
-    <a className="services__contact" href="tel:+46739921071">
-      {PHONE}
-      +46{"\u00A0"}73{"\u00A0"}992{"\u00A0"}10{"\u00A0"}71
-    </a>
+    <span className="services__contacts">
+      <a
+        className="services__contact"
+        href="mailto:hello@stellanjohansson.com"
+        aria-label="hello@stellanjohansson.com"
+      >
+        {ENVELOPE}
+        <span className="services__contact-label">hello@stellanjohansson.com</span>
+      </a>
+      <a
+        className="services__contact"
+        href="tel:+46739921071"
+        aria-label="+46 73 992 10 71"
+      >
+        {PHONE}
+        <span className="services__contact-label">
+          +46{"\u00A0"}73{"\u00A0"}992{"\u00A0"}10{"\u00A0"}71
+        </span>
+      </a>
+    </span>
   </>,
 ];
 

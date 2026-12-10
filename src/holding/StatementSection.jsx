@@ -36,14 +36,18 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
 
     const root = rootRef.current;
     const titleEl = root.querySelector(".services__title");
-    const paras = root.querySelectorAll(".services__body p");
-    const icons = [...root.querySelectorAll(".services__icon")];
+    // Keep contact links intact so mobile icon-row flex isn't shredded by word splits.
+    const paras = [...root.querySelectorAll(".services__body p")].filter(
+      (p) => !p.querySelector(".services__contacts")
+    );
+    const contacts = [...root.querySelectorAll(".services__contact")];
     let revealed = false;
     let split = null;
     let revealer = null;
     let cancelled = false;
     const ctx = gsap.context(() => {
       gsap.set(titleEl, { autoAlpha: 0, y: 10 });
+      if (contacts.length) gsap.set(contacts, { autoAlpha: 0, y: 28 });
     }, root);
 
     document.fonts.ready.then(() => {
@@ -56,10 +60,10 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
         onSplit(self) {
           glueSoloLetters(self.words);
           if (revealed) {
-            gsap.set([...self.words, ...icons], { autoAlpha: 1, y: 0 });
+            gsap.set([...self.words, ...contacts], { autoAlpha: 1, y: 0 });
             return;
           }
-          gsap.set([...self.words, ...icons], { autoAlpha: 0, y: 28 });
+          gsap.set([...self.words, ...contacts], { autoAlpha: 0, y: 28 });
         },
       });
 
@@ -72,7 +76,7 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
             .timeline()
             .to(titleEl, { autoAlpha: 1, y: 0, duration: 0.33, ease: "power2.out" })
             .to(
-              [...split.words, ...icons].sort((a, b) =>
+              [...split.words, ...contacts].sort((a, b) =>
                 a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
               ),
               {

@@ -675,6 +675,7 @@
   :root {
     --title-size: round(calc(clamp(30px, 8vw, 44px) * var(--type-project-title-scale, 1)), 1px);
     --eyebrow-size: round(calc(11px * var(--type-eyebrow-scale, 1)), 1px);
+    --lede-size: round(calc(18px * var(--type-lede-scale, 1)), 1px);
   }
 
   .projects,
@@ -684,7 +685,6 @@
     --col-gap: 32px;
     --copy-gap: 20px;
     --cta-gap: 32px;
-    --lede-size: round(calc(18px * var(--type-lede-scale, 1)), 1px);
   }
 
   .project {
