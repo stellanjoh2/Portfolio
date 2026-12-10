@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  COLOUR_LABELS,
   TYPE_SECTIONS,
   applyTypeSettings,
   defaultTypeSettings,
@@ -9,10 +10,11 @@ import {
 import "./type-panel.css";
 
 const WEIGHTS = [400, 600, 900];
-const COLOURS = [
-  ["colour", "colour"],
-  ["bg", "bg"],
+const TABS = [
+  { id: "type", label: "Typography" },
+  { id: "colour", label: "Colours" },
 ];
+const METRIC_KEYS = new Set(["scale", "leading", "tracking", "weight"]);
 
 const CONTROLS = {
   scale: { label: "size", min: 0.5, max: 2, step: 0.01, fmt: (v) => v.toFixed(2), suffix: "×" },
@@ -97,9 +99,9 @@ function measure(selector) {
   return Math.round(parseFloat(getComputedStyle(el).fontSize) * 10) / 10;
 }
 
-function sectionChanged(id, values) {
+function sectionChanged(id, values, keys) {
   const d = defaultTypeSettings()[id];
-  return Object.keys(d).some((key) => values[key] !== d[key]);
+  return keys.some((key) => key in d && values[key] !== d[key]);
 }
 
 /** Only the values that differ from the shipped CSS, so pasted settings are easy to read. */
@@ -114,11 +116,20 @@ function changedSettings(settings) {
   return out;
 }
 
+function metricKeys(values) {
+  return Object.keys(values).filter((key) => METRIC_KEYS.has(key));
+}
+
+function colourKeys(values) {
+  return Object.keys(values).filter((key) => key in COLOUR_LABELS);
+}
+
 export function TypePanel({ open, onClose, onChange }) {
   const [settings, setSettings] = useState(loadTypeSettings);
   const [copied, setCopied] = useState(false);
   const [sizes, setSizes] = useState({});
   const [viewport, setViewport] = useState("");
+  const [tab, setTab] = useState("type");
 
   useEffect(() => {
     applyTypeSettings(settings);
@@ -144,15 +155,22 @@ export function TypePanel({ open, onClose, onChange }) {
     setSettings((prev) => ({ ...prev, [id]: { ...prev[id], [key]: value } }));
   }
 
-  function resetSection(id) {
-    setSettings((prev) => ({ ...prev, [id]: { ...defaultTypeSettings()[id] } }));
+  function resetSection(id, keys) {
+    const defaults = defaultTypeSettings()[id];
+    setSettings((prev) => ({
+      ...prev,
+      [id]: {
+        ...prev[id],
+        ...Object.fromEntries(keys.map((key) => [key, defaults[key]])),
+      },
+    }));
   }
 
   function copySettings() {
     const payload = {
       holdingType: changedSettings(settings),
       viewport,
-      note: "scale multiplies every breakpoint; leading/tracking/weight/colour apply at all sizes",
+      note: "brand owns the palette; only links list + spine keep local colour overrides",
     };
     navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
     setCopied(true);
@@ -160,6 +178,9 @@ export function TypePanel({ open, onClose, onChange }) {
   }
 
   if (!open) return null;
+
+  const typeSections = TYPE_SECTIONS.filter((section) => metricKeys(section.defaults).length > 0);
+  const colourSections = TYPE_SECTIONS.filter((section) => colourKeys(section.defaults).length > 0);
 
   return (
     <aside className="panel type-panel" aria-label="Type settings">
@@ -175,91 +196,134 @@ export function TypePanel({ open, onClose, onChange }) {
         </div>
       </header>
 
+      <div className="type-panel-tabs" role="tablist" aria-label="Settings">
+        {TABS.map((item) => (
+          <button
+            key={item.id}
+            type="button"
+            role="tab"
+            aria-selected={tab === item.id}
+            className={tab === item.id ? "type-panel-tab is-active" : "type-panel-tab"}
+            onClick={() => setTab(item.id)}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
       <p className="sub">
-        Size scales every breakpoint · double-click a value to type · {viewport}
+        {tab === "type"
+          ? `Size scales every breakpoint · double-click a value to type · ${viewport}`
+          : `Brand tokens write --brand-* · section swatches override locally · ${viewport}`}
       </p>
 
-      {TYPE_SECTIONS.map((section) => {
-        const values = settings[section.id];
-        return (
-          <div className="section" key={section.id}>
-            <h2>
-              {section.label}
-              <span className="type-panel-meta">
-                {sizes[section.id] != null && <span className="type-panel-px">{sizes[section.id]}px</span>}
-                {sectionChanged(section.id, values) && (
-                  <button
-                    type="button"
-                    className="type-panel-reset"
-                    onClick={() => resetSection(section.id)}
-                  >
-                    reset
-                  </button>
+      {tab === "type"
+        ? typeSections.map((section) => {
+            const values = settings[section.id];
+            const keys = metricKeys(values);
+            return (
+              <div className="section" key={section.id}>
+                <h2>
+                  {section.label}
+                  <span className="type-panel-meta">
+                    {sizes[section.id] != null && (
+                      <span className="type-panel-px">{sizes[section.id]}px</span>
+                    )}
+                    {sectionChanged(section.id, values, keys) && (
+                      <button
+                        type="button"
+                        className="type-panel-reset"
+                        onClick={() => resetSection(section.id, keys)}
+                      >
+                        reset
+                      </button>
+                    )}
+                  </span>
+                </h2>
+                {Object.entries(CONTROLS).map(([key, c]) =>
+                  key in values ? (
+                    <Row
+                      key={key}
+                      label={c.label}
+                      value={
+                        <EditableVal
+                          value={Number(values[key])}
+                          display={`${c.fmt(Number(values[key]))}${c.suffix || ""}`}
+                          min={c.min}
+                          max={c.max}
+                          step={c.step}
+                          onCommit={(n) => set(section.id, key, n)}
+                        />
+                      }
+                    >
+                      <input
+                        type="range"
+                        min={c.min}
+                        max={c.max}
+                        step={c.step}
+                        value={values[key]}
+                        onChange={(e) => set(section.id, key, Number(e.target.value))}
+                      />
+                    </Row>
+                  ) : null
                 )}
-              </span>
-            </h2>
-            {Object.entries(CONTROLS).map(([key, c]) =>
-              key in values ? (
-                <Row
-                  key={key}
-                  label={c.label}
-                  value={
-                    <EditableVal
-                      value={Number(values[key])}
-                      display={`${c.fmt(Number(values[key]))}${c.suffix || ""}`}
-                      min={c.min}
-                      max={c.max}
-                      step={c.step}
-                      onCommit={(n) => set(section.id, key, n)}
-                    />
-                  }
-                >
-                  <input
-                    type="range"
-                    min={c.min}
-                    max={c.max}
-                    step={c.step}
-                    value={values[key]}
-                    onChange={(e) => set(section.id, key, Number(e.target.value))}
-                  />
-                </Row>
-              ) : null
-            )}
-            {"weight" in values ? (
-              <Row label="weight">
-                <select
-                  value={values.weight}
-                  onChange={(e) => {
-                    set(section.id, "weight", Number(e.target.value));
-                    e.target.blur();
-                  }}
-                >
-                  {WEIGHTS.map((w) => (
-                    <option key={w} value={w}>
-                      {w}
-                    </option>
-                  ))}
-                </select>
-              </Row>
-            ) : null}
-            {COLOURS.map(([key, label]) =>
-              key in values ? (
-                <Row
-                  key={key}
-                  label={label}
-                  value={<span className="val type-panel-hex">{values[key]}</span>}
-                >
-                  <input
-                    type="color"
-                    value={values[key]}
-                    onChange={(e) => set(section.id, key, e.target.value)}
-                  />
-                </Row>
-              ) : null
-            )}
-          </div>
-        );
-      })}
+                {"weight" in values ? (
+                  <Row label="weight">
+                    <select
+                      value={values.weight}
+                      onChange={(e) => {
+                        set(section.id, "weight", Number(e.target.value));
+                        e.target.blur();
+                      }}
+                    >
+                      {WEIGHTS.map((w) => (
+                        <option key={w} value={w}>
+                          {w}
+                        </option>
+                      ))}
+                    </select>
+                  </Row>
+                ) : null}
+              </div>
+            );
+          })
+        : colourSections.map((section) => {
+            const values = settings[section.id];
+            const keys = colourKeys(values);
+            return (
+              <div className="section" key={section.id}>
+                <h2>
+                  {section.label}
+                  <span className="type-panel-meta">
+                    {sectionChanged(section.id, values, keys) && (
+                      <button
+                        type="button"
+                        className="type-panel-reset"
+                        onClick={() => resetSection(section.id, keys)}
+                      >
+                        reset
+                      </button>
+                    )}
+                  </span>
+                </h2>
+                {Object.entries(COLOUR_LABELS).map(([key, label]) =>
+                  key in values ? (
+                    <Row
+                      key={key}
+                      label={label}
+                      value={<span className="val type-panel-hex">{values[key]}</span>}
+                    >
+                      <input
+                        type="color"
+                        value={values[key]}
+                        onChange={(e) => set(section.id, key, e.target.value)}
+                      />
+                    </Row>
+                  ) : null
+                )}
+              </div>
+            );
+          })}
 
       <div className="type-panel-actions">
         <button className="copy" type="button" onClick={() => setSettings(defaultTypeSettings())}>

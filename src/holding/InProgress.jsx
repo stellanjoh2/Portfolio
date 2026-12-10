@@ -12,7 +12,7 @@ const BLOCK_OVERLAP = 0.22 * PACE;
 const BLOCK_LIFT = 10;
 const MEDIA_DUR = 0.88;
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
-const PRELOAD_IO = { rootMargin: "100% 0px 100% 0px" };
+const PLAY_IO = { rootMargin: "12% 0px", threshold: 0 };
 
 function loadVideo(video) {
   if (video.src) return;
@@ -51,7 +51,7 @@ export function InProgress() {
       stopAt = performance.now() + GLOW_FADE_MS;
     };
 
-    // Only decode while on screen, like the project clips.
+    // Only fetch + decode while near the viewport.
     const playback = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         loadVideo(video);
@@ -61,25 +61,18 @@ export function InProgress() {
         video.pause();
         stopGlow();
       }
-    });
-    const preload = new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting) return;
-      loadVideo(video);
-      preload.disconnect();
-    }, PRELOAD_IO);
+    }, PLAY_IO);
     playback.observe(video);
-    preload.observe(video);
 
     if (reduceMotion) {
       root.classList.add("is-static");
       return () => {
         cancelAnimationFrame(raf);
         playback.disconnect();
-        preload.disconnect();
       };
     }
 
-    const blocks = root.querySelectorAll(".in-progress__eyebrow, .in-progress__title, .in-progress__lede");
+    const blocks = root.querySelectorAll(".in-progress__title, .in-progress__lede");
     const ctx = gsap.context(() => {
       gsap.set(blocks, { opacity: 0, y: BLOCK_LIFT });
       gsap.set(video, { opacity: 0 });
@@ -91,11 +84,10 @@ export function InProgress() {
       ctx.add(() => {
         gsap
           .timeline({ defaults: { ease: "power2.out" } })
-          .to(root.querySelector(".in-progress__eyebrow"), { opacity: 1, y: 0, duration: BLOCK_DUR })
-          .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, `>-=${BLOCK_OVERLAP}`)
+          .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" })
           .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
           .to(
-            root.querySelectorAll(".in-progress__title, .in-progress__lede"),
+            blocks,
             { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP },
             "<0.2"
           );
@@ -107,16 +99,12 @@ export function InProgress() {
       cancelAnimationFrame(raf);
       revealer.disconnect();
       playback.disconnect();
-      preload.disconnect();
       ctx.revert();
     };
   }, []);
 
   return (
-    <section className="in-progress" id="in-progress" ref={rootRef} aria-labelledby="in-progress-label">
-      <h2 className="in-progress__eyebrow" id="in-progress-label">
-        In progress
-      </h2>
+    <section className="in-progress" id="in-progress" ref={rootRef} aria-label="In progress">
       <div className="in-progress__stage">
         <canvas className="in-progress__glow" width={GLOW_CW} height={GLOW_CH} aria-hidden="true" />
         <figure className="in-progress__figure">

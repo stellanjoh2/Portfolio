@@ -1,0 +1,99 @@
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { GALLERY } from "./projects.js";
+
+// Same reveal rhythm as the featured project (ProjectSplits.jsx).
+const PACE = 0.72;
+const BLOCK_DUR = 0.45 * PACE;
+const BLOCK_OVERLAP = 0.22 * PACE;
+const BLOCK_LIFT = 10;
+const MEDIA_DUR = 0.88;
+const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
+// Time each slide stays up; the crossfade length lives in projects.css.
+const SLIDE_MS = 5000;
+
+// Closing piece of the projects list: 16:9 slideshow → centred copy, like the featured block.
+export function GallerySlideshow() {
+  const rootRef = useRef(null);
+  const [active, setActive] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const { title, lede, slides } = GALLERY;
+
+  // Only cycles while on screen, so it doesn't jump ahead unseen.
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    io.observe(rootRef.current.querySelector(".project-gallery__frame"));
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    if (!visible || slides.length < 2) return;
+    const id = setInterval(() => setActive((i) => (i + 1) % slides.length), SLIDE_MS);
+    return () => clearInterval(id);
+  }, [visible, slides.length]);
+
+  useLayoutEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const root = rootRef.current;
+    const show = root.querySelector(".project-gallery__slides");
+    const ctx = gsap.context(() => {
+      gsap.set(root.querySelectorAll(".project__title, .project__lede"), {
+        opacity: 0,
+        y: BLOCK_LIFT,
+      });
+      gsap.set(show, { opacity: 0 });
+    }, root);
+
+    const revealer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      revealer.disconnect();
+      ctx.add(() => {
+        gsap
+          .timeline({ defaults: { ease: "power2.out" } })
+          .to(show, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" })
+          .to(
+            root.querySelectorAll(".project__title, .project__lede"),
+            { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP },
+            "<0.2"
+          );
+      });
+    }, REVEAL_IO);
+    revealer.observe(root);
+
+    return () => {
+      revealer.disconnect();
+      ctx.revert();
+    };
+  }, []);
+
+  return (
+    <section className="project-gallery" id="gallery" ref={rootRef} aria-labelledby="gallery-title">
+      <figure className="project__figure">
+        <div className="project-gallery__frame">
+          <span className="project__ph" aria-hidden="true" />
+          <div className="project-gallery__slides">
+            {slides.map((slide, i) => (
+              <div
+                key={slide.src}
+                className={i === active ? "project-gallery__slide is-active" : "project-gallery__slide"}
+                aria-hidden={i !== active}
+              >
+                <img className="project-gallery__img" src={slide.src} alt={slide.title} decoding="async" />
+                <p className="project-gallery__lower-third">
+                  <span className="project-gallery__name">{slide.title}</span>
+                  <span className="project-gallery__year">{slide.year}</span>
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </figure>
+      <div className="project__info">
+        <h2 className="project__title" id="gallery-title">
+          {title}
+        </h2>
+        <p className="project__lede">{lede}</p>
+      </div>
+    </section>
+  );
+}

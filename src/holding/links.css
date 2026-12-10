@@ -73,18 +73,18 @@
   /* Base gap plus half a line of the title itself (matches .services__title). */
   margin: 0 0 calc(clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px) + 0.5em);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-size: calc(54px * var(--type-section-title-scale, 1));
+  font-size: round(calc(54px * var(--type-section-title-scale, 1)), 1px);
   font-weight: var(--type-section-title-weight, 400);
   font-style: normal;
   letter-spacing: var(--type-section-title-tracking, -0.01em);
   text-transform: none;
-  color: var(--type-section-title-colour, var(--links-ink));
+  color: var(--brand-ink, var(--links-ink));
 }
 
 /* Match .services__title — keep the eyebrow under the display list on phones. */
 @media (max-width: 899px) {
   .links__title {
-    font-size: calc(clamp(22px, 6vw, 36px) * var(--type-section-title-scale, 1));
+    font-size: round(calc(clamp(22px, 6vw, 36px) * var(--type-section-title-scale, 1)), 1px);
   }
 }
 
@@ -92,13 +92,13 @@
   margin: 0;
   padding: 0;
   list-style: none;
-  /* Same type as the hero's .holding-title — sized to the content frame. */
+  /* Same display as .holding-title — size/weight/tracking from hero; leading + colour stay local. */
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-weight: var(--type-links-weight, 900);
+  font-weight: var(--type-hero-weight, 900);
   font-style: italic;
-  font-size: calc(min(22vw, 17.6vh, 17.6svh) * var(--type-links-scale, 1));
-  line-height: var(--type-links-leading, 0.8925);
-  letter-spacing: var(--type-links-tracking, -0.03em);
+  font-size: round(calc(min(22vw, 17.78vh, 17.78svh) * var(--type-hero-scale, 1)), 1px);
+  line-height: round(calc(1em * var(--type-links-leading, 0.8925)), 1px);
+  letter-spacing: var(--type-hero-tracking, -0.03em);
   text-align: left;
 }
 
@@ -153,7 +153,6 @@
  * span owns the vertical flip so the transform doesn't fight the slide-up.
  */
 .links__launch {
-  --eyebrow-size: clamp(11px, calc(11px + (100vw - 1920px) * 0.0046875), 14px);
   position: absolute;
   right: max(72px, env(safe-area-inset-right, 0px));
   top: 50%;
@@ -166,22 +165,16 @@
 .links__launch-text {
   display: block;
   font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
-  font-size: calc(var(--eyebrow-size) * 1.25 * var(--type-launch-scale, 1));
+  /* Eyebrow size × 1.25 — Eyebrows scale in the panel moves this base. */
+  font-size: round(calc(var(--eyebrow-size) * 1.25 * var(--type-launch-scale, 1)), 1px);
   font-weight: var(--type-launch-weight, 600);
   font-style: normal;
   letter-spacing: var(--type-launch-tracking, 0.242em);
   line-height: 1;
   text-transform: uppercase;
-  color: var(--type-launch-colour, var(--brand-surface));
+  color: var(--type-launch-colour, #181818);
   writing-mode: vertical-rl;
   transform: rotate(180deg);
-}
-
-@media (min-width: 2561px) {
-  .links__launch {
-    --u: min(calc(100vw / 2560), calc(100vh / 1440));
-    --eyebrow-size: calc(14 * var(--u));
-  }
 }
 
 @media (max-width: 899px) {
@@ -226,6 +219,6 @@
 
 @media (max-width: 920px) and (orientation: portrait) {
   .links__list {
-    font-size: calc(min(15vw, 9vh, 9svh) * var(--type-links-scale, 1));
+    font-size: round(calc(min(15vw, 9vh, 9svh) * var(--type-hero-scale, 1)), 1px);
   }
 }

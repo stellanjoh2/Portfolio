@@ -3,3 +3,15 @@ dist
 .DS_Store
 *.local
 public/Excavator_1.glb
+
+# Temp / local encode scratch — never commit these.
+/tmp-encodes/
+*.recompress.mp4
+*-crf*.mp4
+*-2m.mp4
+ffmpeg
+ffmpeg-static*.tgz
+ffmpeg*.zip
+
+# Masters live in originals/ and ARE tracked (via Git LFS). Do not ignore them.
+# Site-facing compressed clips live in public/media and public/projects.

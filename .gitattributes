@@ -1,0 +1,8 @@
+# Master exports — stored with Git LFS so GitHub keeps them without bloating clones.
+originals/**/*.mp4 filter=lfs diff=lfs merge=lfs -text
+originals/**/*.mov filter=lfs diff=lfs merge=lfs -text
+originals/**/*.mkv filter=lfs diff=lfs merge=lfs -text
+originals/**/*.webm filter=lfs diff=lfs merge=lfs -text
+originals/**/*.m4v filter=lfs diff=lfs merge=lfs -text
+originals/**/*.avi filter=lfs diff=lfs merge=lfs -text
+originals/**/*.prores filter=lfs diff=lfs merge=lfs -text

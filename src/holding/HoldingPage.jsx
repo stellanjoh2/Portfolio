@@ -95,10 +95,9 @@ export function HoldingPage() {
     const links = [...nav.querySelectorAll("a")];
     const words = [...titleRef.current.querySelectorAll(".holding-word")];
     let hovered = null;
-    // The overlay is painted on a canvas, so the brand accent comes from CSS at runtime.
-    const HOVER = getComputedStyle(document.documentElement).getPropertyValue("--brand-accent").trim();
-
     const paintOverlay = (canvas, dpr) => {
+      // Brand accent / inks are read live so Type panel colour tweaks repaint immediately.
+      const HOVER = getComputedStyle(document.documentElement).getPropertyValue("--brand-accent").trim();
       const heroInk = typeColour("hero", INK);
       const navInk = typeColour("nav", INK);
       return paintUiMask(canvas, sceneRef.current, {

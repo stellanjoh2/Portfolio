@@ -22,6 +22,17 @@ export const IN_PROGRESS = {
   videoSrc: publicMedia("polyrig-promo.mp4"),
 };
 
+// Closing slideshow of the projects list — work from Epic Games, Ritual and 1910. Each slide crossfades in
+// and shows `title` + `year` as a small lower third. Images are cropped to fill 16:9.
+export const GALLERY = {
+  title: "Selected work from Epic Games, Ritual and 1910",
+  lede: "A rotating selection of brand, key art and motion work.",
+  slides: [
+    { src: publicMedia("gallery/test-starburst.jpg"), title: "Test image one", year: 2024 },
+    { src: publicMedia("gallery/test-lightleak.jpg"), title: "Test image two", year: 2022 },
+  ],
+};
+
 // Small WIP / play experiments — two-up grid under the centerpiece. Omit `videoSrc` for coming-soon.
 export const PLAYGROUND_INTRO = {
   title: "Playground",
@@ -70,7 +81,6 @@ export const PLAYGROUND = [
 export const PROJECTS = [
   {
     id: "main-reel",
-    eyebrow: "Showreel",
     title: "Selected work from Epic Games and personal projects, 2020–2026",
     lede:
       "A selection of some of my favourite projects from my time at Epic Games (2020–2026), spanning brand identity, creative direction, art direction, motion design and 3D visuals, created alongside some incredibly talented teams and collaborators. The second part of the reel features my independent creative work, including interactive experiences, real-time 3D projects and tool development.",

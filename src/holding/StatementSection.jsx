@@ -7,6 +7,27 @@ gsap.registerPlugin(SplitText);
 
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 
+/** SplitText makes each word inline-block, so "I" / "a" can sit alone on a line.
+ *  Wrap each solo letter with the following word in a nowrap span. */
+function glueSoloLetters(words) {
+  for (let i = 0; i < words.length - 1; i++) {
+    const word = words[i];
+    const letter = word.textContent.trim();
+    if (letter.length !== 1 || !/[A-Za-z]/.test(letter)) continue;
+    const next = words[i + 1];
+    if (!next || word.parentNode !== next.parentNode) continue;
+    const keep = document.createElement("span");
+    keep.className = "services__keep";
+    word.parentNode.insertBefore(keep, word);
+    keep.appendChild(word);
+    while (keep.nextSibling && keep.nextSibling !== next) {
+      keep.appendChild(keep.nextSibling);
+    }
+    keep.appendChild(next);
+    i += 1;
+  }
+}
+
 export function StatementSection({ id, sectionId, title, paragraphs }) {
   const rootRef = useRef(null);
 
@@ -33,6 +54,7 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
         wordsClass: "services__word",
         autoSplit: true,
         onSplit(self) {
+          glueSoloLetters(self.words);
           if (revealed) {
             gsap.set([...self.words, ...icons], { autoAlpha: 1, y: 0 });
             return;

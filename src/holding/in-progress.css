@@ -1,6 +1,6 @@
 /*
  * "In progress" — centerpiece below the case studies. A 16:9 loop across the full content frame
- * (pad-x to pad-x, same width as the statement text), mono eyebrow above, centred copy below.
+ * (pad-x to pad-x, same width as the statement text), centred copy below.
  * Sizes and gaps come from the shared project tokens in projects.css.
  */
 
@@ -24,7 +24,7 @@
   position: relative;
   z-index: 1;
   padding: var(--gap-big) var(--pad-x);
-  background: var(--type-in-progress-bg, var(--brand-surface));
+  background: var(--brand-surface);
   color: var(--ink);
   text-align: center;
   overflow: clip;
@@ -49,7 +49,6 @@
     linear-gradient(var(--col-line), var(--col-line)) right var(--pad-x) top / 1px 100% no-repeat;
 }
 
-.in-progress__eyebrow,
 .in-progress__stage,
 .in-progress__info {
   position: relative;
@@ -61,17 +60,6 @@
   .in-progress::before {
     display: none;
   }
-}
-
-/* Same mono eyebrow as .project__eyebrow, same gap down to the following media. */
-.in-progress__eyebrow {
-  margin: 0 0 var(--copy-gap);
-  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
-  font-size: var(--eyebrow-size);
-  font-weight: var(--type-eyebrow-weight, 600);
-  letter-spacing: var(--type-eyebrow-tracking, 0.182em);
-  text-transform: uppercase;
-  color: var(--type-eyebrow-colour, #ffffff);
 }
 
 .in-progress__stage {
@@ -139,9 +127,9 @@
   font-weight: var(--type-project-title-weight, 900);
   font-style: normal;
   font-size: var(--title-size);
-  line-height: var(--type-project-title-leading, 1);
+  line-height: round(calc(1em * var(--type-project-title-leading, calc(72 / 68))), 1px);
   letter-spacing: var(--type-project-title-tracking, 0);
-  color: var(--type-project-title-colour, var(--ink));
+  color: var(--ink);
 }
 
 .in-progress__lede {
@@ -150,8 +138,8 @@
   font-weight: var(--type-lede-weight, 400);
   font-style: normal;
   font-size: var(--lede-size);
-  line-height: var(--type-lede-leading, 1.4);
-  color: var(--type-lede-colour, #c8c8c8);
+  line-height: round(calc(1em * var(--type-lede-leading, 1.4)), 1px);
+  color: var(--brand-text-leading, #c8c8c8);
 }
 
 .in-progress ::selection {

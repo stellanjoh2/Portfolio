@@ -3,7 +3,7 @@
  * including the WebGL hero's hover (via getComputedStyle).
  */
 :root {
-  /* Orby Lime */
+  /* Orby Lime — Type panel "Brand colours" can override these at runtime. */
   --brand-accent: #c4ff00;
   /* Text and icons that sit on a solid accent fill. */
   --brand-on-accent: #202020;
@@ -11,6 +11,9 @@
   --brand-secondary: #3b00ff;
   /* Standard dark gray — section bands, ghost boxes, scrollbar tracks. */
   --brand-surface: #141416;
+  /* Holding-page text: primary (titles/UI) and leading (ledes / muted body). */
+  --brand-ink: #ffffff;
+  --brand-text-leading: #c8c8c8;
 }
 
 /* Firefox + overlay scroll areas inherit these. */

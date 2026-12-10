@@ -4,11 +4,12 @@
   /* Same vertical rhythm as .projects (--gap-big). */
   --gap-big: clamp(96px, calc(160px + (100vw - 1920px) * 0.05), 192px);
   /*
-   * Statement body size. Cap 104px for 1440p+ screens. Prefer height so 1080p (~78px)
+   * Statement body size. Cap 104px for 1440p+ screens. Prefer height so 1080p (78px)
    * doesn't match 1440p size and blow the statement past the viewport.
    */
-  --statement-size: calc(
-    clamp(28px, min(5.42vw, 7.2vh, 7.2svh), 104px) * var(--type-statement-scale, 1)
+  --statement-size: round(
+    calc(clamp(28px, min(5.42vw, 7.22vh, 7.22svh), 104px) * var(--type-statement-scale, 1)),
+    1px
   );
 
   /*
@@ -76,12 +77,12 @@
   /* Base gap plus half a line of the title itself. */
   margin: 0 0 calc(clamp(24px, calc(32px + (100vw - 1920px) * 0.00625), 36px) + 0.5em);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-size: calc(54px * var(--type-section-title-scale, 1));
+  font-size: round(calc(54px * var(--type-section-title-scale, 1)), 1px);
   font-weight: var(--type-section-title-weight, 400);
   font-style: normal;
   letter-spacing: var(--type-section-title-tracking, -0.01em);
   text-transform: none;
-  color: var(--type-section-title-colour, #ffffff);
+  color: var(--brand-ink, #ffffff);
 }
 
 /* Stay inside columns 1–2 — never cross the centre gutter.
@@ -98,9 +99,11 @@
   font-weight: var(--type-statement-weight, 900);
   font-style: normal;
   font-size: var(--statement-size);
-  line-height: var(--type-statement-leading, 1);
+  line-height: round(calc(1em * var(--type-statement-leading, 1)), 1px);
   letter-spacing: var(--type-statement-tracking, -0.015em);
-  color: var(--type-statement-colour, #ffffff);
+  color: var(--brand-ink, #ffffff);
+  /* Soften short end-of-line orphans; single-letter words also use nbsp in the copy. */
+  text-wrap: pretty;
 }
 
 @media (max-width: 899px) {
@@ -118,7 +121,7 @@
    * on phones, so a fixed 54px title flips that hierarchy — keep it subordinate.
    */
   .services__title {
-    font-size: calc(clamp(22px, 6vw, 36px) * var(--type-section-title-scale, 1));
+    font-size: round(calc(clamp(22px, 6vw, 36px) * var(--type-section-title-scale, 1)), 1px);
   }
 }
 
@@ -144,6 +147,11 @@
   will-change: transform, opacity;
 }
 
+/* Keeps SplitText word pairs like "I combine" / "a small" from orphaning a solo letter. */
+.services__keep {
+  white-space: nowrap;
+}
+
 /* White text + transparent system selection was invisible on this dark panel. */
 .services ::selection {
   background: var(--brand-accent);
@@ -156,8 +164,12 @@
 }
 
 .services__contact {
-  font-size: calc(2em / 3);
-  color: inherit;
+  /* Full Titles · 68 share — size, leading, weight, tracking, colour. */
+  font-size: var(--title-size);
+  font-weight: var(--type-project-title-weight, 900);
+  line-height: round(calc(1em * var(--type-project-title-leading, calc(72 / 68))), 1px);
+  letter-spacing: var(--type-project-title-tracking, 0);
+  color: var(--brand-ink, #ffffff);
   text-decoration: none;
 }
 

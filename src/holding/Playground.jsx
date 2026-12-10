@@ -11,7 +11,7 @@ const BLOCK_OVERLAP = 0.22 * PACE;
 const BLOCK_LIFT = 10;
 const MEDIA_DUR = 0.88;
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
-const PRELOAD_IO = { rootMargin: "100% 0px 100% 0px" };
+const PLAY_IO = { rootMargin: "12% 0px", threshold: 0 };
 
 function loadVideo(video) {
   if (video.src) return;
@@ -71,24 +71,13 @@ export function Playground() {
         if (isIntersecting) playVideo(target);
         else target.pause();
       }
-    });
-    const preload = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        loadVideo(target);
-        preload.unobserve(target);
-      }
-    }, PRELOAD_IO);
-    for (const video of videos) {
-      playback.observe(video);
-      preload.observe(video);
-    }
+    }, PLAY_IO);
+    for (const video of videos) playback.observe(video);
 
     if (reduceMotion) {
       root.classList.add("is-static");
       return () => {
         playback.disconnect();
-        preload.disconnect();
       };
     }
 
@@ -157,7 +146,6 @@ export function Playground() {
     return () => {
       revealer.disconnect();
       playback.disconnect();
-      preload.disconnect();
       ctx.revert();
     };
   }, []);

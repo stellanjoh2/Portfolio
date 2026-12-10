@@ -2,6 +2,7 @@ import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { PROJECTS } from "./projects.js";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
+import { GallerySlideshow } from "./GallerySlideshow.jsx";
 import { GLOW_CW, GLOW_CH, GLOW_FADE_MS, paintVideoGlow } from "./videoGlow.js";
 import "./projects.css";
 
@@ -16,8 +17,8 @@ const WORD_LIFT = 14;
 const CTA_DUR = 0.38 * PACE;
 const MEDIA_DUR = 0.88;
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
-// Start fetching a clip about a screen before it scrolls in.
-const PRELOAD_IO = { rootMargin: "100% 0px 100% 0px" };
+// Fetch/play only when near the viewport — not a full screen early.
+const PLAY_IO = { rootMargin: "12% 0px", threshold: 0 };
 
 // Phosphor arrow-circle-right / arrow-circle-up-right (fill), cropped to the circle so it can sit
 // concentric with the pill's end cap.
@@ -91,7 +92,7 @@ function Project({ project, onTrailer }) {
   const trailerClick = project.trailerEmbed ? openTrailer : undefined;
   const featured = project.layout === "featured";
 
-  // Featured centerpiece: same stack as In progress (eyebrow → full 16:9 → centred copy).
+  // Featured centerpiece: same stack as In progress (full 16:9 → centred copy).
   if (featured) {
     return (
       <section
@@ -99,7 +100,6 @@ function Project({ project, onTrailer }) {
         id={`project-${project.id}`}
         aria-labelledby={`project-${project.id}-title`}
       >
-        <p className="project__eyebrow">{project.eyebrow}</p>
         <div className="project__stage">
           <canvas className="project__glow" width={GLOW_CW} height={GLOW_CH} aria-hidden="true" />
           <figure className="project__figure">
@@ -237,24 +237,14 @@ export function ProjectSplits() {
     const videos = [...root.querySelectorAll(".project__video")];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    // Clips only decode while on screen; WebGL hero plus five videos is a lot for laptops.
+    // Clips only fetch + decode while near the viewport.
     const playback = new IntersectionObserver((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) playVideo(target);
         else target.pause();
       }
-    });
-    const preload = new IntersectionObserver((entries) => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue;
-        loadVideo(target);
-        preload.unobserve(target);
-      }
-    }, PRELOAD_IO);
-    for (const video of videos) {
-      playback.observe(video);
-      preload.observe(video);
-    }
+    }, PLAY_IO);
+    for (const video of videos) playback.observe(video);
 
     // The "open" icon stands in for the cursor over each card.
     let pointer = null;
@@ -348,7 +338,6 @@ export function ProjectSplits() {
       root.classList.add("is-static");
       return () => {
         playback.disconnect();
-        preload.disconnect();
         stopHoverEffects();
       };
     }
@@ -356,7 +345,7 @@ export function ProjectSplits() {
     const ctx = gsap.context(() => {
       for (const section of sections) {
         if (section.classList.contains("project--featured")) {
-          gsap.set(section.querySelectorAll(".project__eyebrow, .project__title, .project__lede"), {
+          gsap.set(section.querySelectorAll(".project__title, .project__lede"), {
             opacity: 0,
             y: BLOCK_LIFT,
           });
@@ -377,13 +366,12 @@ export function ProjectSplits() {
     const reveal = (section) => {
       const video = section.querySelector(".project__video");
       const placeholder = section.querySelector(".project__ph");
-      // Featured matches In progress: eyebrow → media → title/lede (+ CTA).
+      // Featured matches In progress: media → title/lede (+ CTA).
       if (section.classList.contains("project--featured")) {
         ctx.add(() => {
           gsap
             .timeline({ defaults: { ease: "power2.out" } })
-            .to(section.querySelector(".project__eyebrow"), { opacity: 1, y: 0, duration: BLOCK_DUR })
-            .add(() => playVideo(video), `>-=${BLOCK_OVERLAP}`)
+            .add(() => playVideo(video))
             .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, "<")
             .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
             .to(
@@ -432,7 +420,6 @@ export function ProjectSplits() {
     return () => {
       revealer.disconnect();
       playback.disconnect();
-      preload.disconnect();
       stopHoverEffects();
       ctx.revert();
     };
@@ -443,6 +430,7 @@ export function ProjectSplits() {
       {PROJECTS.map((project) => (
         <Project key={project.id} project={project} onTrailer={openTrailer} />
       ))}
+      <GallerySlideshow />
       {trailer ? <TrailerLightbox trailer={trailer} onClosed={closeTrailer} /> : null}
     </div>
   );

@@ -190,7 +190,8 @@ body {
   padding: 0.5rem;
   border: 0;
   background: transparent;
-  color: var(--type-cue-colour, #fff);
+  /* Weight/tracking/colour shared with .project-btn; cue keeps its own size scale. */
+  color: var(--brand-ink, #fff);
   transform: translateX(-50%);
   transition: opacity 0.14s ease-out;
 }
@@ -203,10 +204,10 @@ body {
 /* Same type as the project buttons' labels (.project-btn in projects.css). */
 .scroll-cue__label {
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-size: calc(clamp(0.9rem, 1.1vw, 1rem) * var(--type-cue-scale, 1));
-  font-weight: var(--type-cue-weight, 900);
+  font-size: round(calc(clamp(0.9rem, 1.1vw, 1rem) * var(--type-cue-scale, 1)), 1px);
+  font-weight: var(--type-cta-weight, 900);
   font-style: normal;
-  letter-spacing: var(--type-cue-tracking, 0.04em);
+  letter-spacing: var(--type-cta-tracking, 0.04em);
   text-transform: uppercase;
   line-height: 1;
   transition: color 0.2s ease;
@@ -280,7 +281,7 @@ body {
   }
 
   .scroll-cue__label {
-    font-size: calc(16 * var(--u) * var(--type-cue-scale, 1));
+    font-size: round(calc(16 * var(--u) * var(--type-cue-scale, 1)), 1px);
   }
 
   .scroll-cue__icon {
@@ -323,10 +324,10 @@ body {
   justify-content: center;
   gap: 0.75em;
   /* ~54px at 1080p → ~108px at 4K */
-  font-size: calc(min(5vw, 5vh, 5svh) * var(--type-nav-scale, 1));
+  font-size: round(calc(min(5vw, 5vh, 5svh) * var(--type-nav-scale, 1)), 1px);
   font-weight: var(--type-nav-weight, 900);
   letter-spacing: var(--type-nav-tracking, -0.02em);
-  color: var(--type-nav-colour, #fff);
+  color: var(--brand-ink, #fff);
   pointer-events: auto;
 }
 
@@ -359,7 +360,7 @@ body {
 
   /* Text is transparent when blended; drive the underline with an explicit ink. */
   .hero--holding.is-blended .site-nav .site-contact {
-    background-image: linear-gradient(var(--type-nav-colour, #ffffff), var(--type-nav-colour, #ffffff));
+    background-image: linear-gradient(var(--brand-ink, #ffffff), var(--brand-ink, #ffffff));
   }
 
   .hero--holding.is-blended .site-nav .site-contact:hover {
@@ -370,13 +371,13 @@ body {
 .holding-title {
   margin: 0;
   padding: 0 max(24px, 1.5vw);
-  color: var(--type-hero-colour, #fff);
+  color: var(--brand-ink, #fff);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
   font-weight: var(--type-hero-weight, 900);
   font-style: italic;
-  /* ~190px at 1080p → ~380px at 4K — no pixel cap so it keeps scaling past 1440p. */
-  font-size: calc(min(22vw, 17.6vh, 17.6svh) * var(--type-hero-scale, 1));
-  line-height: var(--type-hero-leading, 0.85);
+  /* 192px at 1080p → 256px at 1440p → 384px at 4K — no pixel cap so it keeps scaling past 1440p. */
+  font-size: round(calc(min(22vw, 17.78vh, 17.78svh) * var(--type-hero-scale, 1)), 1px);
+  line-height: round(calc(1em * var(--type-hero-leading, 0.85)), 1px);
   letter-spacing: var(--type-hero-tracking, -0.03em);
   text-align: center;
   pointer-events: none;
@@ -427,7 +428,7 @@ body {
   /* "under construction" never wraps and is ~8.15em wide, so size it to the width inside the 24px padding. */
   .holding-title {
     width: 100%;
-    font-size: calc(min(calc((100vw - 48px) / 8.2), 9vh, 9svh) * var(--type-hero-scale, 1));
+    font-size: round(calc(min(calc((100vw - 48px) / 8.2), 9vh, 9svh) * var(--type-hero-scale, 1)), 1px);
     text-align: center;
   }
 
@@ -436,7 +437,7 @@ body {
     flex-wrap: nowrap;
     align-items: center;
     gap: 0.1em;
-    font-size: calc(min(40px, 8.5vw, 5.5vh, 5.5svh) * var(--type-nav-scale, 1));
+    font-size: round(calc(min(40px, 8.5vw, 5.5vh, 5.5svh) * var(--type-nav-scale, 1)), 1px);
   }
 }
 
@@ -447,7 +448,7 @@ body {
   }
 
   .holding-title {
-    font-size: calc(min(calc((100vw - 48px) / 5.6), 9vh, 9svh) * var(--type-hero-scale, 1));
+    font-size: round(calc(min(calc((100vw - 48px) / 5.6), 9vh, 9svh) * var(--type-hero-scale, 1)), 1px);
   }
 }
 
