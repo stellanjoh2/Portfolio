@@ -703,6 +703,10 @@
   .project:not(.project--featured) .project__video {
     object-position: center center;
   }
+
+  .project-gallery__lower-third {
+    display: none;
+  }
 }
 
 /* —— Trailer lightbox (portaled to body) — port of Orby's marketing trailer lightbox —— */
