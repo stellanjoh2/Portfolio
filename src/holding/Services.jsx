@@ -36,14 +36,14 @@ const ALIVE_PARAGRAPHS = [
   <>
     I build brands that go way beyond the logotype. Combining design, code and animation, I
     create <mark className="services__mark">expressive visual worlds</mark> that can move,
-    adapt, evolve and interact.
+    interact, evolve and scale.
   </>,
   <>
-    Each brand sprint combines creative direction, visual identity development and{" "}
-    <mark className="services__mark">flexible identity systems</mark> with procedural and
-    parametric tools. Interactive web prototypes showcase the brand in action, with the final
-    identity delivered through interactive, web-based guidelines rather than a
-    static PDF.
+    Each brand sprint spans creative direction, visual identity and{" "}
+    <mark className="services__mark">flexible design systems</mark>, supported by custom-built
+    procedural and parametric tools. Interactive web prototypes showcase the brand in action,
+    with the final work delivered through living, online brand guidelines rather than a static
+    PDF.
   </>,
 ];
 
