@@ -99,7 +99,7 @@
   font-weight: var(--type-statement-weight, 900);
   font-style: normal;
   font-size: var(--statement-size);
-  line-height: round(calc(1em * var(--type-statement-leading, 1)), 1px);
+  line-height: round(calc(1em * var(--type-statement-leading, 1.025)), 1px);
   letter-spacing: var(--type-statement-tracking, -0.015em);
   color: var(--brand-ink, #ffffff);
   /* Soften short end-of-line orphans; single-letter words also use nbsp in the copy. */

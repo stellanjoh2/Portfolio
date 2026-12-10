@@ -62,7 +62,7 @@ export const TYPE_SECTIONS = [
     id: "statement",
     label: "Statement body",
     selector: ".services__body",
-    defaults: { scale: 1, leading: 1, tracking: -0.015, weight: 900 },
+    defaults: { scale: 1, leading: 1.025, tracking: -0.015, weight: 900 },
   },
   {
     id: "eyebrow",
