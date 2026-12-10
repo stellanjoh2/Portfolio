@@ -67,9 +67,38 @@
     <link rel="stylesheet" href="https://use.typekit.net/ejb3sgp.css" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Instant black + S mark while JS/CSS bundles load (replaced when React mounts). -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #000;
+      }
+      #boot-mark {
+        position: fixed;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        pointer-events: none;
+      }
+      #boot-mark svg {
+        width: 40px;
+        height: auto;
+        display: block;
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-mark" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 198 248.77" fill="#fff">
+          <path d="M162.16,72.46l35.84-20.88L117,4.82c-11.14-6.43-24.86-6.43-36,0L18,41.2C6.86,47.63,0,59.51,0,72.37v20.78l99-57.16,63.16,36.47Z"/>
+          <path d="M96.21,211.17l-60.38-34.86L0,197.19l81,46.77c11.14,6.43,24.86,6.43,36,0h0s63-36.38,63-36.38c11.14-6.43,18-18.32,18-31.18v-20.78l-96.22,55.55c-1.72.99-3.84.99-5.57,0Z"/>
+          <path d="M180,103.65l-35.85-20.7-35.84,20.88,89.69,51.78v-20.78c0-12.86-6.86-24.75-18-31.18Z"/>
+          <path d="M18,145.12l35.85,20.7,35.84-20.88L0,93.16v20.78c0,12.86,6.86,24.75,18,31.18Z"/>
+        </svg>
+      </div>
+    </div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
