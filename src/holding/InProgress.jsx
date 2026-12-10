@@ -22,7 +22,7 @@ function loadVideo(video) {
 
 export function InProgress() {
   const rootRef = useRef(null);
-  const { title, lede, videoSrc } = IN_PROGRESS;
+  const { eyebrow, title, lede, videoSrc } = IN_PROGRESS;
 
   useLayoutEffect(() => {
     const root = rootRef.current;
@@ -72,9 +72,12 @@ export function InProgress() {
       };
     }
 
-    const blocks = root.querySelectorAll(".in-progress__title, .in-progress__lede");
+    const copy = root.querySelectorAll(".in-progress__title, .in-progress__lede");
     const ctx = gsap.context(() => {
-      gsap.set(blocks, { opacity: 0, y: BLOCK_LIFT });
+      gsap.set([...root.querySelectorAll(".in-progress__eyebrow"), ...copy], {
+        opacity: 0,
+        y: BLOCK_LIFT,
+      });
       gsap.set(video, { opacity: 0 });
     }, root);
 
@@ -84,13 +87,10 @@ export function InProgress() {
       ctx.add(() => {
         gsap
           .timeline({ defaults: { ease: "power2.out" } })
-          .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" })
+          .to(root.querySelector(".in-progress__eyebrow"), { opacity: 1, y: 0, duration: BLOCK_DUR })
+          .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, `>-=${BLOCK_OVERLAP}`)
           .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
-          .to(
-            blocks,
-            { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP },
-            "<0.2"
-          );
+          .to(copy, { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP }, "<0.2");
       });
     }, REVEAL_IO);
     revealer.observe(root);
@@ -104,7 +104,10 @@ export function InProgress() {
   }, []);
 
   return (
-    <section className="in-progress" id="in-progress" ref={rootRef} aria-label="In progress">
+    <section className="in-progress" id="in-progress" ref={rootRef} aria-labelledby="in-progress-label">
+      <h2 className="in-progress__eyebrow" id="in-progress-label">
+        {eyebrow}
+      </h2>
       <div className="in-progress__stage">
         <canvas className="in-progress__glow" width={GLOW_CW} height={GLOW_CH} aria-hidden="true" />
         <figure className="in-progress__figure">

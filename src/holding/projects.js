@@ -17,6 +17,7 @@ export const MAIN_REEL = {
 
 // The "In progress" centerpiece below the case studies. `videoSrc` should be a 16:9 loop.
 export const IN_PROGRESS = {
+  eyebrow: "Currently in development",
   title: "Logotype & Parametric Brand Tool for Polyrig",
   lede: "Case study coming soon",
   videoSrc: publicMedia("polyrig-promo.mp4"),

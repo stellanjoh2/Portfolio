@@ -1,6 +1,6 @@
 /*
  * "In progress" — centerpiece below the case studies. A 16:9 loop across the full content frame
- * (pad-x to pad-x, same width as the statement text), centred copy below.
+ * (pad-x to pad-x, same width as the statement text), mono eyebrow above, centred copy below.
  * Sizes and gaps come from the shared project tokens in projects.css.
  */
 
@@ -47,6 +47,19 @@
     linear-gradient(var(--col-line), var(--col-line)) left var(--sub-r-a) top / 1px 100% no-repeat,
     linear-gradient(var(--col-line), var(--col-line)) left var(--sub-r-b) top / 1px 100% no-repeat,
     linear-gradient(var(--col-line), var(--col-line)) right var(--pad-x) top / 1px 100% no-repeat;
+}
+
+/* Same mono eyebrow as .project__eyebrow, same gap down to the following media. */
+.in-progress__eyebrow {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 var(--copy-gap);
+  font-family: "Geist Mono", "SF Mono", ui-monospace, Menlo, monospace;
+  font-size: var(--eyebrow-size);
+  font-weight: var(--type-eyebrow-weight, 600);
+  letter-spacing: var(--type-eyebrow-tracking, 0.066em);
+  text-transform: uppercase;
+  color: var(--brand-ink, #ffffff);
 }
 
 .in-progress__stage,

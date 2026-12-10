@@ -77,8 +77,7 @@ const INTRO_PARAGRAPHS = [
     I'm Stellan Johansson, an independent{" "}
     <mark className="services__mark">Creative Director</mark> and{" "}
     <mark className="services__mark">Brand Designer</mark> working with games and tech. I combine
-    visual identity and emerging technology to bring ambitious companies to life in{" "}
-    <mark className="services__mark">two-week brand{"\u00A0"}sprints</mark>.
+    visual identity and emerging technology to bring ambitious companies to life.
   </>,
 ];
 
