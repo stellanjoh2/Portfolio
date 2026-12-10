@@ -17,7 +17,8 @@ const STORAGE_KEY = "holding.type.v12";
  * - hero size/weight/tracking also drive .links__list (links keeps its own leading + colour)
  * - cta weight/tracking also drive .scroll-cue (cue keeps its own scale; colour from brand ink)
  * - project-title style also drives .services__contact + .playground__title (playground has its own size)
- * - eyebrow size also drives .links__launch base + gallery lower-third
+ * - eyebrow size also drives .links__launch base
+ * - lede size also drives gallery lower-third
  * - brand section writes the real --brand-* tokens (see BRAND_VARS)
  */
 export const TYPE_SECTIONS = [
