@@ -224,7 +224,7 @@
   object-fit: cover;
 }
 
-/* Small project name + year; soft wide text shadow keeps it readable without a scrim. */
+/* Project title + credit; soft wide text shadow keeps it readable without a scrim. */
 .project-gallery__lower-third {
   position: absolute;
   left: 0;
@@ -236,7 +236,7 @@
   margin: 0;
   padding: clamp(14px, 1.25vw, 28px) clamp(16px, 1.5vw, 32px);
   font-family: "neue-haas-grotesk-display", "Helvetica Neue", Arial, sans-serif;
-  font-size: var(--lede-size);
+  font-size: 22px;
   line-height: round(calc(1em * 1.3), 1px);
   letter-spacing: 0.01em;
   text-align: left;
@@ -244,13 +244,15 @@
 }
 
 .project-gallery__name {
-  font-weight: 500;
+  font-weight: var(--type-project-title-weight, 900);
   color: #ffffff;
 }
 
-.project-gallery__year {
+.project-gallery__credit {
+  padding-left: 0.65em;
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.6);
+  color: #ffffff;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -81,7 +81,7 @@ export function GallerySlideshow() {
                 <img className="project-gallery__img" src={slide.src} alt={slide.title} decoding="async" />
                 <p className="project-gallery__lower-third">
                   <span className="project-gallery__name">{slide.title}</span>
-                  <span className="project-gallery__year">{slide.year}</span>
+                  <span className="project-gallery__credit">{slide.credit}</span>
                 </p>
               </div>
             ))}

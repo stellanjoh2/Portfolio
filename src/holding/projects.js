@@ -23,12 +23,16 @@ export const IN_PROGRESS = {
 };
 
 // Closing slideshow of the projects list — work from Epic Games, Ritual and 1910. Each slide crossfades in
-// and shows `title` + `year` as a small lower third. Images are cropped to fill 16:9.
+// and shows `title` + `credit` as a small lower third. Images are cropped to fill 16:9.
 export const GALLERY = {
   title: "Selected stills from Epic Games, Ritual and 1910",
   lede: "Coming soon",
   slides: [
-    { src: publicMedia("gallery/gallery01.jpg"), title: "Epic Games", year: "" },
+    {
+      src: publicMedia("gallery/gallery01.jpg"),
+      title: "Epic Games",
+      credit: "Creative Direction & Brand Development",
+    },
   ],
 };
 
