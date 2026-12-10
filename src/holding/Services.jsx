@@ -42,8 +42,7 @@ const ALIVE_PARAGRAPHS = [
     Each brand sprint combines creative direction, visual identity development and{" "}
     <mark className="services__mark">flexible identity systems</mark> with procedural and
     parametric tools. Interactive web prototypes showcase the brand in action, with the final
-    identity delivered through{" "}
-    <mark className="services__mark">interactive, web-based guidelines</mark> rather than a
+    identity delivered through interactive, web-based guidelines rather than a
     static PDF.
   </>,
 ];
@@ -88,8 +87,7 @@ export function Intro() {
       sectionId="intro"
       title={
         <>
-          <mark className="services__mark">Expressive brands</mark> through design, code and
-          motion.
+          Expressive brands through design, code and motion.
         </>
       }
       paragraphs={INTRO_PARAGRAPHS}
