@@ -54,7 +54,9 @@ const WORK_PARAGRAPHS = [
   </>,
   <>
     For projects that extend beyond the initial brand sprint, I also offer{" "}
-    <mark className="services__mark">full website</mark> design and development.
+    <mark className="services__mark">full website</mark> design and development.{" "}
+    <mark className="services__mark">Photography</mark> can also be included where location
+    permits.
   </>,
   <>
     For even <mark className="services__mark">larger projects</mark>, I can also bring in a
