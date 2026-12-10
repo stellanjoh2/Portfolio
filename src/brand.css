@@ -3,7 +3,9 @@
  * including the WebGL hero's hover (via getComputedStyle).
  */
 :root {
-  /* Orby Lime — Type panel "Brand colours" can override these at runtime. */
+  /* Darkest page bg — Type panel "Brand colours" can override these at runtime. */
+  --brand-bg: #0a0a0b;
+  /* Orby Lime */
   --brand-accent: #c4ff00;
   /* Text and icons that sit on a solid accent fill. */
   --brand-on-accent: #202020;

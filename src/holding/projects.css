@@ -81,7 +81,7 @@
   --ink: var(--brand-ink, #ffffff);
   --ink-body: color-mix(in srgb, var(--brand-ink, #ffffff) 88%, transparent);
   --ink-dim: color-mix(in srgb, var(--brand-ink, #ffffff) 58%, transparent);
-  --bg: #080808;
+  --bg: var(--brand-bg, #0a0a0b);
   --accent: var(--brand-accent);
   --placeholder: var(--brand-surface);
 }
@@ -332,18 +332,18 @@
 }
 
 /*
- * Ambilight — a 64×36 copy of the hovered clip with a 12px transparent margin, blurred in JS
+ * Ambilight — a 64×36 copy of the hovered clip with a 15px transparent margin, blurred in JS
  * (CSS filters on a live canvas render inconsistently in Safari). The insets are that margin
- * as a share of the card (12/64 and 12/36) and must match GLOW_W / GLOW_H / GLOW_PAD.
+ * as a share of the card (15/64 and 15/36) and must match GLOW_W / GLOW_H / GLOW_PAD.
  */
 .project__glow {
   position: absolute;
-  top: -33.333%;
-  left: -18.75%;
+  top: -41.667%;
+  left: -23.438%;
   z-index: 0;
   display: block;
-  width: 137.5%;
-  height: 166.667%;
+  width: 146.875%;
+  height: 183.333%;
   opacity: 0;
   transform: scale(0.96);
   transition:
@@ -728,7 +728,7 @@ html.trailer-open body {
     max(var(--lightbox-inset), env(safe-area-inset-right, 0px))
     max(var(--lightbox-inset), env(safe-area-inset-bottom, 0px))
     max(var(--lightbox-inset), env(safe-area-inset-left, 0px));
-  background: color-mix(in srgb, #080808 72%, transparent);
+  background: color-mix(in srgb, var(--brand-bg) 72%, transparent);
   backdrop-filter: blur(var(--lightbox-blur));
   -webkit-backdrop-filter: blur(var(--lightbox-blur));
 }
@@ -750,9 +750,9 @@ html.trailer-open body {
   aspect-ratio: 16 / 9;
   border-radius: clamp(10px, 1.2vw, 20px);
   overflow: hidden;
-  background: #080808;
+  background: var(--brand-bg);
   box-shadow:
-    0 24px 80px color-mix(in srgb, #080808 55%, transparent),
+    0 24px 80px color-mix(in srgb, var(--brand-bg) 55%, transparent),
     0 0 0 1px color-mix(in srgb, #fff 8%, transparent);
 }
 
@@ -761,7 +761,7 @@ html.trailer-open body {
   width: 100%;
   height: 100%;
   border: 0;
-  background: #080808;
+  background: var(--brand-bg);
   transition: opacity 0.2s ease;
 }
 
@@ -784,7 +784,7 @@ html.trailer-open body {
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: color-mix(in srgb, #080808 55%, transparent);
+  background: color-mix(in srgb, var(--brand-bg) 55%, transparent);
   color: #fff;
   cursor: pointer;
   backdrop-filter: blur(10px);
@@ -795,7 +795,7 @@ html.trailer-open body {
 }
 
 .trailer-lightbox__close:hover {
-  background: color-mix(in srgb, #080808 72%, transparent);
+  background: color-mix(in srgb, var(--brand-bg) 72%, transparent);
   color: var(--brand-accent);
 }
 

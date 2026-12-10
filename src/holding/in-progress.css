@@ -83,12 +83,12 @@
 /* Same ambilight geometry as .project__glow — lit for as long as the clip is on screen. */
 .in-progress__glow {
   position: absolute;
-  top: -33.333%;
-  left: -18.75%;
+  top: -41.667%;
+  left: -23.438%;
   z-index: 0;
   display: block;
-  width: 137.5%;
-  height: 166.667%;
+  width: 146.875%;
+  height: 183.333%;
   opacity: 0;
   transform: scale(0.96);
   transition:

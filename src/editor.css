@@ -1,5 +1,5 @@
 :root {
-  --bg: #000000;
+  --bg: var(--brand-bg, #0a0a0b);
   --panel: #12141a;
   --line: #2a2e38;
   --ink: #e7e4dc;
@@ -34,7 +34,7 @@ html.editor-page {
 }
 
 html.holding-page {
-  --bg: #080808;
+  --bg: var(--brand-bg, #0a0a0b);
   overflow-x: clip;
   overflow-y: auto;
   overscroll-behavior-y: none;
@@ -73,7 +73,7 @@ body {
   height: 100vh;
   overflow: hidden;
   container-type: size;
-  background: #000;
+  background: var(--brand-bg, #0a0a0b);
 }
 
 @font-face {
@@ -294,7 +294,7 @@ body {
   position: absolute;
   inset: 0;
   z-index: 7;
-  background: #080808;
+  background: var(--brand-bg, #0a0a0b);
   opacity: 0;
   pointer-events: none;
   will-change: opacity;
@@ -494,7 +494,7 @@ body {
   justify-content: center;
   padding: 64px 72px;
   overflow: visible;
-  background: #000;
+  background: var(--brand-bg, #0a0a0b);
 }
 
 .preview {

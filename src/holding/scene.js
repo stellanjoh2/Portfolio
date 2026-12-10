@@ -97,7 +97,9 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
-  renderer.setClearColor(0x000000, 1);
+  const brandBg = () =>
+    getComputedStyle(document.documentElement).getPropertyValue("--brand-bg").trim() || "#0a0a0b";
+  renderer.setClearColor(brandBg(), 1);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1;
   host.appendChild(renderer.domElement);
@@ -253,6 +255,7 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
   }
 
   function repaintOverlay() {
+    renderer.setClearColor(brandBg(), 1);
     const { width, height } = overlayCanvas;
     paintOverlay(overlayCanvas, renderer.getPixelRatio());
     // GPU storage is allocated at the first upload's size; a resized canvas needs a fresh texture.

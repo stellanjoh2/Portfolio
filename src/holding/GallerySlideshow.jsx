@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { GALLERY } from "./projects.js";
+import { GLOW_CW, GLOW_CH, paintVideoGlow } from "./videoGlow.js";
 
 // Same reveal rhythm as the featured project (ProjectSplits.jsx).
 const PACE = 0.72;
@@ -31,6 +32,36 @@ export function GallerySlideshow() {
     const id = setInterval(() => setActive((i) => (i + 1) % slides.length), SLIDE_MS);
     return () => clearInterval(id);
   }, [visible, slides.length]);
+
+  // Ambilight from the active still — same paint path as project videos, lit while on screen.
+  useEffect(() => {
+    const root = rootRef.current;
+    const stage = root.querySelector(".project__stage");
+    const glow = root.querySelector(".project__glow");
+    const bufA = new Float32Array(GLOW_CW * GLOW_CH * 4);
+    const bufB = new Float32Array(GLOW_CW * GLOW_CH * 4);
+    const img = root.querySelector(".project-gallery__slide.is-active .project-gallery__img");
+
+    const paint = () => {
+      if (!img) return;
+      paintVideoGlow(glow, img, bufA, bufB);
+    };
+
+    if (!visible) {
+      // Leave the last frame in place so the CSS opacity fade still has something to show.
+      stage.classList.remove("is-lit");
+      return;
+    }
+
+    stage.classList.add("is-lit");
+    if (!img) return;
+    if (img.complete && img.naturalWidth) {
+      paint();
+      return;
+    }
+    img.addEventListener("load", paint);
+    return () => img.removeEventListener("load", paint);
+  }, [visible, active]);
 
   useLayoutEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -68,26 +99,29 @@ export function GallerySlideshow() {
 
   return (
     <section className="project-gallery" id="gallery" ref={rootRef} aria-labelledby="gallery-title">
-      <figure className="project__figure">
-        <div className="project-gallery__frame">
-          <span className="project__ph" aria-hidden="true" />
-          <div className="project-gallery__slides">
-            {slides.map((slide, i) => (
-              <div
-                key={slide.src}
-                className={i === active ? "project-gallery__slide is-active" : "project-gallery__slide"}
-                aria-hidden={i !== active}
-              >
-                <img className="project-gallery__img" src={slide.src} alt={slide.title} decoding="async" />
-                <p className="project-gallery__lower-third">
-                  <span className="project-gallery__name">{slide.title}</span>
-                  <span className="project-gallery__credit">{slide.credit}</span>
-                </p>
-              </div>
-            ))}
+      <div className="project__stage">
+        <canvas className="project__glow" width={GLOW_CW} height={GLOW_CH} aria-hidden="true" />
+        <figure className="project__figure">
+          <div className="project-gallery__frame">
+            <span className="project__ph" aria-hidden="true" />
+            <div className="project-gallery__slides">
+              {slides.map((slide, i) => (
+                <div
+                  key={slide.src}
+                  className={i === active ? "project-gallery__slide is-active" : "project-gallery__slide"}
+                  aria-hidden={i !== active}
+                >
+                  <img className="project-gallery__img" src={slide.src} alt={slide.title} decoding="async" />
+                  <p className="project-gallery__lower-third">
+                    <span className="project-gallery__name">{slide.title}</span>
+                    <span className="project-gallery__credit">{slide.credit}</span>
+                  </p>
+                </div>
+              ))}
+            </div>
           </div>
-        </div>
-      </figure>
+        </figure>
+      </div>
       <div className="project__info">
         <h2 className="project__title" id="gallery-title">
           {title}

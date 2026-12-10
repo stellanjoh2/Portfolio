@@ -25,6 +25,7 @@ export const TYPE_SECTIONS = [
     id: "brand",
     label: "Brand colours",
     defaults: {
+      bg: "#0a0a0b",
       primary: "#c4ff00",
       onPrimary: "#202020",
       secondary: "#3b00ff",
@@ -109,6 +110,7 @@ export const TYPE_SECTIONS = [
 
 /** Brand section keys → live CSS variables used across the holding page. */
 export const BRAND_VARS = {
+  bg: "--brand-bg",
   primary: "--brand-accent",
   onPrimary: "--brand-on-accent",
   secondary: "--brand-secondary",
@@ -119,6 +121,7 @@ export const BRAND_VARS = {
 
 export const COLOUR_LABELS = {
   colour: "colour",
+  bg: "background",
   primary: "brand primary",
   onPrimary: "on primary",
   secondary: "secondary",
@@ -171,6 +174,7 @@ const UNITS = {
   tracking: "em",
   weight: "",
   colour: "",
+  bg: "",
   primary: "",
   onPrimary: "",
   secondary: "",
