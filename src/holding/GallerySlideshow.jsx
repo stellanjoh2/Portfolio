@@ -10,12 +10,42 @@ const BLOCK_OVERLAP = 0.22 * PACE;
 const BLOCK_LIFT = 10;
 const MEDIA_DUR = 0.88;
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
-// Time each slide stays up; the crossfade length lives in projects.css.
-const SLIDE_MS = 5000;
+// Sit time between swaps.
+const SLIDE_MS = 1500;
+const FADE_DUR = 0.35;
+const PUNCH_SCALE = 1.07;
+// Punch keeps drifting through the fade + sit until the next swap.
+const PUNCH_DUR = FADE_DUR + SLIDE_MS / 1000;
+// cubic-bezier(0, 1.017, 0.194, 0.989) — snappy settle with a long soft tail.
+const PUNCH_EASE = cubicBezier(0, 1.017, 0.194, 0.989);
+
+function cubicBezier(x1, y1, x2, y2) {
+  const sample = (a, b, t) => {
+    const u = 1 - t;
+    return 3 * u * u * t * a + 3 * u * t * t * b + t * t * t;
+  };
+  const sampleDx = (a, b, t) => {
+    const u = 1 - t;
+    return 3 * u * u * a + 6 * u * t * (b - a) + 3 * t * t * (1 - b);
+  };
+  return (t) => {
+    if (t <= 0) return 0;
+    if (t >= 1) return 1;
+    let s = t;
+    for (let i = 0; i < 8; i++) {
+      const x = sample(x1, x2, s) - t;
+      const dx = sampleDx(x1, x2, s);
+      if (Math.abs(dx) < 1e-6) break;
+      s = Math.max(0, Math.min(1, s - x / dx));
+    }
+    return sample(y1, y2, s);
+  };
+}
 
 // Closing piece of the projects list: 16:9 slideshow → centred copy, like the featured block.
 export function GallerySlideshow() {
   const rootRef = useRef(null);
+  const activeRef = useRef(0);
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
   const { title, lede, slides } = GALLERY;
@@ -27,10 +57,80 @@ export function GallerySlideshow() {
     return () => io.disconnect();
   }, []);
 
+  // Pin the active slide before paint — CSS defaults everything to hidden.
+  useLayoutEffect(() => {
+    const slideEls = rootRef.current.querySelectorAll(".project-gallery__slide");
+    slideEls.forEach((el, i) => {
+      gsap.set(el, {
+        autoAlpha: i === activeRef.current ? 1 : 0,
+        zIndex: i === activeRef.current ? 1 : 0,
+      });
+    });
+  }, [slides.length]);
+
+  // Quick crossfade + punch. Instant cut when reduced motion is on.
   useEffect(() => {
     if (!visible || slides.length < 2) return;
-    const id = setInterval(() => setActive((i) => (i + 1) % slides.length), SLIDE_MS);
-    return () => clearInterval(id);
+    const root = rootRef.current;
+    const slideEls = [...root.querySelectorAll(".project-gallery__slide")];
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0;
+    let tl;
+
+    const showOnly = (index) => {
+      slideEls.forEach((el, i) => {
+        gsap.set(el, {
+          autoAlpha: i === index ? 1 : 0,
+          zIndex: i === index ? 1 : 0,
+        });
+        gsap.set(el.querySelector(".project-gallery__img"), { scale: 1 });
+      });
+    };
+
+    showOnly(activeRef.current);
+
+    const goNext = () => {
+      const from = activeRef.current;
+      const to = (from + 1) % slides.length;
+      const prev = slideEls[from];
+      const next = slideEls[to];
+      const nextImg = next.querySelector(".project-gallery__img");
+
+      activeRef.current = to;
+      setActive(to);
+
+      if (reduce) {
+        showOnly(to);
+        timer = window.setTimeout(goNext, SLIDE_MS);
+        return;
+      }
+
+      gsap.killTweensOf(nextImg);
+      gsap.set(next, { zIndex: 2, autoAlpha: 0 });
+      gsap.set(prev, { zIndex: 1 });
+      gsap.set(nextImg, { scale: PUNCH_SCALE });
+
+      tl = gsap.timeline({
+        onComplete: () => {
+          gsap.set(prev, { autoAlpha: 0, zIndex: 0 });
+          gsap.set(next, { zIndex: 1 });
+          timer = window.setTimeout(goNext, SLIDE_MS);
+        },
+      });
+
+      tl.to(next, { autoAlpha: 1, duration: FADE_DUR, ease: "power2.out" }, 0);
+      tl.to(prev, { autoAlpha: 0, duration: FADE_DUR, ease: "power2.out" }, 0);
+      gsap.to(nextImg, { scale: 1, duration: PUNCH_DUR, ease: PUNCH_EASE });
+    };
+
+    timer = window.setTimeout(goNext, SLIDE_MS);
+
+    return () => {
+      window.clearTimeout(timer);
+      tl?.kill();
+      slideEls.forEach((el) => gsap.killTweensOf(el.querySelector(".project-gallery__img")));
+      showOnly(activeRef.current);
+    };
   }, [visible, slides.length]);
 
   // Ambilight from the active still — same paint path as project videos, lit while on screen.
@@ -40,7 +140,7 @@ export function GallerySlideshow() {
     const glow = root.querySelector(".project__glow");
     const bufA = new Float32Array(GLOW_CW * GLOW_CH * 4);
     const bufB = new Float32Array(GLOW_CW * GLOW_CH * 4);
-    const img = root.querySelector(".project-gallery__slide.is-active .project-gallery__img");
+    const img = root.querySelectorAll(".project-gallery__img")[active];
 
     const paint = () => {
       if (!img) return;
@@ -57,7 +157,6 @@ export function GallerySlideshow() {
     if (!img) return;
     if (img.complete && img.naturalWidth) {
       paint();
-      return;
     }
     img.addEventListener("load", paint);
     return () => img.removeEventListener("load", paint);
@@ -112,13 +211,13 @@ export function GallerySlideshow() {
                   aria-hidden={i !== active}
                 >
                   <img className="project-gallery__img" src={slide.src} alt={slide.title} decoding="async" />
-                  <p className="project-gallery__lower-third">
-                    <span className="project-gallery__name">{slide.title}</span>
-                    <span className="project-gallery__credit">{slide.credit}</span>
-                  </p>
                 </div>
               ))}
             </div>
+            <p className="project-gallery__lower-third">
+              <span className="project-gallery__name">{slides[active].title}</span>
+              <span className="project-gallery__credit">{slides[active].credit}</span>
+            </p>
           </div>
         </figure>
       </div>

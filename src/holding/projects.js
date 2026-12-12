@@ -26,13 +26,63 @@ export const IN_PROGRESS = {
 // Closing slideshow of the projects list — work from Epic Games, Ritual and 1910. Each slide crossfades in
 // and shows `title` + `credit` as a small lower third. Images are cropped to fill 16:9.
 export const GALLERY = {
-  title: "Years of creative direction, brand development and visual design",
-  lede: "Coming soon",
+  title: "Fragments from five years at Epic Games",
+  lede: "A small selection from a much larger body of work, created between 2020 and 2026.",
   slides: [
     {
-      src: publicMedia("gallery/gallery01.jpg"),
+      src: publicMedia("gallery/gallery-epic-01.jpg"),
       title: "Epic Games",
       credit: "Creative Direction & Brand Development",
+    },
+    {
+      src: publicMedia("gallery/gallery-epic-02.jpg"),
+      title: "Epic Games",
+      credit: "Campaign Visuals",
+    },
+    {
+      src: publicMedia("gallery/gallery-fortnite-01.jpg"),
+      title: "Epic Games",
+      credit: "Fortnite Campaign Visuals",
+    },
+    {
+      src: publicMedia("gallery/gallery-fortnite-02.jpg"),
+      title: "Epic Games",
+      credit: "Fortnite Campaign Visuals",
+    },
+    {
+      src: publicMedia("gallery/gallery-ue-01.jpg"),
+      title: "Epic Games",
+      credit: "Unreal Engine 2023 Logotype",
+    },
+    {
+      src: publicMedia("gallery/gallery-ue-02.jpg"),
+      title: "Epic Games",
+      credit: "Unreal Engine Marketing Visuals (CD)",
+    },
+    {
+      src: publicMedia("gallery/gallery-ue-03.jpg"),
+      title: "Epic Games",
+      credit: "Unreal Engine Marketing Visuals (CD/Hands on)",
+    },
+    {
+      src: publicMedia("gallery/gallery-ue-04.jpg"),
+      title: "Epic Games",
+      credit: "UEFN Logotype",
+    },
+    {
+      src: publicMedia("gallery/gallery-ue-05.jpg"),
+      title: "Epic Games",
+      credit: "Metahuman Logotype 2023",
+    },
+    {
+      src: publicMedia("gallery/gallery-ue-06.jpg"),
+      title: "Epic Games",
+      credit: "Realityscan Logotype & Art Direction",
+    },
+    {
+      src: publicMedia("gallery/gallery-ue-07.jpg"),
+      title: "Epic Games",
+      credit: "Lore Logotype",
     },
   ],
 };

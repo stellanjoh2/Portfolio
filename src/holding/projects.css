@@ -209,12 +209,14 @@
 .project-gallery__slide {
   position: absolute;
   inset: 0;
+  /* Default hidden; GSAP owns visibility after mount (inline styles). */
   opacity: 0;
-  transition: opacity 1.2s ease;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .project-gallery__slide.is-active {
-  opacity: 1;
+  pointer-events: auto;
 }
 
 .project-gallery__img {
@@ -222,6 +224,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transform-origin: center center;
+  will-change: transform;
 }
 
 /* Project title + credit; soft wide text shadow keeps it readable without a scrim. */
@@ -230,6 +234,7 @@
   left: 0;
   right: 0;
   bottom: 0;
+  z-index: 2;
   display: flex;
   align-items: baseline;
   gap: 0.6em;
@@ -256,8 +261,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-gallery__slide {
-    transition: none;
+  .project-gallery__img {
+    will-change: auto;
   }
 }
 
