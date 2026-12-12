@@ -15,3 +15,14 @@ ffmpeg*.zip
 
 # Masters live in originals/ and ARE tracked (via Git LFS). Do not ignore them.
 # Site-facing compressed clips live in public/media and public/projects.
+
+# Gallery JPEG masters stay on disk. The site serves the WebP encodes.
+public/media/gallery/gallery-epic-01.jpg
+public/media/gallery/gallery-epic-02.jpg
+public/media/gallery/gallery-ue-01.jpg
+public/media/gallery/gallery-ue-02.jpg
+public/media/gallery/gallery-ue-03.jpg
+public/media/gallery/gallery-ue-04.jpg
+public/media/gallery/gallery-ue-05.jpg
+public/media/gallery/gallery-ue-06.jpg
+public/media/gallery/gallery-ue-07.jpg

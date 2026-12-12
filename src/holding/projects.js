@@ -30,12 +30,12 @@ export const GALLERY = {
   lede: "A small selection from a much larger body of work, created between 2020 and 2026.",
   slides: [
     {
-      src: publicMedia("gallery/gallery-epic-01.jpg"),
+      src: publicMedia("gallery/gallery-epic-01.webp"),
       title: "Epic Games",
       credit: "Creative Direction & Brand Development",
     },
     {
-      src: publicMedia("gallery/gallery-epic-02.jpg"),
+      src: publicMedia("gallery/gallery-epic-02.webp"),
       title: "Epic Games",
       credit: "Campaign Visuals",
     },
@@ -50,37 +50,37 @@ export const GALLERY = {
       credit: "Fortnite Campaign Visuals",
     },
     {
-      src: publicMedia("gallery/gallery-ue-01.jpg"),
+      src: publicMedia("gallery/gallery-ue-01.webp"),
       title: "Epic Games",
       credit: "Unreal Engine 2023 Logotype",
     },
     {
-      src: publicMedia("gallery/gallery-ue-02.jpg"),
+      src: publicMedia("gallery/gallery-ue-02.webp"),
       title: "Epic Games",
       credit: "Unreal Engine Marketing Visuals (CD)",
     },
     {
-      src: publicMedia("gallery/gallery-ue-03.jpg"),
+      src: publicMedia("gallery/gallery-ue-03.webp"),
       title: "Epic Games",
       credit: "Unreal Engine Marketing Visuals (CD/Hands on)",
     },
     {
-      src: publicMedia("gallery/gallery-ue-04.jpg"),
+      src: publicMedia("gallery/gallery-ue-04.webp"),
       title: "Epic Games",
       credit: "UEFN Logotype",
     },
     {
-      src: publicMedia("gallery/gallery-ue-05.jpg"),
+      src: publicMedia("gallery/gallery-ue-05.webp"),
       title: "Epic Games",
       credit: "Metahuman Logotype 2023",
     },
     {
-      src: publicMedia("gallery/gallery-ue-06.jpg"),
+      src: publicMedia("gallery/gallery-ue-06.webp"),
       title: "Epic Games",
       credit: "Realityscan Logotype & Art Direction",
     },
     {
-      src: publicMedia("gallery/gallery-ue-07.jpg"),
+      src: publicMedia("gallery/gallery-ue-07.webp"),
       title: "Epic Games",
       credit: "Lore Logotype",
     },
