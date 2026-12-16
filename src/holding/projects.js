@@ -26,7 +26,7 @@ export const IN_PROGRESS = {
 // Closing slideshow of the projects list — work from Epic Games, Ritual and 1910. Each slide crossfades in
 // and shows `title` + `credit` as a small lower third. Images are cropped to fill 16:9.
 export const GALLERY = {
-  title: "Fragments from five years at Epic Games",
+  title: "Fragments from 5+ years at Epic Games",
   lede: "A small selection from a much larger body of work, created between 2020 and 2026.",
   slides: [
     {
@@ -78,6 +78,21 @@ export const GALLERY = {
       src: publicMedia("gallery/gallery-ue-06.webp"),
       title: "Epic Games",
       credit: "Realityscan Logotype & Art Direction",
+    },
+    {
+      src: publicMedia("gallery/gallery-megascans-01.webp"),
+      title: "Epic Games",
+      credit: "Quixel Megascans Marketing (AD, 3D Artist: Hugo Jackson)",
+    },
+    {
+      src: publicMedia("gallery/gallery-megascans.webp"),
+      title: "Epic Games",
+      credit: "Quixel Megascans Marketing (AD, 3D Artist: Hugo Jackson)",
+    },
+    {
+      src: publicMedia("gallery/gallery-fab-01.webp"),
+      title: "Epic Games",
+      credit: "Fab, GTM Cinematic Work (CD - 3D Artist: Hugo Jackson)",
     },
     {
       src: publicMedia("gallery/gallery-ue-07.webp"),

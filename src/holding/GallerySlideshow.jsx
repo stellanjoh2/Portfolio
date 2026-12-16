@@ -11,7 +11,7 @@ const BLOCK_LIFT = 10;
 const MEDIA_DUR = 0.88;
 const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 // Sit time between swaps.
-const SLIDE_MS = 1500;
+const SLIDE_MS = 1000;
 const FADE_DUR = 0.35;
 const PUNCH_SCALE = 1.07;
 // Punch keeps drifting through the fade + sit until the next swap.
@@ -215,8 +215,11 @@ export function GallerySlideshow() {
               ))}
             </div>
             <p className="project-gallery__lower-third">
-              <span className="project-gallery__name">{slides[active].title}</span>
-              <span className="project-gallery__credit">{slides[active].credit}</span>
+              <span className="project-gallery__meta">
+                <span className="project-gallery__name">{slides[active].title}</span>
+                <span className="project-gallery__credit">{slides[active].credit}</span>
+              </span>
+              <span className="project-gallery__rights">© Epic Games, Inc.</span>
             </p>
           </div>
         </figure>
