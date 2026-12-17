@@ -115,32 +115,32 @@ export const PLAYGROUND_INTRO = {
 export const PLAYGROUND = [
   {
     id: "exp-01",
-    title: "Web-based tank game",
+    title: "Web Game – Tanks",
     videoSrc: publicMedia("playground-tanks.mp4"),
   },
   {
     id: "exp-02",
-    title: "Rfrct",
+    title: "Tool – Rfrct",
     videoSrc: publicMedia("playground-rfrct.mp4"),
   },
   {
     id: "exp-03",
-    title: "Type reveal tool",
+    title: "Tool – Type Revealer",
     videoSrc: publicMedia("playground-typereveal.mp4"),
   },
   {
     id: "exp-04",
-    title: "Car configurator",
+    title: "Web Experience – Car Configurator",
     videoSrc: publicMedia("playground-showroom.mp4"),
   },
   {
     id: "exp-05",
-    title: "Dynamic Gallery",
+    title: "Tool – Dynamic Gallery",
     videoSrc: publicMedia("playground-gallery.mp4"),
   },
   {
     id: "exp-06",
-    title: "Dreams",
+    title: "Web Game – Dreams",
     videoSrc: publicMedia("playground-dreams.mp4"),
   },
 ];
