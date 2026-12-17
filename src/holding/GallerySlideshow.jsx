@@ -2,7 +2,6 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { GALLERY } from "./projects.js";
 import { GLOW_CW, GLOW_CH, paintVideoGlow } from "./videoGlow.js";
-import { pixelReveal } from "./pixelReveal.js";
 
 // Same reveal rhythm as the featured project (ProjectSplits.jsx).
 const PACE = 0.72;
@@ -213,16 +212,10 @@ export function GallerySlideshow() {
     const revealer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return;
       revealer.disconnect();
-      const first = root.querySelector(".project-gallery__img");
-      const placeholder = root.querySelector(".project__ph");
-      gsap.set(show, { opacity: 1 });
-      if (first) gsap.set(first, { opacity: 0 });
       ctx.add(() => {
         gsap
           .timeline({ defaults: { ease: "power2.out" } })
-          .add(() => {
-            if (first) ctx.add(pixelReveal(first, { placeholder, duration: MEDIA_DUR }));
-          })
+          .to(show, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" })
           .to(
             root.querySelectorAll(".project__title, .project__lede"),
             { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP },

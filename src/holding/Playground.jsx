@@ -1,7 +1,6 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { PLAYGROUND, PLAYGROUND_INTRO } from "./projects.js";
-import { pixelReveal } from "./pixelReveal.js";
 import "./projects.css";
 import "./playground.css";
 
@@ -105,10 +104,9 @@ export function Playground() {
       ctx.add(() => {
         const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
         if (video) {
-          tl.add(() => {
-            playVideo(video);
-            ctx.add(pixelReveal(video, { placeholder, duration: MEDIA_DUR }));
-          });
+          tl.add(() => playVideo(video))
+            .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" })
+            .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<");
         } else if (soon) {
           tl.to(soon, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" });
         }
