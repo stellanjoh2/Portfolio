@@ -20,6 +20,19 @@ function loadVideo(video) {
   video.load();
 }
 
+function Lede({ lede }) {
+  if (!Array.isArray(lede)) return lede;
+  return lede.map((part, i) =>
+    typeof part === "string" ? (
+      part
+    ) : (
+      <a key={i} className="project__lede-link" href={part.href} target="_blank" rel="noopener noreferrer">
+        {part.label}
+      </a>
+    )
+  );
+}
+
 export function InProgress() {
   const rootRef = useRef(null);
   const { eyebrow, title, lede, videoSrc } = IN_PROGRESS;
@@ -125,7 +138,9 @@ export function InProgress() {
       </div>
       <div className="in-progress__info">
         <h3 className="in-progress__title">{title}</h3>
-        <p className="in-progress__lede">{lede}</p>
+        <p className="in-progress__lede">
+          <Lede lede={lede} />
+        </p>
       </div>
     </section>
   );

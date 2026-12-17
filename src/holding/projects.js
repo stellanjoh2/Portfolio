@@ -19,7 +19,11 @@ export const MAIN_REEL = {
 export const IN_PROGRESS = {
   eyebrow: "Currently in development",
   title: "Logotype & Parametric Brand Tool for Polyrig",
-  lede: "Case study coming soon",
+  lede: [
+    "See it in action on ",
+    { label: "polyrig.tech", href: "https://polyrig.tech/" },
+    " — full case study coming soon.",
+  ],
   videoSrc: publicMedia("polyrig-promo.mp4"),
 };
 
@@ -112,37 +116,31 @@ export const PLAYGROUND = [
   {
     id: "exp-01",
     title: "Web-based tank game",
-    subtitle: "Built to try the Blender MCP workflow right after it launched.",
     videoSrc: publicMedia("playground-tanks.mp4"),
   },
   {
     id: "exp-02",
     title: "Rfrct",
-    subtitle: "A small tool for distorting images and type.",
     videoSrc: publicMedia("playground-rfrct.mp4"),
   },
   {
     id: "exp-03",
     title: "Type reveal tool",
-    subtitle: "An editor I built for my own use in both video and on the web.",
     videoSrc: publicMedia("playground-typereveal.mp4"),
   },
   {
     id: "exp-04",
     title: "Car configurator",
-    subtitle: "A web-based virtual showroom in a stylized space.",
     videoSrc: publicMedia("playground-showroom.mp4"),
   },
   {
     id: "exp-05",
     title: "Dynamic Gallery",
-    subtitle: "Built for my own use in both motion graphics and on the web.",
     videoSrc: publicMedia("playground-gallery.mp4"),
   },
   {
     id: "exp-06",
     title: "Dreams",
-    subtitle: "A small platformer game, simply made to play around with Three.js.",
     videoSrc: publicMedia("playground-dreams.mp4"),
   },
 ];

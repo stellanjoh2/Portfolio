@@ -51,7 +51,6 @@ function Experiment({ item }) {
         <h3 className="playground__title" id={`playground-${item.id}-title`}>
           {item.title}
         </h3>
-        <p className="playground__subtitle">{item.subtitle}</p>
       </div>
     </article>
   );
@@ -91,7 +90,7 @@ export function Playground() {
         const soon = item.querySelector(".playground__figure--soon");
         if (video) gsap.set(video, { opacity: 0 });
         if (soon) gsap.set(soon, { opacity: 0 });
-        gsap.set(item.querySelectorAll(".playground__title, .playground__subtitle"), {
+        gsap.set(item.querySelector(".playground__title"), {
           opacity: 0,
           y: BLOCK_LIFT,
         });
@@ -112,8 +111,8 @@ export function Playground() {
           tl.to(soon, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" });
         }
         tl.to(
-          item.querySelectorAll(".playground__title, .playground__subtitle"),
-          { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP },
+          item.querySelector(".playground__title"),
+          { opacity: 1, y: 0, duration: BLOCK_DUR },
           "<0.15"
         );
       });
