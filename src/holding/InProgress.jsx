@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { IN_PROGRESS } from "./projects.js";
 import { GLOW_CW, GLOW_CH, GLOW_FADE_MS, paintVideoGlow } from "./videoGlow.js";
+import { pixelReveal } from "./pixelReveal.js";
 import "./projects.css";
 import "./in-progress.css";
 
@@ -101,8 +102,11 @@ export function InProgress() {
         gsap
           .timeline({ defaults: { ease: "power2.out" } })
           .to(root.querySelector(".in-progress__eyebrow"), { opacity: 1, y: 0, duration: BLOCK_DUR })
-          .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, `>-=${BLOCK_OVERLAP}`)
-          .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
+          .add(() => {
+            loadVideo(video);
+            video.play().catch(() => {});
+            ctx.add(pixelReveal(video, { placeholder, duration: MEDIA_DUR }));
+          }, `>-=${BLOCK_OVERLAP}`)
           .to(copy, { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP }, "<0.2");
       });
     }, REVEAL_IO);

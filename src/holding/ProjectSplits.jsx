@@ -4,6 +4,7 @@ import { PROJECTS } from "./projects.js";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
 import { GallerySlideshow } from "./GallerySlideshow.jsx";
 import { GLOW_CW, GLOW_CH, GLOW_FADE_MS, paintVideoGlow } from "./videoGlow.js";
+import { pixelReveal } from "./pixelReveal.js";
 import "./projects.css";
 
 // Reveal timings ported from Orby's marketing split sections (orbyMarketingReveals.js).
@@ -371,9 +372,10 @@ export function ProjectSplits() {
         ctx.add(() => {
           gsap
             .timeline({ defaults: { ease: "power2.out" } })
-            .add(() => playVideo(video))
-            .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, "<")
-            .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
+            .add(() => {
+              playVideo(video);
+              ctx.add(pixelReveal(video, { placeholder, duration: MEDIA_DUR }));
+            })
             .to(
               section.querySelectorAll(".project__title, .project__lede"),
               { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP },
@@ -402,9 +404,10 @@ export function ProjectSplits() {
             { opacity: 1, y: 0, duration: CTA_DUR, ease: "power3.out" },
             `>-=${BLOCK_OVERLAP}`
           )
-          .add(() => playVideo(video), "-=0.35")
-          .to([video], { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, "<")
-          .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<");
+          .add(() => {
+            playVideo(video);
+            ctx.add(pixelReveal(video, { placeholder, duration: MEDIA_DUR }));
+          }, "-=0.35");
       });
     };
 
