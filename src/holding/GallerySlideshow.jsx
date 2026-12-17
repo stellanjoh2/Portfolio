@@ -43,6 +43,22 @@ function cubicBezier(x1, y1, x2, y2) {
   };
 }
 
+// Hidden slides (visibility:hidden) often stay undecoded after a hard reload — wait before crossfading.
+function whenDecoded(img) {
+  if (!img) return Promise.resolve();
+  const settle = () => (img.decode ? img.decode().catch(() => {}) : Promise.resolve());
+  if (img.complete && img.naturalWidth) return settle();
+  return new Promise((resolve) => {
+    const done = () => {
+      img.removeEventListener("load", done);
+      img.removeEventListener("error", done);
+      settle().then(resolve);
+    };
+    img.addEventListener("load", done);
+    img.addEventListener("error", done);
+  });
+}
+
 // Closing piece of the projects list: 16:9 slideshow → centred copy, like the featured block.
 export function GallerySlideshow() {
   const rootRef = useRef(null);
@@ -50,6 +66,15 @@ export function GallerySlideshow() {
   const [active, setActive] = useState(0);
   const [visible, setVisible] = useState(false);
   const { title, lede, slides } = GALLERY;
+
+  // Warm the cache via Image() so hidden slides aren't stuck undecoded after a hard reload.
+  useEffect(() => {
+    for (const slide of slides) {
+      const warm = new Image();
+      warm.src = slide.src;
+      warm.decode?.().catch(() => {});
+    }
+  }, [slides]);
 
   // Only cycles while on screen, so it doesn't jump ahead unseen.
   useEffect(() => {
@@ -74,9 +99,11 @@ export function GallerySlideshow() {
     if (!visible || slides.length < 2) return;
     const root = rootRef.current;
     const slideEls = [...root.querySelectorAll(".project-gallery__slide")];
+    const imgs = slideEls.map((el) => el.querySelector(".project-gallery__img"));
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let timer = 0;
     let tl;
+    let cancelled = false;
 
     const showOnly = (index) => {
       slideEls.forEach((el, i) => {
@@ -90,12 +117,15 @@ export function GallerySlideshow() {
 
     showOnly(activeRef.current);
 
-    const goNext = () => {
+    const goNext = async () => {
       const from = activeRef.current;
       const to = (from + 1) % slides.length;
       const prev = slideEls[from];
       const next = slideEls[to];
-      const nextImg = next.querySelector(".project-gallery__img");
+      const nextImg = imgs[to];
+
+      await whenDecoded(nextImg);
+      if (cancelled) return;
 
       activeRef.current = to;
       setActive(to);
@@ -124,9 +154,14 @@ export function GallerySlideshow() {
       gsap.to(nextImg, { scale: 1, duration: PUNCH_DUR, ease: PUNCH_EASE });
     };
 
-    timer = window.setTimeout(goNext, SLIDE_MS);
+    // Hold the first beat until the stack is decoded, then start the sit timer.
+    Promise.all(imgs.map(whenDecoded)).then(() => {
+      if (cancelled) return;
+      timer = window.setTimeout(goNext, SLIDE_MS);
+    });
 
     return () => {
+      cancelled = true;
       window.clearTimeout(timer);
       tl?.kill();
       slideEls.forEach((el) => gsap.killTweensOf(el.querySelector(".project-gallery__img")));
@@ -217,7 +252,14 @@ export function GallerySlideshow() {
                   className={i === active ? "project-gallery__slide is-active" : "project-gallery__slide"}
                   aria-hidden={i !== active}
                 >
-                  <img className="project-gallery__img" src={slide.src} alt={slide.title} decoding="async" />
+                  <img
+                    className="project-gallery__img"
+                    src={slide.src}
+                    alt={slide.title}
+                    loading="eager"
+                    decoding="async"
+                    fetchPriority={i === 0 ? "high" : "low"}
+                  />
                 </div>
               ))}
             </div>
