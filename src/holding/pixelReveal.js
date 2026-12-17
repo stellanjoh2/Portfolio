@@ -1,7 +1,7 @@
 import gsap from "gsap";
 
 // Coarse → fine block sizes (CSS px). Final step drops the canvas for the real media.
-const STEPS = [60, 30, 15, 8, 3];
+const STEPS = [90, 45, 23, 12, 4];
 
 function sourceSize(media) {
   if (media.tagName === "VIDEO") return { w: media.videoWidth, h: media.videoHeight };
