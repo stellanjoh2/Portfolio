@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { GALLERY } from "./projects.js";
 import { GLOW_CW, GLOW_CH, paintVideoGlow } from "./videoGlow.js";
+import { watchInView } from "./media.js";
 
 // Same reveal rhythm as the featured project (ProjectSplits.jsx).
 const PACE = 0.72;
@@ -77,7 +78,7 @@ export function GallerySlideshow() {
 
   // Only cycles while on screen, so it doesn't jump ahead unseen.
   useEffect(() => {
-    const io = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    const io = watchInView(([entry]) => setVisible(entry.isIntersecting));
     io.observe(rootRef.current.querySelector(".project-gallery__frame"));
     return () => io.disconnect();
   }, []);
@@ -209,7 +210,7 @@ export function GallerySlideshow() {
       gsap.set(show, { opacity: 0 });
     }, root);
 
-    const revealer = new IntersectionObserver(([entry]) => {
+    const revealer = watchInView(([entry]) => {
       if (!entry.isIntersecting) return;
       revealer.disconnect();
       ctx.add(() => {

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { watchInView } from "./media.js";
 import "./clients.css";
 
 // Pixels per second, so the loop keeps the same pace however wide the strip gets.
@@ -89,7 +90,7 @@ export function ClientLogos() {
     const track = trackRef.current;
     const group = track.firstElementChild;
 
-    const loader = new IntersectionObserver(([entry]) => {
+    const loader = watchInView(([entry]) => {
       if (!entry.isIntersecting) return;
       loader.disconnect();
       setLoad(true);
@@ -97,7 +98,7 @@ export function ClientLogos() {
     loader.observe(root);
 
     // The loop only runs while the strip is on screen.
-    const player = new IntersectionObserver(([entry]) => {
+    const player = watchInView(([entry]) => {
       root.classList.toggle("is-playing", entry.isIntersecting);
     });
     player.observe(root);

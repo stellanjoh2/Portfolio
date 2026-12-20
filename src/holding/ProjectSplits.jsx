@@ -4,6 +4,7 @@ import { PROJECTS } from "./projects.js";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
 import { GallerySlideshow } from "./GallerySlideshow.jsx";
 import { GLOW_CW, GLOW_CH, GLOW_FADE_MS, paintVideoGlow } from "./videoGlow.js";
+import { onMediaUnlock, playInline, prepareInlineVideo, watchInView } from "./media.js";
 import "./projects.css";
 
 // Reveal timings ported from Orby's marketing split sections (orbyMarketingReveals.js).
@@ -200,6 +201,7 @@ function Project({ project, onTrailer }) {
 }
 
 function loadVideo(video) {
+  prepareInlineVideo(video);
   if (video.src) return;
   video.src = video.dataset.src;
   video.load();
@@ -207,7 +209,7 @@ function loadVideo(video) {
 
 function playVideo(video) {
   loadVideo(video);
-  video.play().catch(() => {});
+  playInline(video);
 }
 
 export function ProjectSplits() {
@@ -238,13 +240,23 @@ export function ProjectSplits() {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Clips only fetch + decode while near the viewport.
-    const playback = new IntersectionObserver((entries) => {
+    const playback = watchInView((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) playVideo(target);
         else target.pause();
       }
     }, PLAY_IO);
-    for (const video of videos) playback.observe(video);
+    for (const video of videos) {
+      prepareInlineVideo(video);
+      playback.observe(video);
+    }
+    const unbindUnlock = onMediaUnlock(() => {
+      for (const video of videos) {
+        if (!video.paused) continue;
+        const r = video.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) playVideo(video);
+      }
+    });
 
     // The "open" icon stands in for the cursor over each card.
     let pointer = null;
@@ -289,7 +301,7 @@ export function ProjectSplits() {
       };
 
       if (featured) {
-        const lit = new IntersectionObserver(([entry]) => {
+        const lit = watchInView(([entry]) => {
           if (entry.isIntersecting) startGlow();
           else stopGlow();
         });
@@ -338,6 +350,7 @@ export function ProjectSplits() {
       root.classList.add("is-static");
       return () => {
         playback.disconnect();
+        unbindUnlock();
         stopHoverEffects();
       };
     }
@@ -408,7 +421,7 @@ export function ProjectSplits() {
       });
     };
 
-    const revealer = new IntersectionObserver((entries) => {
+    const revealer = watchInView((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         revealer.unobserve(target);
@@ -420,6 +433,7 @@ export function ProjectSplits() {
     return () => {
       revealer.disconnect();
       playback.disconnect();
+      unbindUnlock();
       stopHoverEffects();
       ctx.revert();
     };

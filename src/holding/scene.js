@@ -8,6 +8,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { FXAAShader } from "three/addons/shaders/FXAAShader.js";
 import { createHolographicMaterial } from "./holographic.js";
+import { onMediaUnlock, playInline, prepareInlineVideo } from "./media.js";
 
 // Values from the Orby scene export (Excavator, holographic look).
 export const LOOK = {
@@ -171,31 +172,63 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
     scene.overrideMaterial = null;
   }
   let videoAspect = 16 / 9;
-  const playVideo = () => video.play().catch(() => {});
+  const playVideo = () => playInline(video);
   // Intro owns the fade-up; keep the mix at 0 until the page timeline runs.
   overlay.uniforms.uVideoMix.value = 0;
   let modelReady = false;
   let videoReady = !videoUrl;
+  let announced = false;
+  let readyTimer = 0;
+  let playRetry = 0;
+  let playRetryStop = 0;
+  let unbindUnlock = () => {};
   function maybeReady() {
-    if (modelReady && videoReady) onReady?.();
+    if (announced || !modelReady || !videoReady) return;
+    announced = true;
+    onReady?.();
   }
-  if (videoUrl) {
-    video.muted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.preload = "auto";
-    video.addEventListener("loadeddata", () => {
+  function markVideoReady() {
+    if (video.videoWidth) {
       videoAspect = video.videoWidth / video.videoHeight || videoAspect;
       fitVideo();
-      videoReady = true;
-      maybeReady();
-    });
+    }
+    if (videoReady) return;
+    videoReady = true;
+    maybeReady();
+  }
+  if (videoUrl) {
+    prepareInlineVideo(video);
+    video.loop = true;
+    video.preload = "auto";
+    video.className = "holding-scene__video";
+    video.setAttribute("aria-hidden", "true");
+    // iOS will not decode an off-DOM clip, and LinkedIn's WebView often never fires loadeddata.
+    host.insertBefore(video, renderer.domElement);
+    video.addEventListener("loadeddata", markVideoReady);
+    video.addEventListener("loadedmetadata", markVideoReady);
+    video.addEventListener("playing", markVideoReady);
     video.src = videoUrl;
+    video.load();
     if (!reduceMotion) {
       playVideo();
-      // Low Power Mode on iOS blocks muted autoplay until the first touch.
-      window.addEventListener("pointerdown", playVideo, { once: true });
+      unbindUnlock = onMediaUnlock(playVideo);
+      playRetry = window.setInterval(() => {
+        if (!video.paused) {
+          window.clearInterval(playRetry);
+          playRetry = 0;
+          return;
+        }
+        playVideo();
+      }, 400);
+      playRetryStop = window.setTimeout(() => {
+        window.clearInterval(playRetry);
+        playRetry = 0;
+      }, 4000);
     }
+    readyTimer = window.setTimeout(() => {
+      videoReady = true;
+      maybeReady();
+    }, 1600);
   }
 
   function fitVideo() {
@@ -348,10 +381,14 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
       pivot.traverse((obj) => obj.geometry?.dispose());
       material.dispose();
       overlayTexture.dispose();
-      window.removeEventListener("pointerdown", playVideo);
+      window.clearTimeout(readyTimer);
+      window.clearTimeout(playRetryStop);
+      window.clearInterval(playRetry);
+      unbindUnlock();
       video.pause();
       video.removeAttribute("src");
       video.load();
+      video.remove();
       videoTexture.dispose();
       maskTarget.dispose();
       maskMaterial.dispose();

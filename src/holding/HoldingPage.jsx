@@ -176,21 +176,26 @@ export function HoldingPage() {
     const { videoMix, modelScale } = api.intro;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    let failSafe = 0;
+    const finishIntro = () => {
+      gsap.set(videoMix, { value: 1 });
+      gsap.set(modelScale, { x: 1, y: 1, z: 1 });
+      gsap.set(items, { autoAlpha: 1, y: 0 });
+      gsap.set(cueRef.current.children, { autoAlpha: 1 });
+      api.repaintOverlay();
+    };
+
     const ctx = gsap.context(() => {
       const repaint = () => api.repaintOverlay();
 
       if (reduceMotion) {
-        gsap.set(videoMix, { value: 1 });
-        gsap.set(modelScale, { x: 1, y: 1, z: 1 });
-        gsap.set(items, { autoAlpha: 1, y: 0 });
-        gsap.set(cueRef.current.children, { autoAlpha: 1 });
-        repaint();
+        finishIntro();
         return;
       }
 
       // video fade → truck scale → mark, per-word title, links, then the scroll cue
       gsap
-        .timeline()
+        .timeline({ onComplete: () => window.clearTimeout(failSafe) })
         .to(videoMix, { value: 1, duration: 1.2, ease: "power2.out" })
         .to(modelScale, { x: 1, y: 1, z: 1, duration: 1, ease: "power4.out" })
         .to(items, {
@@ -205,7 +210,15 @@ export function HoldingPage() {
         .to(cueRef.current.children, { autoAlpha: 1, duration: 0.6, ease: "power2.out" }, "-=0.2");
     }, layoutRef);
 
-    return () => ctx.revert();
+    // LinkedIn's WebView can stall GSAP/rAF until the first scroll; don't leave the hero empty.
+    failSafe = window.setTimeout(() => {
+      if (Number(getComputedStyle(markRef.current).opacity) < 1) finishIntro();
+    }, 3200);
+
+    return () => {
+      window.clearTimeout(failSafe);
+      ctx.revert();
+    };
   }, [ready]);
 
   // While a reel plays, freeze the WebGL hero and every page clip; resume them on close.

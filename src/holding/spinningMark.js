@@ -4,6 +4,7 @@ import { toCreasedNormals } from "three/addons/utils/BufferGeometryUtils.js";
 import logoSvg from "../assets/s-logo.svg?raw";
 import { createHolographicMaterial } from "./holographic.js";
 import { LOOK } from "./scene.js";
+import { watchInView } from "./media.js";
 
 const REVOLUTION_SECONDS = 10;
 const BASE_SPIN = (Math.PI * 2) / REVOLUTION_SECONDS; // rad/s idle auto-rotate
@@ -161,7 +162,7 @@ export function mountSpinningMark(host, { visibilityTarget = host } = {}) {
   ro.observe(host);
   resize();
 
-  const io = new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting));
+  const io = watchInView(([entry]) => setRunning(entry.isIntersecting));
   io.observe(visibilityTarget);
 
   return {

@@ -387,8 +387,18 @@ body {
   position: absolute;
   inset: 0;
   opacity: 0;
+  background: var(--brand-bg, #0a0a0b);
   /* Vertical swipes scroll to the projects; horizontal drags still orbit the model. */
   touch-action: pan-y;
+}
+
+/* Decode video can ignore parent opacity in some WebViews; cover it until the scene is ready. */
+.holding-scene:not(.is-ready)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: var(--brand-bg, #0a0a0b);
 }
 
 /* Canvas shows as soon as assets are ready; video/model/UI intros are GSAP-driven. */
@@ -396,7 +406,20 @@ body {
   opacity: 1;
 }
 
+.holding-scene__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Keep a sliver of opacity so iOS still treats the clip as visible and decodes it. */
+  opacity: 0.01;
+  pointer-events: none;
+}
+
 .holding-scene canvas {
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   height: 100%;

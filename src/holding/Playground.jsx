@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { PLAYGROUND, PLAYGROUND_INTRO } from "./projects.js";
+import { onMediaUnlock, playInline, prepareInlineVideo, watchInView } from "./media.js";
 import "./projects.css";
 import "./playground.css";
 
@@ -14,6 +15,7 @@ const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 const PLAY_IO = { rootMargin: "12% 0px", threshold: 0 };
 
 function loadVideo(video) {
+  prepareInlineVideo(video);
   if (video.src) return;
   video.src = video.dataset.src;
   video.load();
@@ -21,7 +23,7 @@ function loadVideo(video) {
 
 function playVideo(video) {
   loadVideo(video);
-  video.play().catch(() => {});
+  playInline(video);
 }
 
 function Experiment({ item }) {
@@ -65,18 +67,29 @@ export function Playground() {
     const videos = [...root.querySelectorAll(".playground__video")];
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const playback = new IntersectionObserver((entries) => {
+    const playback = watchInView((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) playVideo(target);
         else target.pause();
       }
     }, PLAY_IO);
-    for (const video of videos) playback.observe(video);
+    for (const video of videos) {
+      prepareInlineVideo(video);
+      playback.observe(video);
+    }
+    const unbindUnlock = onMediaUnlock(() => {
+      for (const video of videos) {
+        if (!video.paused) continue;
+        const r = video.getBoundingClientRect();
+        if (r.bottom > 0 && r.top < window.innerHeight) playVideo(video);
+      }
+    });
 
     if (reduceMotion) {
       root.classList.add("is-static");
       return () => {
         playback.disconnect();
+        unbindUnlock();
       };
     }
 
@@ -119,7 +132,7 @@ export function Playground() {
     };
 
     const intro = root.querySelector(".playground__intro");
-    const revealer = new IntersectionObserver((entries) => {
+    const revealer = watchInView((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (!isIntersecting) continue;
         revealer.unobserve(target);
@@ -145,6 +158,7 @@ export function Playground() {
     return () => {
       revealer.disconnect();
       playback.disconnect();
+      unbindUnlock();
       ctx.revert();
     };
   }, []);

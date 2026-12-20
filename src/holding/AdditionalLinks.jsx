@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { mountSpinningMark } from "./spinningMark.js";
+import { watchInView } from "./media.js";
 import "./links.css";
 
 const LINKS = [
@@ -47,7 +48,7 @@ export function AdditionalLinks() {
       gsap.set(launch, { autoAlpha: 0, y: 36, yPercent: -50 });
     }, root);
 
-    const revealer = new IntersectionObserver(([entry]) => {
+    const revealer = watchInView(([entry]) => {
       if (!entry.isIntersecting) return;
       revealer.disconnect();
       ctx.add(() => {

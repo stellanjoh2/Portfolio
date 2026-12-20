@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { SplitText } from "gsap/SplitText";
+import { watchInView } from "./media.js";
 import "./services.css";
 
 gsap.registerPlugin(SplitText);
@@ -67,7 +68,7 @@ export function StatementSection({ id, sectionId, title, paragraphs }) {
         },
       });
 
-      revealer = new IntersectionObserver(([entry]) => {
+      revealer = watchInView(([entry]) => {
         if (!entry.isIntersecting || revealed || !split) return;
         revealed = true;
         revealer.disconnect();

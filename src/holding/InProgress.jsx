@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { IN_PROGRESS } from "./projects.js";
 import { GLOW_CW, GLOW_CH, GLOW_FADE_MS, paintVideoGlow } from "./videoGlow.js";
+import { onMediaUnlock, playInline, prepareInlineVideo, watchInView } from "./media.js";
 import "./projects.css";
 import "./in-progress.css";
 
@@ -15,6 +16,7 @@ const REVEAL_IO = { rootMargin: "0px 0px -10% 0px", threshold: 0.08 };
 const PLAY_IO = { rootMargin: "12% 0px", threshold: 0 };
 
 function loadVideo(video) {
+  prepareInlineVideo(video);
   if (video.src) return;
   video.src = video.dataset.src;
   video.load();
@@ -65,10 +67,11 @@ export function InProgress() {
     };
 
     // Only fetch + decode while near the viewport.
-    const playback = new IntersectionObserver(([entry]) => {
+    prepareInlineVideo(video);
+    const playback = watchInView(([entry]) => {
       if (entry.isIntersecting) {
         loadVideo(video);
-        video.play().catch(() => {});
+        playInline(video);
         startGlow();
       } else {
         video.pause();
@@ -76,12 +79,20 @@ export function InProgress() {
       }
     }, PLAY_IO);
     playback.observe(video);
+    const unbindUnlock = onMediaUnlock(() => {
+      const r = video.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < window.innerHeight) {
+        loadVideo(video);
+        playInline(video);
+      }
+    });
 
     if (reduceMotion) {
       root.classList.add("is-static");
       return () => {
         cancelAnimationFrame(raf);
         playback.disconnect();
+        unbindUnlock();
       };
     }
 
@@ -94,7 +105,7 @@ export function InProgress() {
       gsap.set(video, { opacity: 0 });
     }, root);
 
-    const revealer = new IntersectionObserver(([entry]) => {
+    const revealer = watchInView(([entry]) => {
       if (!entry.isIntersecting) return;
       revealer.disconnect();
       ctx.add(() => {
@@ -112,6 +123,7 @@ export function InProgress() {
       cancelAnimationFrame(raf);
       revealer.disconnect();
       playback.disconnect();
+      unbindUnlock();
       ctx.revert();
     };
   }, []);
