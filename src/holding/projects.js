@@ -44,6 +44,16 @@ export const GALLERY = {
       credit: "Campaign Visuals",
     },
     {
+      src: publicMedia("gallery/gallery-epic-03.webp"),
+      title: "Epic Games",
+      credit: "Fortnite Holiday Campaign Visuals",
+    },
+    {
+      src: publicMedia("gallery/gallery-epic-04.webp"),
+      title: "Epic Games",
+      credit: "Fortnite Campaign Visuals",
+    },
+    {
       src: publicMedia("gallery/gallery-fortnite-01.jpg"),
       title: "Epic Games",
       credit: "Fortnite Campaign Visuals",
@@ -69,6 +79,11 @@ export const GALLERY = {
       credit: "Unreal Engine Marketing Visuals (CD/Hands on)",
     },
     {
+      src: publicMedia("gallery/gallery-ue-03b.webp"),
+      title: "Epic Games",
+      credit: "Unreal Engine Multiple Sale Videos (Motion Graphics, 3D Artist: Hugo Jackson)",
+    },
+    {
       src: publicMedia("gallery/gallery-ue-04.webp"),
       title: "Epic Games",
       credit: "UEFN Logotype",
@@ -84,6 +99,11 @@ export const GALLERY = {
       credit: "Realityscan Logotype & Art Direction",
     },
     {
+      src: publicMedia("gallery/gallery-megascans-00.webp"),
+      title: "Epic Games",
+      credit: "Quixel Megascans Marketing (AD, 3D Artist: Hugo Jackson)",
+    },
+    {
       src: publicMedia("gallery/gallery-megascans-01.webp"),
       title: "Epic Games",
       credit: "Quixel Megascans Marketing (AD, 3D Artist: Hugo Jackson)",
@@ -92,6 +112,11 @@ export const GALLERY = {
       src: publicMedia("gallery/gallery-megascans.webp"),
       title: "Epic Games",
       credit: "Quixel Megascans Marketing (AD, 3D Artist: Hugo Jackson)",
+    },
+    {
+      src: publicMedia("gallery/gallery-artstation-02.webp"),
+      title: "Epic Games",
+      credit: "Artstation Campaigns (CD/Hands on)",
     },
     {
       src: publicMedia("gallery/gallery-fab-01.webp"),

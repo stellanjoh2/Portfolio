@@ -19,13 +19,18 @@ ffmpeg*.zip
 # Gallery JPEG masters stay on disk. The site serves the WebP encodes.
 public/media/gallery/gallery-epic-01.jpg
 public/media/gallery/gallery-epic-02.jpg
+public/media/gallery/gallery-epic-03.jpg
+public/media/gallery/gallery-epic-04.jpg
 public/media/gallery/gallery-ue-01.jpg
 public/media/gallery/gallery-ue-02.jpg
 public/media/gallery/gallery-ue-03.jpg
+public/media/gallery/gallery-ue-03b.jpg
 public/media/gallery/gallery-ue-04.jpg
 public/media/gallery/gallery-ue-05.jpg
 public/media/gallery/gallery-ue-06.jpg
+public/media/gallery/gallery-megascans-00.jpg
 public/media/gallery/gallery-megascans-01.jpg
 public/media/gallery/gallery-megascans.jpg
+public/media/gallery/gallery-artstation-02.jpg
 public/media/gallery/gallery-fab-01.jpg
 public/media/gallery/gallery-ue-07.jpg
