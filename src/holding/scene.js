@@ -8,7 +8,7 @@ import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
 import { FXAAShader } from "three/addons/shaders/FXAAShader.js";
 import { createHolographicMaterial } from "./holographic.js";
-import { onMediaUnlock, playInline, prepareInlineVideo } from "./media.js";
+import { onMediaUnlock, pauseInline, playInline, prepareInlineVideo } from "./media.js";
 
 // Values from the Orby scene export (Excavator, holographic look).
 export const LOOK = {
@@ -360,7 +360,7 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
       if (videoUrl && !reduceMotion) playVideo();
     } else {
       renderer.setAnimationLoop(null);
-      video.pause();
+      pauseInline(video);
     }
   }
 
@@ -385,7 +385,7 @@ export function mountHoldingScene(host, { modelUrl, videoUrl, paintOverlay, onRe
       window.clearTimeout(playRetryStop);
       window.clearInterval(playRetry);
       unbindUnlock();
-      video.pause();
+      pauseInline(video);
       video.removeAttribute("src");
       video.load();
       video.remove();

@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { PLAYGROUND, PLAYGROUND_INTRO } from "./projects.js";
-import { onMediaUnlock, playInline, prepareInlineVideo, watchInView } from "./media.js";
+import { onMediaUnlock, pauseInline, playInline, prepareInlineVideo, watchInView } from "./media.js";
 import "./projects.css";
 import "./playground.css";
 
@@ -70,7 +70,7 @@ export function Playground() {
     const playback = watchInView((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) playVideo(target);
-        else target.pause();
+        else pauseInline(target);
       }
     }, PLAY_IO);
     for (const video of videos) {
@@ -101,7 +101,7 @@ export function Playground() {
       for (const item of items) {
         const video = item.querySelector(".playground__video");
         const soon = item.querySelector(".playground__figure--soon");
-        if (video) gsap.set(video, { opacity: 0 });
+        if (video) gsap.set(video, { opacity: 0.01 });
         if (soon) gsap.set(soon, { opacity: 0 });
         gsap.set(item.querySelector(".playground__title"), {
           opacity: 0,
@@ -118,7 +118,12 @@ export function Playground() {
         const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
         if (video) {
           tl.add(() => playVideo(video))
-            .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" })
+            .to(video, {
+              opacity: 1,
+              duration: MEDIA_DUR,
+              ease: "power3.out",
+              onComplete: () => playVideo(video),
+            })
             .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<");
         } else if (soon) {
           tl.to(soon, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" });

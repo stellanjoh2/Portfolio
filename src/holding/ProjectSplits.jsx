@@ -4,7 +4,7 @@ import { PROJECTS } from "./projects.js";
 import { TrailerLightbox } from "./TrailerLightbox.jsx";
 import { GallerySlideshow } from "./GallerySlideshow.jsx";
 import { GLOW_CW, GLOW_CH, GLOW_FADE_MS, paintVideoGlow } from "./videoGlow.js";
-import { onMediaUnlock, playInline, prepareInlineVideo, watchInView } from "./media.js";
+import { onMediaUnlock, pauseInline, playInline, prepareInlineVideo, watchInView } from "./media.js";
 import "./projects.css";
 
 // Reveal timings ported from Orby's marketing split sections (orbyMarketingReveals.js).
@@ -220,7 +220,7 @@ export function ProjectSplits() {
   const openTrailer = useCallback((project, trigger) => {
     const preview = trigger.closest(".project")?.querySelector(".project__video");
     const wasPlaying = preview && !preview.paused;
-    if (wasPlaying) preview.pause();
+    if (wasPlaying) pauseInline(preview);
     trailerReturnRef.current = { trigger, preview: wasPlaying ? preview : null };
     setTrailer({ title: project.title.split(/\s*[—:]\s*/)[0], embed: project.trailerEmbed });
   }, []);
@@ -229,7 +229,7 @@ export function ProjectSplits() {
     const { trigger, preview } = trailerReturnRef.current ?? {};
     trailerReturnRef.current = null;
     setTrailer(null);
-    preview?.play().catch(() => {});
+    playInline(preview);
     trigger?.focus({ preventScroll: true });
   }, []);
 
@@ -243,7 +243,7 @@ export function ProjectSplits() {
     const playback = watchInView((entries) => {
       for (const { target, isIntersecting } of entries) {
         if (isIntersecting) playVideo(target);
-        else target.pause();
+        else pauseInline(target);
       }
     }, PLAY_IO);
     for (const video of videos) {
@@ -363,7 +363,7 @@ export function ProjectSplits() {
             y: BLOCK_LIFT,
           });
           gsap.set(section.querySelectorAll(".project-btn"), { opacity: 0, y: 12 });
-          gsap.set(section.querySelectorAll(".project__video"), { opacity: 0 });
+          gsap.set(section.querySelectorAll(".project__video"), { opacity: 0.01 });
           continue;
         }
         gsap.set(section.querySelectorAll(".project__eyebrow, .project__lede"), {
@@ -372,7 +372,7 @@ export function ProjectSplits() {
         });
         gsap.set(section.querySelectorAll(".project__word"), { opacity: 0, y: WORD_LIFT });
         gsap.set(section.querySelectorAll(".project-btn"), { opacity: 0, y: 12 });
-        gsap.set(section.querySelectorAll(".project__video"), { opacity: 0 });
+        gsap.set(section.querySelectorAll(".project__video"), { opacity: 0.01 });
       }
     }, root);
 
@@ -385,7 +385,12 @@ export function ProjectSplits() {
           gsap
             .timeline({ defaults: { ease: "power2.out" } })
             .add(() => playVideo(video))
-            .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, "<")
+            .to(video, {
+              opacity: 1,
+              duration: MEDIA_DUR,
+              ease: "power3.out",
+              onComplete: () => playVideo(video),
+            }, "<")
             .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
             .to(
               section.querySelectorAll(".project__title, .project__lede"),
@@ -416,7 +421,12 @@ export function ProjectSplits() {
             `>-=${BLOCK_OVERLAP}`
           )
           .add(() => playVideo(video), "-=0.35")
-          .to([video], { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, "<")
+          .to([video], {
+            opacity: 1,
+            duration: MEDIA_DUR,
+            ease: "power3.out",
+            onComplete: () => playVideo(video),
+          }, "<")
           .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<");
       });
     };

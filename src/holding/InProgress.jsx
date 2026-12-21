@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { IN_PROGRESS } from "./projects.js";
 import { GLOW_CW, GLOW_CH, GLOW_FADE_MS, paintVideoGlow } from "./videoGlow.js";
-import { onMediaUnlock, playInline, prepareInlineVideo, watchInView } from "./media.js";
+import { onMediaUnlock, pauseInline, playInline, prepareInlineVideo, watchInView } from "./media.js";
 import "./projects.css";
 import "./in-progress.css";
 
@@ -74,7 +74,7 @@ export function InProgress() {
         playInline(video);
         startGlow();
       } else {
-        video.pause();
+        pauseInline(video);
         stopGlow();
       }
     }, PLAY_IO);
@@ -102,7 +102,7 @@ export function InProgress() {
         opacity: 0,
         y: BLOCK_LIFT,
       });
-      gsap.set(video, { opacity: 0 });
+      gsap.set(video, { opacity: 0.01 });
     }, root);
 
     const revealer = watchInView(([entry]) => {
@@ -112,7 +112,15 @@ export function InProgress() {
         gsap
           .timeline({ defaults: { ease: "power2.out" } })
           .to(root.querySelector(".in-progress__eyebrow"), { opacity: 1, y: 0, duration: BLOCK_DUR })
-          .to(video, { opacity: 1, duration: MEDIA_DUR, ease: "power3.out" }, `>-=${BLOCK_OVERLAP}`)
+          .to(video, {
+            opacity: 1,
+            duration: MEDIA_DUR,
+            ease: "power3.out",
+            onComplete: () => {
+              loadVideo(video);
+              playInline(video);
+            },
+          }, `>-=${BLOCK_OVERLAP}`)
           .to(placeholder, { opacity: 0, duration: MEDIA_DUR, ease: "power3.out" }, "<")
           .to(copy, { opacity: 1, y: 0, duration: BLOCK_DUR, stagger: BLOCK_OVERLAP }, "<0.2");
       });

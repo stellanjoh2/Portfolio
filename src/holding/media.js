@@ -12,10 +12,31 @@ export function prepareInlineVideo(video) {
   return video;
 }
 
+const WANT_PLAY = "inlinePlay";
+
+function hookPlayRetry(video) {
+  if (video.dataset.playHook === "1") return;
+  video.dataset.playHook = "1";
+  const resume = () => {
+    if (video.dataset[WANT_PLAY] !== "1" || !video.paused) return;
+    video.play().catch(() => {});
+  };
+  video.addEventListener("loadeddata", resume);
+  video.addEventListener("canplay", resume);
+}
+
 export function playInline(video) {
   if (!video) return Promise.resolve();
   prepareInlineVideo(video);
+  video.dataset[WANT_PLAY] = "1";
+  hookPlayRetry(video);
   return video.play().catch(() => {});
+}
+
+export function pauseInline(video) {
+  if (!video) return;
+  video.dataset[WANT_PLAY] = "0";
+  video.pause();
 }
 
 const unlockFns = new Set();

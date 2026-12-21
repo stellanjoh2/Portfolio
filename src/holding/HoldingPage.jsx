@@ -13,6 +13,7 @@ import { TrailerLightbox } from "./TrailerLightbox.jsx";
 import { TypePanel } from "./TypePanel.jsx";
 import { typeColour } from "./typeSettings.js";
 import { MAIN_REEL } from "./projects.js";
+import { pauseInline, playInline } from "./media.js";
 
 // `href` stays as the open-in-new-tab fallback for modified clicks.
 const REELS = [MAIN_REEL];
@@ -227,12 +228,12 @@ export function HoldingPage() {
     reelOpenRef.current = true;
     sceneApiRef.current?.setActive(false);
     const playing = [...document.querySelectorAll("video")].filter((v) => !v.paused);
-    for (const video of playing) video.pause();
+    for (const video of playing) pauseInline(video);
 
     return () => {
       reelOpenRef.current = false;
       sceneApiRef.current?.setActive(window.scrollY <= 0);
-      for (const video of playing) video.play().catch(() => {});
+      for (const video of playing) playInline(video);
     };
   }, [reel]);
 
