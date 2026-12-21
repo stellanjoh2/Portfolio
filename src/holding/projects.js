@@ -51,7 +51,7 @@ export const GALLERY = {
     {
       src: publicMedia("gallery/gallery-epic-04.webp"),
       title: "Epic Games",
-      credit: "Fortnite Campaign Visuals",
+      credit: "EGS Icon Development (Assistant AD, 3D Artists: Hugo Jackson / Brian Tong)",
     },
     {
       src: publicMedia("gallery/gallery-fortnite-01.jpg"),
